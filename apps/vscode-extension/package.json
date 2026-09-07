@@ -44,7 +44,7 @@
   "scripts": {
     "check": "tsc --noEmit -p tsconfig.json",
     "build": "node esbuild.mjs",
-    "package": "vsce package --no-git-tag-version --no-dependencies --out ../../outputs/gamb-maestro-REV.06.vsix",
+    "package": "npx @vscode/vsce package --no-git-tag-version --no-dependencies --out ../../outputs/gamb-maestro-REV.06.vsix",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
