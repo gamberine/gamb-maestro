@@ -19,6 +19,7 @@ async function main() {
   const workspacePath = path.resolve(extensionDevelopmentPath, '..', '..');
 
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gamb-maestro-test-'));
+  delete process.env.ELECTRON_RUN_AS_NODE;
   await runTests({
     vscodeExecutablePath: executable,
     extensionDevelopmentPath,

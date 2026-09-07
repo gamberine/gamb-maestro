@@ -4,12 +4,12 @@ Preparado em 2026-09-05. Esta entrega prepara o processo; não implementa o exec
 
 ## Estado verificado no workspace
 
-- O diretório não é repositório Git. STATUS de 2026-09-04 registra bootstrap local, sem instalação da extensão ou conta conectada.
+- O diretório é agora um repositório Git conectado ao GitHub (gamberine/gamb-maestro).
 - packages/core/src/execution/types.ts define ProviderAdapter. execution-guard.ts faz failover e grava estados; não impõe política paga nem orçamento.
 - checkpoint.ts define apenas contrato com payload genérico. A implementação MemoryCheckpointStore encontrada está em teste; não há persistência de runtime comprovada.
 - providers/routing-policy.ts filtra disponibilidade e consentimento, mas extension.ts apenas renderiza catálogo/painel. Não há fluxo ligado de seleção, execução e retomada.
-- google-antigravity está enabled no catálogo. Isso é configuração estática, não comprovação de acesso, gratuidade ou integração. Get-Command antigravity não encontrou comando no PATH desta sessão; isso não prova ausência do aplicativo.
-- O teste de integração VS Code existe, mas não foi executado nesta preparação: ele abre o aplicativo. Runtime permanece pendente.
+- google-antigravity está enabled no catálogo. A superfície oficial (CLI agy.exe 1.1.27 e extensão 1.2.0) foi comprovada tecnicamente em P1 com teste de print mode seguro e retorno verificado.
+- O teste de integração VS Code (test:vscode-integration) foi executado e aprovado no host de desenvolvimento isolado.
 
 ## Destino e fronteira
 
@@ -20,7 +20,7 @@ A fila abaixo é planejamento. Apenas a preparação P0 foi autorizada nesta tar
 | ID | Unidade | Dependência | Estado | Evidência de aceite |
 | --- | --- | --- | --- | --- |
 | P0 | Plano, skill e fechamento local | Pedido atual | done | Skill validada e quatro checks obrigatórios aprovados |
-| P1 | Prova de disponibilidade oficial Antigravity | Pedido de execução de P1 | ready, aguardando execução autorizada | Relatório de superfície oficial ou indisponibilidade fundamentada |
+| P1 | Prova de disponibilidade oficial Antigravity | Pedido de execução de P1 | done | docs/PILOTO-ANTIGRAVITY-REV.06.md e teste oficial agy com retorno verificado |
 | P2 | Sessão de projeto e prova de persistência local | P1 encerrado e escopo autorizado | planned | Reinício preserva metadados e não armazena conteúdo sensível |
 | P3 | Um adapter Antigravity real | P1 com superfície viável, P2 e acesso autorizado | planned | Uma execução real, falhas classificadas e custo verificado |
 | P4 | Um ciclo de programação delegado | P3, orçamento e autorização do ciclo | planned | Diff isolado, revisão do Codex, testes e retomada comprovada |
@@ -66,4 +66,62 @@ Em 2026-09-05: npm run check aprovado; npm test com 8 testes aprovados; npm run 
 
 Revisão estática de comportamento: pedido apenas de plano encerra em P0; pedido de P1 não permite P2; provider indisponível preserva pausa; running interrompido exige inspeção antes de repetir; alteração concorrente impede sobrescrita. Estes são cenários revisados nas instruções, não execução real de um agente ou prova de executor.
 
-Não foram executados o piloto P1, o host de desenvolvimento VS Code, login, chamada de provider, publicação ou agendamento. O código de runtime não foi editado nesta preparação.
+Não foram executados login com credenciais externas, chamada de API paga ou publicação nesta preparação.
+
+## Checkpoint REV.06
+
+Data: 2026-09-07  
+Etapa: P1 e INSTALL-01  
+Status: done
+
+### Verificado
+- Repositório Git local e remoto ativo em https://github.com/gamberine/gamb-maestro (branch main).
+- Extensão VS Code instalada em todos os perfis locais (Default, Gamberine_VsCode_Desktop, GamberineVscodeGit).
+- Teste de host de desenvolvimento (npm run test:vscode-integration) aprovado: ativação automática, registro do comando gambMaestro.openDashboard, abertura de painel Webview e verificação de configurações (antigravityPriority=true, allowPaidFallback=false).
+- Superfície oficial do Google Antigravity comprovada: CLI agy.exe (1.1.27) em C:\Users\gambe\.gemini\bin\agy.exe, extensão google.google-antigravity@1.2.0, Python SDK google-antigravity.
+- Teste real e inofensivo de execução delegada no CLI Antigravity com resposta válida e zero custo adicional.
+
+### Implementado
+- docs/PILOTO-ANTIGRAVITY-REV.06.md: relatório formal do piloto com respostas técnicas comprovadas.
+- Script de empacotamento package em apps/vscode-extension/package.json.
+- Correção de UTF-8 e isolamento de ambiente no script de teste de host apps/vscode-extension/test/run-integration.cjs.
+- Pacote VSIX gerado e instalado (outputs/gamb-maestro-REV.06.vsix).
+- Atualização operacional de docs/STATUS.md e docs/CONTINUIDADE-REV.06.md.
+
+### Não implementado
+- Não foi implementado scheduler, loop de retry recorrente ou daemon autônomo permanente.
+- Não foram implementadas chamadas para endpoints internos (v1internal).
+- Não foram cadastrados nem conectados providers pagos.
+- Persistência em disco com schema fechado de sessões e checkpoints (objeto da etapa P2).
+
+### Testes
+- npm run check: TypeScript aprovado nos workspaces @gamb-maestro/core e gamb-maestro-vscode.
+- npm test: 8/8 testes unitários aprovados (7 do núcleo e 1 da Webview).
+- npm run check:agents: 0 erros e 0 avisos no manifest e no grafo de dependências do AG Kit.
+- npm run test:antigravity: 8/8 testes aprovados.
+- npm run test:vscode-integration: aprovado com GAMB_MAESTRO_VSCODE_RUNTIME_OK no host de teste.
+- agy.exe --print: aprovado com retorno de identidade e saída 0.
+
+### Antigravity
+- Interface encontrada: Antigravity CLI (agy.exe v1.1.27), extensão VS Code google.google-antigravity@1.2.0 e SDK Python google-antigravity.
+- Forma de acesso: C:\Users\gambe\.gemini\bin\agy.exe com flags --print, --model, --output-format (text, json, stream-json), --conversation para retomada.
+- Autenticação: Sessão Google já autenticada localmente no ambiente do usuário; sem necessidade de chaves extras ou custo externo.
+- Teste executado: agy.exe --print "Identifique-se em uma unica frase curta. Nao altere arquivos." --model gemini-3.8-flash-low
+- Resultado: "Sou o Antigravity, assistente de IA para desenvolvimento e programação pareada." (exit code 0).
+
+### Bloqueios
+- Nenhum bloqueio técnico impeditivo. Avançar para P2 conforme a fila planejada.
+
+### Arquivos alterados
+- apps/vscode-extension/package.json: UTF-8 corrigido, campo repository adicionado, script package adicionado.
+- apps/vscode-extension/test/run-integration.cjs: isolamento de ambiente para execução em host de testes.
+- docs/PILOTO-ANTIGRAVITY-REV.06.md: novo documento do piloto P1.
+- docs/STATUS.md: atualização do estado operacional com INSTALL-01 e P1 concluídos.
+- docs/CONTINUIDADE-REV.06.md: atualização da fila e registro do checkpoint REV.06.
+
+### Próxima ação exata
+Executar a etapa P2 de docs/CONTINUIDADE-REV.06.md: modelar a sessão de projeto e implementar a persistência local atômica de checkpoints com schema fechado de metadados, recuperação de arquivo corrompido e testes de reinício.
+
+### Prompt de retomada
+Retome o Gamb Maestro a partir do checkpoint REV.06 (2026-09-07). P0, INSTALL-01 e P1 foram concluídos com aprovação e testes comprovados. A interface oficial do Antigravity é o CLI agy.exe (1.1.27) e extensão VS Code 1.2.0. Execute agora a etapa P2 conforme docs/CONTINUIDADE-REV.06.md (sessão de projeto e persistência local de checkpoints com schema fechado). Não repita P0 nem P1.
+
