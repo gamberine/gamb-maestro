@@ -71,63 +71,69 @@ Não foram executados login com credenciais externas, chamada de API paga ou pub
 ## Checkpoint REV.06
 
 Data: 2026-09-07  
-Etapa: P1, P2 e P3  
+Etapa: P1, P2, P3 e P4  
 Status: done
 
 ### Verificado
-- Repositório Git local e remoto ativo em https://github.com/gamberine/gamb-maestro (branch main).
-- Extensão VS Code instalada em todos os perfis locais (Default, Gamberine_VsCode_Desktop, GamberineVscodeGit).
-- Teste de host de desenvolvimento (npm run test:vscode-integration) aprovado: ativação automática, registro do comando gambMaestro.openDashboard, abertura de painel Webview e verificação de configurações (antigravityPriority=true, allowPaidFallback=false).
-- Superfície oficial do Google Antigravity comprovada: CLI agy.exe (1.1.27) em C:\Users\gambe\.gemini\bin\agy.exe, extensão google.google-antigravity@1.2.0, Python SDK google-antigravity.
-- Persistência atômica comprovada: FileCheckpointStore e TaskRecord com schema fechado, validação estrita, proteção contra campos sensíveis (prompts, tokens, segredos), recuperação automática de arquivos corrompidos a partir de backup (.bak) e listagem de tarefas.
-- Adapter oficial Antigravity comprovado: AntigravityAdapter chamando agy.exe oficial, classificação de erros (rate limit 429, quota_exhausted, transient timeout, fatal) e execução real verificada com o modelo gemini-3.8-flash-low.
+- Repositorio Git local e remoto ativo em https://github.com/gamberine/gamb-maestro (branch main).
+- Extensao VS Code instalada em todos os perfis locais (Default, Gamberine_VsCode_Desktop, GamberineVscodeGit).
+- Teste de host de desenvolvimento (npm run test:vscode-integration) aprovado: ativacao automatica, registro do comando gambMaestro.openDashboard, abertura de painel Webview e verificacao de configuracoes (antigravityPriority=true, allowPaidFallback=false).
+- Superficie oficial do Google Antigravity comprovada: CLI agy.exe (1.1.27) em C:\Users\gambe\.gemini\bin\agy.exe, extensao google.google-antigravity@1.2.0, Python SDK google-antigravity.
+- Persistencia atomica comprovada: FileCheckpointStore e TaskRecord com schema fechado, validacao estrita, protecao contra campos sensiveis (prompts, tokens, segredos), recuperacao automatica de arquivos corrompidos a partir de backup (.bak) e listagem de tarefas.
+- Adapter oficial Antigravity comprovado: AntigravityAdapter chamando agy.exe oficial, classificacao de erros (rate limit 429, quota_exhausted, transient timeout, fatal) e execucao real verificada com o modelo gemini-3.8-flash-low.
+- Ciclo de programacao delegado (P4) comprovado: DelegatedCycleRunner, WorkspaceLeaseManager e StagingSandbox com rejeicao fora de escopo, protecao contra concorrencia duplicada por lease ativo, limite de tentativas de orcamento com bloqueio, retomada idempotente apos interrupcao sem repeticao de efeitos, diff isolado em staging, revisao e aceite exclusivo pelo condutor (Codex) e integracao atomica no destino.
 
 ### Implementado
-- packages/core/src/execution/task-record.ts: modelo de tarefa com schema fechado e validação anti-vazamento.
-- packages/core/src/execution/file-checkpoint-store.ts: persistência atômica em disco com fallback e restauração a partir de .bak.
+- packages/core/src/execution/task-record.ts: modelo de tarefa com schema fechado e validacao anti-vazamento.
+- packages/core/src/execution/file-checkpoint-store.ts: persistencia atomica em disco com fallback e restauracao a partir de .bak.
 - packages/core/src/execution/antigravity-adapter.ts: adapter oficial do Antigravity para o ExecutionGuard via agy.exe.
-- packages/core/test/file-checkpoint-store.test.ts: 5 testes de persistência, reinício, corrupção e guard.
-- packages/core/test/antigravity-adapter.test.ts: 6 testes cobrindo execução simulada, classificação de falhas e teste real ao vivo.
+- packages/core/src/execution/delegated-types.ts: contratos de escopo, orcamento, leases, diffs isolados e ciclo delegado.
+- packages/core/src/execution/workspace-lease-manager.ts: gerenciador de leases com prevencao de concorrencia por workspace e provider.
+- packages/core/src/execution/staging-sandbox.ts: sandbox de staging isolado com validacao de escopo, calculo de diff e aplicacao atomica.
+- packages/core/src/execution/delegated-executor.ts: orquestrador de ciclo delegado com revisao e aceite exclusivo pelo condutor Codex.
+- packages/core/test/file-checkpoint-store.test.ts: 5 testes de persistencia, reinicio, corrupcao e guard.
+- packages/core/test/antigravity-adapter.test.ts: 6 testes cobrindo execucao simulada, classificacao de falhas e teste real ao vivo.
+- packages/core/test/delegated-executor.test.ts: 8 testes cobrindo todas as provas obrigatorias de P4.
 - apps/vscode-extension: script package configurado, UTF-8 normalizado, bundle atualizado e VSIX instalado.
 - docs/PILOTO-ANTIGRAVITY-REV.06.md, docs/STATUS.md e docs/CONTINUIDADE-REV.06.md atualizados.
 
-### Não implementado
-- Não foi implementado scheduler autônomo permanente ou loop infinito.
-- Não foram implementadas chamadas para endpoints internos (v1internal).
-- Não foram feitas chamadas para APIs pagas.
-- O ciclo delegado P4 (execução de uma tarefa delegada completa pelo condutor com diff isolado) permanece planejado como próxima unidade.
+### Nao implementado
+- Nao foi implementado scheduler autonomo permanente ou loop infinito.
+- Nao foram implementadas chamadas para endpoints internos (v1internal).
+- Nao foram feitas chamadas para APIs pagas.
+- O worker nao tem permissao para aprovar ou fechar aceite de tarefas sozinho.
 
 ### Testes
 - npm run check: TypeScript aprovado em todos os workspaces (0 erros).
-- npm test: 18/18 testes aprovados (1 da Webview, 2 do guard, 4 de routing, 1 de usage, 5 do checkpoint store, 6 do adapter Antigravity).
+- npm test: 26/26 testes aprovados (1 da Webview, 2 do guard, 4 de routing, 1 de usage, 5 do checkpoint store, 6 do adapter Antigravity, 8 do executor delegado e staging).
 - npm run check:agents: 0 erros e 0 avisos no kit de agentes.
 - npm run test:antigravity: 8/8 testes de hooks e contratos aprovados.
 - npm run test:vscode-integration: aprovado no host de teste com GAMB_MAESTRO_VSCODE_RUNTIME_OK.
 
 ### Antigravity
 - Interface: Antigravity CLI (agy.exe v1.1.27 em C:\Users\gambe\.gemini\bin\agy.exe).
-- Adapter: AntigravityAdapter integrado ao núcleo @gamb-maestro/core.
-- Modelos suportados: Família Gemini (3.8 Flash, 3.7 Flash, 3.6 Flash, 3.1 Pro), Família Claude (Sonnet 4.6 Thinking, Opus 4.6 Thinking), GPT-OSS (120B).
-- Teste executado: Simulado e real via adapter.execute() chamando gemini-3.8-flash-low com retorno sanitizado e saída 0.
+- Adapter: AntigravityAdapter integrado ao nucleo @gamb-maestro/core.
+- Modelos suportados: Familia Gemini (3.8 Flash, 3.7 Flash, 3.6 Flash, 3.1 Pro), Familia Claude (Sonnet 4.6 Thinking, Opus 4.6 Thinking), GPT-OSS (120B).
+- Teste executado: Simulado e real via adapter.execute() chamando gemini-3.8-flash-low com retorno sanitizado e saida 0.
 - Custo: Zero custo pago adicional.
 
 ### Bloqueios
-- Nenhum bloqueio técnico impeditivo no momento.
+- Nenhum bloqueio tecnico impeditivo no momento.
 
 ### Arquivos alterados nesta etapa
-- packages/core/src/execution/task-record.ts
-- packages/core/src/execution/file-checkpoint-store.ts
-- packages/core/src/execution/antigravity-adapter.ts
+- packages/core/src/execution/delegated-types.ts
+- packages/core/src/execution/workspace-lease-manager.ts
+- packages/core/src/execution/staging-sandbox.ts
+- packages/core/src/execution/delegated-executor.ts
 - packages/core/src/index.ts
-- packages/core/test/file-checkpoint-store.test.ts
-- packages/core/test/antigravity-adapter.test.ts
-- apps/vscode-extension/package.json
+- packages/core/test/delegated-executor.test.ts
 - docs/STATUS.md
 - docs/CONTINUIDADE-REV.06.md
 
-### Próxima ação exata
-Executar a etapa P4 de docs/CONTINUIDADE-REV.06.md: ciclo de programação delegado em ambiente contido, onde o Codex envia uma tarefa ao worker Antigravity através do AntigravityAdapter e do ExecutionGuard, recolhe o envelope sanitizado, valida o diff isolado e fecha o aceite.
+### Proxima acao exata
+Consolidar a extensao VS Code integrando o painel Webview ao ciclo delegado e aos comandos operacionais do Maestro.
 
 ### Prompt de retomada
-Retome o Gamb Maestro a partir do checkpoint REV.06 (2026-09-07). P0, INSTALL-01, P1, P2 e P3 foram concluídos com sucesso e testes comprovados (18 testes unitários + integração de host). O AntigravityAdapter oficial e a persistência atômica FileCheckpointStore estão disponíveis no núcleo @gamb-maestro/core. Execute agora a etapa P4 conforme docs/CONTINUIDADE-REV.06.md (um ciclo de programação delegado com envelope curto, diff isolado e revisão do Codex). Não repita P0 a P3.
+Retome o Gamb Maestro a partir do checkpoint REV.06 (2026-09-07). P0, INSTALL-01, P1, P2, P3 e P4 foram concluidos com sucesso e testes comprovados (26 testes unitarios + integracao de host no VS Code). O DelegatedCycleRunner, WorkspaceLeaseManager, StagingSandbox e AntigravityAdapter estao implementados e validados no nucleo @gamb-maestro/core. Prossiga com a consolidacao do painel Webview e comandos operacionais do VS Code.
+
 
