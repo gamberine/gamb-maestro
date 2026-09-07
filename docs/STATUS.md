@@ -129,4 +129,3 @@ Consolidar a experiência da extensão VS Code integrando o painel Webview ao ci
 - checkpoint: DelegatedCycleRunner, WorkspaceLeaseManager e StagingSandbox exportados no nucleo @gamb-maestro/core e cobertos por 26 testes no projeto.
 - evidence: 8 novos testes aprovados em packages/core/test/delegated-executor.test.ts; suite npm test com 26/26 testes aprovados; quatro checks 100% aprovados; teste de host npm run test:vscode-integration com GAMB_MAESTRO_VSCODE_RUNTIME_OK; pacote VSIX atualizado e instalado nos perfis locais.
 - next: consolidacao da extensao VS Code integrando o painel Webview ao ciclo delegado e aos comandos operacionais do Maestro.
-
