@@ -83,3 +83,12 @@ O próximo passo único descrito acima permanece a direção do produto. O pilot
 - evidence: check aprovado; test 8/8; check:agents 0 erros/avisos; test:antigravity 8/8; build aprovado; npm audit 0 vulnerabilidades; copia filtrada reproduziu checks e build.
 - checkpoint: runtime e contratos preservados; .gitattributes preserva hashes do AG Kit.
 - next: confirmar criacao privada e hash remoto em gamberine/gamb-maestro.
+
+### REPO-01: concluido
+
+- estado: done.
+- repositorio: https://github.com/gamberine/gamb-maestro; visibilidade PRIVATE; branch main.
+- evidence: primeiro commit d7d5e90da3f3c7a8d549573ff2ecdef06a6dc574 confirmado por git ls-remote, igual ao HEAD local; arvore limpa apos envio.
+- estado atual: este diretorio agora e repositorio Git; mencoes anteriores de ausencia de Git sao historicas.
+- seguranca: dependencias sem vulnerabilidades conhecidas no audit; riscos condicionais e limites em SEGURANCA-REPOSITORIO-REV.06.md.
+- next: antes de conectar providers, endurecer fronteiras de autorizacao, sanitizacao e persistencia conforme revisao; nenhuma integracao foi ativada.
