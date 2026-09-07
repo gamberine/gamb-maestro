@@ -1,12 +1,16 @@
 # Status do Gamb Maestro
 
 **Atualizado:** 2026-09-07  
+**Etapa ativa:** continuidade controlada Antigravity (P1, P2 e P3 concluídos, P4 planejado)  
+**Estado:** persistência atômica e adapter Antigravity implementados e validados com 18 testes
 **Etapa ativa:** continuidade controlada Antigravity (P1, P2, P3 e P4 concluídos)  
 **Estado:** persistência atômica, adapter Antigravity e executor delegado com staging e lock/lease validados com 26 testes
 
 ## Verdades atuais
 
 - Este diretório é um repositório Git privado conectado a `https://github.com/gamberine/gamb-maestro.git`.
+- O núcleo já contém `ExecutionGuard`, `FileCheckpointStore` atômico com recuperação de backup, modelo `TaskRecord` com schema fechado, `AntigravityAdapter` oficial e catálogo de providers com consentimento pago.
+- O Codex é o condutor; o Google Antigravity possui adapter operacional chamando o CLI oficial `agy.exe` (1.1.27) sem endpoints internos ou custos adicionais.
 - O núcleo já contém `ExecutionGuard`, `FileCheckpointStore` atômico com recuperação de backup, modelo `TaskRecord` com schema fechado, `AntigravityAdapter` oficial, `WorkspaceLeaseManager` para controle de concorrência, `StagingSandbox` para isolamento de diffs e `DelegatedCycleRunner` para ciclos controlados de programação.
 - O Codex é o condutor; o Google Antigravity possui adapter operacional chamando o CLI oficial `agy.exe` (1.1.27) sem endpoints internos ou custos adicionais. O condutor Codex fecha o aceite das tarefas e o worker nunca conclui uma tarefa sozinho.
 - GLM e Hermes permanecem cadastrados como experimentais e desabilitados.
@@ -18,12 +22,14 @@
 
 - `npm install`: 0 vulnerabilidades relatadas pelo audit da instalação;
 - `npm run check`: TypeScript aprovado nos dois workspaces;
+- `npm test`: 18 testes unitários aprovados (1 da Webview, 2 do guard, 4 de routing, 1 de usage, 5 do checkpoint store, 6 do adapter Antigravity);
 - `npm test`: 26 testes unitários aprovados (1 da Webview, 2 do guard, 4 de routing, 1 de usage, 5 do checkpoint store, 6 do adapter Antigravity, 8 do ciclo delegado e staging);
 - `npm run build`: bundle da extensão gerado;
 - `npm run check:agents`: 0 erros e 0 avisos;
 - `npm run check:antigravity`: seis fases aprovadas; permanece apenas o aviso esperado do MCP Context7 não configurado;
 - `npm run test:antigravity`: 8 testes aprovados;
 - `npm run test:vscode-integration`: aprovado com ativação automática, registro do comando, abertura do painel e verificação de configurações;
+- empacotamento da extensão: `outputs/gamb-maestro-REV.06.vsix` gerado e instalado nos perfis locais do VS Code;
 - empacotamento da extensão: `outputs/gamb-maestro-REV.06.vsix` atualizado e instalado nos perfis locais do VS Code;
 - prova oficial Antigravity: `agy.exe --print` e teste live do adapter executados com código 0 e respostas verificadas;
 - persistência atômica: escrita em arquivo temporário, backup antes da substituição e recuperação automática comprovada em teste;
@@ -32,11 +38,14 @@
 
 ## Riscos abertos
 
+- A execução delegada em P4 deve operar em diretório/workspace isolado para conferência de diff antes de integrar no branch de trabalho.
+- O executor deve aplicar leases, tempo máximo e limite de tentativas por tarefa.
 - A integração contínua de workers externos deve sempre respeitar a política de custo zero e cota de chamadas do usuário.
 - Planos e limites de providers mudam; cada adapter deve confirmar termos e disponibilidade no momento da configuração.
 
 ## Próximo passo único
 
+Executar a etapa P4 de `docs/CONTINUIDADE-REV.06.md`: um ciclo de programação delegado em ambiente contido com envelope curto, conferência de diff isolado e revisão pelo condutor (Codex).
 Consolidar a experiência da extensão VS Code integrando o painel Webview ao ciclo delegado e aos comandos operacionais do Maestro.
 
 ## Preparação de continuidade REV.06 (2026-09-05)
@@ -115,6 +124,7 @@ Consolidar a experiência da extensão VS Code integrando o painel Webview ao ci
 - budget: uma unidade técnica, concorrência 1, profundidade 0, custo zero.
 - checkpoint: AntigravityAdapter exportado no núcleo com testes unitários e teste ao vivo.
 - evidence: 6 testes aprovados em `packages/core/test/antigravity-adapter.test.ts` (incluindo teste live agy com resposta verificada).
+- next: P4 - ciclo de programação delegado.
 - next: P4 - ciclo de programacao delegado.
 
 ## Ciclo de programacao delegado REV.06 (2026-09-07)
@@ -129,3 +139,4 @@ Consolidar a experiência da extensão VS Code integrando o painel Webview ao ci
 - checkpoint: DelegatedCycleRunner, WorkspaceLeaseManager e StagingSandbox exportados no nucleo @gamb-maestro/core e cobertos por 26 testes no projeto.
 - evidence: 8 novos testes aprovados em packages/core/test/delegated-executor.test.ts; suite npm test com 26/26 testes aprovados; quatro checks 100% aprovados; teste de host npm run test:vscode-integration com GAMB_MAESTRO_VSCODE_RUNTIME_OK; pacote VSIX atualizado e instalado nos perfis locais.
 - next: consolidacao da extensao VS Code integrando o painel Webview ao ciclo delegado e aos comandos operacionais do Maestro.
+

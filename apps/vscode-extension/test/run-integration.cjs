@@ -16,6 +16,7 @@ async function main() {
 
   const extensionDevelopmentPath = path.resolve(__dirname, '..');
   const extensionTestsPath = path.resolve(__dirname, 'integration', 'index.cjs');
+  const workspacePath = path.resolve(extensionDevelopmentPath, '..', '..');
 
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gamb-maestro-test-'));
   const testWorkspaceDir = path.join(userDataDir, 'empty-workspace');
@@ -25,6 +26,7 @@ async function main() {
     vscodeExecutablePath: executable,
     extensionDevelopmentPath,
     extensionTestsPath,
+    launchArgs: [workspacePath, '--user-data-dir', userDataDir, '--disable-extensions', '--skip-welcome', '--skip-release-notes'],
     launchArgs: [testWorkspaceDir, '--user-data-dir', userDataDir, '--disable-extensions', '--skip-welcome', '--skip-release-notes'],
   });
 }
