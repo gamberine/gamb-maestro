@@ -23,7 +23,6 @@ A fila abaixo é planejamento. Apenas a preparação P0 foi autorizada nesta tar
 | P1 | Prova de disponibilidade oficial Antigravity | Pedido de execução de P1 | done | docs/PILOTO-ANTIGRAVITY-REV.06.md e teste oficial agy com retorno verificado |
 | P2 | Sessão de projeto e prova de persistência local | P1 encerrado e escopo autorizado | done | FileCheckpointStore atomico, TaskRecord com schema fechado e 5 testes unitarios aprovados |
 | P3 | Um adapter Antigravity real | P1 com superfície viável, P2 e acesso autorizado | done | AntigravityAdapter oficial chamando agy.exe, classificacao de erros (429/quota/timeout) e 6 testes aprovados |
-| P4 | Um ciclo de programação delegado | P3, orçamento e autorização do ciclo | planned | Diff isolado, revisão do Codex, testes e retomada comprovada |
 | P4 | Um ciclo de programação delegado | P3, orçamento e autorização do ciclo | done | Diff isolado, revisão do Codex, testes e retomada comprovada |
 
 P1 pode terminar com indisponibilidade documentada. Isso encerra a investigação, mas mantém P3 bloqueado. Não substitua Antigravity por outro provider silenciosamente. P2 pode avançar localmente com autorização própria, sem fabricar acesso externo.
@@ -166,5 +165,4 @@ Consolidar a extensao VS Code integrando o painel Webview ao ciclo delegado e ao
 ### Prompt de retomada
 Retome o Gamb Maestro a partir do checkpoint REV.06 (2026-09-07). P0, INSTALL-01, P1, P2 e P3 foram concluídos com sucesso e testes comprovados (18 testes unitários + integração de host). O AntigravityAdapter oficial e a persistência atômica FileCheckpointStore estão disponíveis no núcleo @gamb-maestro/core. Execute agora a etapa P4 conforme docs/CONTINUIDADE-REV.06.md (um ciclo de programação delegado com envelope curto, diff isolado e revisão do Codex). Não repita P0 a P3.
 Retome o Gamb Maestro a partir do checkpoint REV.06 (2026-09-07). P0, INSTALL-01, P1, P2, P3 e P4 foram concluidos com sucesso e testes comprovados (26 testes unitarios + integracao de host no VS Code). O DelegatedCycleRunner, WorkspaceLeaseManager, StagingSandbox e AntigravityAdapter estao implementados e validados no nucleo @gamb-maestro/core. Prossiga com a consolidacao do painel Webview e comandos operacionais do VS Code.
-
 

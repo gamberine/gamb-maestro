@@ -3,7 +3,7 @@
   "publisher": "gamberine",
   "displayName": "Gamb Maestro",
   "description": "Orquestração local, catálogo de providers e medição rastreável de uso.",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "private": true,
   "repository": {
     "type": "git",
@@ -23,6 +23,14 @@
       {
         "command": "gambMaestro.openDashboard",
         "title": "Gamb Maestro: Abrir painel"
+      },
+      {
+        "command": "gambMaestro.configureGlmApiKey",
+        "title": "Gamb Maestro: Configurar chave GLM"
+      },
+      {
+        "command": "gambMaestro.clearGlmApiKey",
+        "title": "Gamb Maestro: Remover chave GLM"
       }
     ],
     "configuration": {
@@ -44,13 +52,14 @@
   "scripts": {
     "check": "tsc --noEmit -p tsconfig.json",
     "build": "node esbuild.mjs",
-    "package": "npx @vscode/vsce package --no-git-tag-version --no-dependencies --out ../../outputs/gamb-maestro-REV.06.vsix",
+    "package": "npx @vscode/vsce package --no-git-tag-version --no-dependencies --out ../../outputs/gamb-maestro-REV.07.vsix",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@gamb-maestro/core": "0.1.0"
+    "@gamb-maestro/core": "0.7.0"
   },
   "files": [
-    "dist/extension.cjs"
+    "dist/extension.cjs",
+    "GUIA-REV.07.md"
   ]
 }

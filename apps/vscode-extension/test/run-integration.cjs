@@ -26,7 +26,6 @@ async function main() {
     vscodeExecutablePath: executable,
     extensionDevelopmentPath,
     extensionTestsPath,
-    launchArgs: [workspacePath, '--user-data-dir', userDataDir, '--disable-extensions', '--skip-welcome', '--skip-release-notes'],
     launchArgs: [testWorkspaceDir, '--user-data-dir', userDataDir, '--disable-extensions', '--skip-welcome', '--skip-release-notes'],
   });
 }

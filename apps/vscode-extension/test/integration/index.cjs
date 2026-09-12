@@ -15,6 +15,9 @@ exports.run = async function run() {
     commands.includes('gambMaestro.openDashboard'),
     'Dashboard command was not registered by the extension',
   );
+  assert.ok(commands.includes('gambMaestro.configureGlmApiKey'));
+  assert.ok(commands.includes('gambMaestro.clearGlmApiKey'));
+  assert.equal(extension.packageJSON.version, '0.7.0');
 
   const config = vscode.workspace.getConfiguration('gambMaestro');
   assert.equal(config.get('antigravityPriority'), true);
@@ -35,6 +38,7 @@ exports.run = async function run() {
   console.log('GAMB_MAESTRO_VSCODE_RUNTIME_OK', JSON.stringify({
     automaticActivation: extension.isActive,
     command: 'gambMaestro.openDashboard',
+    version: extension.packageJSON.version,
     tab: activeTab.label,
     viewType: activeTab.input.viewType,
     antigravityPriority: config.get('antigravityPriority'),

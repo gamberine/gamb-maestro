@@ -41,7 +41,7 @@ export const INITIAL_PROVIDER_CATALOG: readonly ProviderDescriptor[] = [
     trust: 'official',
     priority: 90,
     enabled: true,
-    note: 'Primeira integração externa a provar usando superfícies oficiais.'
+    note: 'Adapter oficial comprovado via CLI agy; cada execução continua sob revisão do Codex.'
   },
   {
     id: 'glm',
@@ -52,7 +52,7 @@ export const INITIAL_PROVIDER_CATALOG: readonly ProviderDescriptor[] = [
     trust: 'experimental',
     priority: 50,
     enabled: false,
-    note: 'Candidato; plano gratuito e transporte ainda precisam de verificação.'
+    note: 'GLM-4.7-Flash é o candidato gratuito; ativação exige chave protegida e consentimento explícito.'
   },
   {
     id: 'hermes',
@@ -63,6 +63,6 @@ export const INITIAL_PROVIDER_CATALOG: readonly ProviderDescriptor[] = [
     trust: 'experimental',
     priority: 40,
     enabled: false,
-    note: 'Candidato a worker; integração e limites ainda não comprovados.'
+    note: 'CLI/ACP oficial é candidato local; adapter e limites ainda não foram comprovados.'
   }
 ];
