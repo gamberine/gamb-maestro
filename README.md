@@ -1,6 +1,8 @@
 # Gamb Maestro
 
-Bootstrap de orquestracao de assistentes com Codex como condutor e Antigravity como primeira integracao externa planejada.
+Orquestracao de assistentes com Codex como condutor e Antigravity como primeira integracao externa comprovada.
+
+Leia primeiro [MAESTRO-CONSOLIDADO](MAESTRO-CONSOLIDADO.md). Ele e a fonte unica para estado atual, funcionalidades, decisoes recuperadas dos chats, limites e backlog priorizado.
 
 ## Desenvolvimento
 
@@ -17,7 +19,7 @@ npm run build
 
 `apps/vscode-extension` contem o painel VS Code; `packages/core` contem contratos, selecao de providers e guard de execucao. `.agents` contem o AG Kit usado pelos checks. `gamb-skills` conserva fontes de skills e pesquisa, sem ZIPs gerados.
 
-Leia [STATUS](docs/STATUS.md), [continuidade REV.06](docs/CONTINUIDADE-REV.06.md) e [revisao de seguranca](docs/SEGURANCA-REPOSITORIO-REV.06.md). Documentos antigos descrevem o estado nas respectivas datas.
+Leia tambem [STATUS](docs/STATUS.md), [guia da extensao](apps/vscode-extension/GUIA-REV.07.md) e [revisao de seguranca REV.07](docs/SEGURANCA-REV.07.md). Documentos antigos descrevem o estado nas respectivas datas.
 
 ## Entradas e saidas
 

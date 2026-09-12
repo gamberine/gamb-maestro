@@ -14,7 +14,7 @@
 - GLM e Hermes permanecem experimentais e desativados. A REV.07 permite guardar uma chave GLM no `SecretStorage`, sem habilitar chamadas, e detecta a presença da CLI Hermes.
 - A extensão 0.7.0 possui painel interativo para estado de providers e criação, pausa e retomada de checkpoints.
 - Checkpoints persistem metadados fechados no armazenamento local da extensão. Prompts, respostas, cookies, tokens e credenciais são proibidos.
-- O guia de uso está em `apps/vscode-extension/GUIA-REV.07.md`; a consolidação histórica está em `docs/CONSOLIDACAO-MAESTRO-REV.07.md`.
+- O arquivo canônico está em `MAESTRO-CONSOLIDADO.md`; o guia de uso está em `apps/vscode-extension/GUIA-REV.07.md`.
 
 ## Segurança da REV.07
 
