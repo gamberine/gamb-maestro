@@ -1,6 +1,6 @@
 # Status do Gamb Maestro
 
-**Atualizado:** 2026-09-12
+**Atualizado:** 2026-09-13
 **Revisão:** REV.07 / versão 0.7.0
 **Etapa ativa:** dashboard operacional, consolidação e instalação local
 **Estado:** concluído e instalado localmente
@@ -15,6 +15,7 @@
 - A extensão 0.7.0 possui painel interativo para estado de providers e criação, pausa e retomada de checkpoints.
 - Checkpoints persistem metadados fechados no armazenamento local da extensão. Prompts, respostas, cookies, tokens e credenciais são proibidos.
 - O arquivo canônico está em `MAESTRO-CONSOLIDADO.md`; o guia de uso está em `apps/vscode-extension/GUIA-REV.07.md`.
+- A entrada automática está aplicada aos quatro projetos locais conhecidos e às configurações globais de Codex, Antigravity e Copilot; somente o host `Local` estava conectado em 2026-09-13.
 
 ## Segurança da REV.07
 

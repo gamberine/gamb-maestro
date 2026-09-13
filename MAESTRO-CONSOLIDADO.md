@@ -1,8 +1,8 @@
 # Gamb Maestro: consolidação canônica
 
-**Atualizado:** 2026-09-12  
-**Versão comprovada:** 0.7.0 / REV.07  
-**Repositório:** `gamberine/gamb-maestro`, privado, branch principal `main`  
+**Atualizado:** 2026-09-13
+**Versão comprovada:** 0.7.0 / REV.07
+**Repositório:** `gamberine/gamb-maestro`, privado, branch principal `main`
 **Função deste arquivo:** ponto único de leitura para entender, operar e continuar o projeto
 
 ## Resultado da consolidação
@@ -76,6 +76,17 @@ O VSIX `outputs/gamb-maestro-REV.07.vsix` está instalado com versão 0.7.0 nos 
 - `Agents`.
 
 SHA-256 do artefato local: `30A934300F18C078DD42512F079A9517D7BEE372BE161836B146A78467FF79CE`.
+
+### Implantação global comprovada em 2026-09-13
+
+- Hosts conectados e acessíveis: somente `Local`.
+- Extensão 0.7.0 reinstalada e verificada nos perfis padrão, `Gamberine_VsCode_Desktop`, `GamberineVscodeGit` e `Agents`.
+- Skills `gamb-maestro-entry`, `gamb-maestro-pilot` e `gamb-maestro-continue` presentes e com hashes idênticos em Codex, Antigravity e Copilot.
+- Orientação global presente em `C:/Users/gambe/.codex/AGENTS.md`, `C:/Users/gambe/.gemini/GEMINI.md` e `C:/Users/gambe/.copilot/instructions/gamb-maestro.instructions.md`.
+- Entrada automática inserida nos projetos locais `gamb_maestro`, `gamb_codex_tarefas_gerais`, `gamb_rhid` e `gamb-php-serve`.
+- Cinco projetos ChatGPT foram inventariados, mas não expõem diretório local nem mecanismo de instalação de `AGENTS.md` por esta superfície.
+
+Outros computadores físicos não apareceram como hosts conectados. A instalação neles exige que o dispositivo esteja conectado ao Codex ou que receba o VSIX e as configurações por um canal de sincronização próprio.
 
 ## Como o Maestro deve operar
 

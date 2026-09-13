@@ -1,4 +1,12 @@
-# Gamb Maestro — regras de trabalho
+# Gamb Maestro - regras de trabalho
+
+<!-- GAMB-MAESTRO-AUTO -->
+## Entrada automática Gamb Maestro
+
+Em cada solicitação deste projeto, aplique a skill [gamb-maestro-entry](C:/Users/gambe/.codex/skills/gamb-maestro-entry/SKILL.md). Use também [gamb-maestro-pilot](C:/Users/gambe/.codex/skills/gamb-maestro-pilot/SKILL.md) e, para continuidade do próprio Maestro, [gamb-maestro-continue](C:/Users/gambe/.codex/skills/gamb-maestro-continue/SKILL.md).
+
+Leia primeiro `MAESTRO-CONSOLIDADO.md` e `docs/STATUS.md`. Codex conduz; workers atuam somente por chamada explícita ou delegação autorizada, sem fallback pago, publicação ou recorrência implícita.
+<!-- /GAMB-MAESTRO-AUTO -->
 
 Leia primeiro este arquivo e `docs/STATUS.md`.
 
