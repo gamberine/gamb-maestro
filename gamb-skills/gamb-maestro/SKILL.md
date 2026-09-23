@@ -15,6 +15,8 @@ Leia nesta ordem:
 
 Não carregue o repositório inteiro sem motivo.
 
+Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute a checagem de atualização no início de sessões relevantes se o ambiente permitir. Se houver versão nova, informe-a; não atualize silenciosamente.
+
 ## Fluxo obrigatório
 
 1. Classifique a intenção.
@@ -23,8 +25,8 @@ Não carregue o repositório inteiro sem motivo.
 4. Aplique `gamb-workspace-guard`.
 5. Aplique `gamb-critical-change` quando houver DB, regra de negócio, auth, configuração ou arquivo global.
 6. Aplique `gamb-reuse` antes de criar código/componente/CSS.
-7. Consulte o Continuity Guard antes e durante tarefas longas.
-8. Escolha sub-skill especializada.
+7. Consulte `gamb-continuity-guard` antes e durante tarefas longas.
+8. Escolha sub-skill especializada pelo registry.
 9. Escolha provider por sensibilidade, capability, quota confiável, custo e complexidade.
 10. Execute uma unidade verificável.
 11. Rode validações e gates aplicáveis.
@@ -48,6 +50,8 @@ Não carregue o repositório inteiro sem motivo.
 Se consumo confiável >5%, siga.
 Se <=5% e >2%, gere checkpoint + plano restante e decida CONTINUE ou ROUTE.
 Se <=2%, RESERVE MODE: apenas checkpoint, relatório, handoff e routing.
+
+A missão continua mesmo quando uma sessão/provider precisa terminar.
 
 ## Saída
 
