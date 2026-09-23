@@ -1,5 +1,28 @@
 # Gamb Maestro: consolidação canônica
 
+<!-- REV09-CURRENT-STATE -->
+## Estado canônico atual — REV.09
+
+**Atualizado:** 2026-09-23  
+**Ecossistema de skills:** 0.9.0 / REV.09  
+**Runtime VS Code comprovado:** 0.7.0 / REV.07  
+**Repositório:** `gamberine/gamb-maestro`, privado, canal estável `main`
+
+A REV.09 consolida o master `gamb-maestro` e o registry `gamb-*`. Ela não declara uma nova versão do VSIX: o runtime comprovado continua 0.7.0 até uma revisão própria.
+
+Fontes operacionais atuais:
+- `docs/GAMB-MAESTRO-REV09-CONSOLIDACAO.md`: arquitetura, invariantes e sub-skills;
+- `gamb-skills/registry.json`: catálogo versionado;
+- `docs/STATUS.md`: estado comprovado e pendências;
+- `distribution/channel-stable.json`: canal de distribuição;
+- `INSTALL.md`: ponto fixo de instalação.
+
+Invariantes novas: proteger alterações existentes e arquivos críticos; Design System/Framework/reuso antes de CSS novo; continuidade com checkpoint em <=5% e reserva em <=2%; Security e Accessibility como Quality Gates; Admin Ops em AUTO/GUIDED/PREPARE; Task Composer + Prompt Task; notificações de atualização sem instalação silenciosa.
+
+O conteúdo histórico abaixo permanece preservado como evidência das revisões anteriores.
+
+---
+
 **Atualizado:** 2026-09-13
 **Versão comprovada:** 0.7.0 / REV.07
 **Repositório:** `gamberine/gamb-maestro`, privado, branch principal `main`

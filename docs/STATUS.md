@@ -1,53 +1,63 @@
 # Status do Gamb Maestro
 
-**Atualizado:** 2026-09-13
-**Revisão:** REV.07 / versão 0.7.0
-**Etapa ativa:** dashboard operacional, consolidação e instalação local
-**Estado:** concluído e instalado localmente
+**Atualizado:** 2026-09-23  
+**Revisão de arquitetura/skills:** REV.09 / 0.9.0  
+**Runtime VS Code comprovado:** 0.7.0 / REV.07  
+**Etapa ativa:** consolidação do ecossistema `gamb-*` e distribuição estável  
+**Estado:** REV.09 preparada para integração; runtime VS Code permanece REV.07 até atualização própria
 
 ## Verdades atuais
 
-- O repositório privado `gamberine/gamb-maestro` tem `main` como referência remota; a REV.07 está sendo preparada na branch `codex/rev-07`.
-- O Codex é o condutor. Workers não fecham tarefas nem integram diffs sem revisão.
-- O núcleo contém política de provider e custo, `ExecutionGuard`, `FileCheckpointStore`, `AntigravityAdapter`, `WorkspaceLeaseManager`, `StagingSandbox` e `DelegatedCycleRunner`.
-- O Antigravity possui adapter oficial e runtime local detectado. A versão local observada nesta revisão é `agy.exe 1.2.2`; a extensão Google Antigravity observada é `1.3.0`.
-- GLM e Hermes permanecem experimentais e desativados. A REV.07 permite guardar uma chave GLM no `SecretStorage`, sem habilitar chamadas, e detecta a presença da CLI Hermes.
-- A extensão 0.7.0 possui painel interativo para estado de providers e criação, pausa e retomada de checkpoints.
-- Checkpoints persistem metadados fechados no armazenamento local da extensão. Prompts, respostas, cookies, tokens e credenciais são proibidos.
-- O arquivo canônico está em `MAESTRO-CONSOLIDADO.md`; o guia de uso está em `apps/vscode-extension/GUIA-REV.07.md`.
-- A entrada automática está aplicada aos quatro projetos locais conhecidos e às configurações globais de Codex, Antigravity e Copilot; somente o host `Local` estava conectado em 2026-09-13.
+- O repositório oficial é `gamberine/gamb-maestro`, privado, com `main` como canal estável.
+- A REV.09 substitui `gamb-maestro-pilot` como entrada principal por `gamb-maestro`; skills antigas permanecem somente para compatibilidade/migração.
+- O registry oficial das novas skills está em `gamb-skills/registry.json`.
+- O núcleo de código REV.07 continua contendo política de provider/custo, `ExecutionGuard`, `FileCheckpointStore`, `AntigravityAdapter`, `WorkspaceLeaseManager`, `StagingSandbox` e `DelegatedCycleRunner`.
+- A extensão VS Code comprovada continua em 0.7.0. A versão 0.9.0 refere-se ao ecossistema de skills e às regras da REV.09, não ao VSIX.
+- Antigravity continua como integração externa comprovada. Outros providers só podem ser tratados como disponíveis após evidência atual.
+- Checkpoints e relatórios não devem armazenar prompts, respostas, cookies, tokens ou credenciais.
 
-## Segurança da REV.07
+## Invariantes REV.09
 
-- Webview com Content Security Policy e nonce criptográfico.
-- Escape de conteúdo dinâmico antes da renderização HTML.
-- Lista fechada de mensagens e validação de tamanho, provider e transição de estado.
-- Chave GLM no `SecretStorage`; nenhum segredo no Git ou nos checkpoints.
-- Sem fallback pago e sem chamada GLM/Hermes durante a implementação.
-- Dependências atualizadas para remover o alerta de segurança do Vitest; `npm audit` sem vulnerabilidades conhecidas após a atualização.
+- RE-READ BEFORE EDIT.
+- NEVER OVERWRITE UNKNOWN CHANGES.
+- NEVER TOUCH CRITICAL DATA WITHOUT APPROVAL.
+- DESIGN SYSTEM FIRST → FRAMEWORK SECOND → SEARCH EXISTING → EXTEND → CREATE ONLY IF NECESSARY.
+- CHECK RESOURCES → CHECK WORKSPACE → CHECKPOINT BEFORE RISK → NEVER LOSE TASK STATE.
+- <=5% de quota confiável: checkpoint + plano restante + decisão CONTINUE/ROUTE.
+- <=2%: reserve mode; somente checkpoint, relatório, handoff e routing.
+- Nunca inventar quota; sempre registrar origem da medição.
 
-## Aceite da etapa
+## Distribuição
 
-- [x] comparar checkout local e remoto antes da alteração;
-- [x] revisar alterações mais recentes e corrigir regressões do teste/documentação;
-- [x] implementar painel e controles da REV.07;
-- [x] consolidar referências acessíveis de chats e projetos;
-- [x] documentar GLM, Hermes, funcionalidades e limites;
-- [x] aprovar checks, testes unitários, integração VS Code e auditoria final;
-- [x] empacotar e instalar o VSIX nos quatro perfis locais;
-- [x] revisar o índice Git filtrado para sincronização com o remoto.
+- Canal: `distribution/channel-stable.json`.
+- Instalação: `INSTALL.md` + `scripts/install-gamb-maestro.ps1`.
+- Verificação: `scripts/check-gamb-maestro-update.ps1`.
+- Política: `notify-before-install`.
+- Cada instalação grava `~/.gamb-maestro/install.json`.
+- O repositório é privado; consulta/instalação remota exige GitHub autenticado.
 
-## Evidência de instalação
+## Quality/Guards adicionados
 
-- Artefato: `outputs/gamb-maestro-REV.07.vsix`, mantido somente no ambiente local e ignorado pelo Git.
-- SHA-256: `30A934300F18C078DD42512F079A9517D7BEE372BE161836B146A78467FF79CE`.
-- Perfis verificados com `gamberine.gamb-maestro-vscode@0.7.0`: padrão, `Gamberine_VsCode_Desktop`, `GamberineVscodeGit` e `Agents`.
-- Teste do Extension Development Host: `GAMB_MAESTRO_VSCODE_RUNTIME_OK` com versão 0.7.0.
+- `gamb-workspace-guard`
+- `gamb-critical-change`
+- `gamb-reuse`
+- `gamb-continuity-guard`
+- `gamb-security`
+- `gamb-accessibility`
+- `gamb-css-to-variable`
+- `gamb-css-to-framework`
+- `gamb-admin-ops`
+- `gamb-php-wordpress`
+- `gamb-design`
+- `gamb-automation`
+- `gamb-handoff`
+- `gamb-task-composer`
+- `gamb-prompt-task`
+
+## Validação
+
+A consolidação e os arquivos de distribuição foram preparados via GitHub. Os checks locais de runtime (`npm run check`, `npm test`, `npm run check:agents`, `npm run test:antigravity`) ainda precisam ser executados em um checkout antes de declarar uma atualização de código/VSIX concluída.
 
 ## Próximo passo único
 
-Planejar a ligação do dashboard ao executor delegado, preservando confirmação de escopo, staging e revisão do diff.
-
-## Limite operacional
-
-Criar ou retomar um checkpoint no dashboard não executa um worker. A ligação do painel ao executor delegado fica para uma etapa própria, com confirmação de escopo, staging, testes e revisão de diff pelo Codex.
+Validar a REV.09 em checkout local, especialmente `check:agents` e os scripts PowerShell, antes de promover qualquer mudança futura no runtime VS Code.
