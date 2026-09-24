@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gamb Maestro — Manual REV.09.2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gamberine/gamb_variaveis@v1.0.2/dist/gamb-design-system.min.css">
+<link rel="stylesheet" href="./gamb-maestro-ui.css">
+</head>
+<body>
+<header class="gm-top"><div class="gm-wrap gm-top__inner"><div class="gm-brand">Gamb Maestro · Manual</div><a class="gm-btn gm-btn--primary btn-primary" href="./download/gamb-maestro-global.zip">Download global</a></div></header>
+<main>
+<section class="gm-wrap gm-hero">
+<div><div class="gm-eyebrow">REV.09.2 / skills 0.9.2</div><h1 class="gm-title">Instalar uma vez.<br>Usar em qualquer projeto.</h1><p class="gm-lead">O Gamb Maestro é instalado no perfil do usuário, injeta um bootstrap global nos clientes suportados e não cria arquivos de instalação dentro dos workspaces.</p></div>
+<div class="gm-card gm-install"><h2>Instalação recomendada</h2><div class="gm-code">irm https://gamberine.github.io/gamb-maestro/install.ps1 | iex</div><div class="gm-actions"><a class="gm-btn gm-btn--primary btn-primary" href="./download/gamb-maestro-global.zip">Baixar ZIP</a><a class="gm-btn" href="./channel.json">Canal stable</a></div></div>
+</section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">1 · pré-requisitos</div><h2>O que você precisa</h2>
+<p>Windows com PowerShell e acesso HTTPS ao GitHub Pages. O instalador não exige Git local. Codex, Gemini/Antigravity e Copilot são os clientes globais atualmente modelados; outros entram por adapters quando houver suporte comprovado.</p>
+<div class="gm-callout"><b>Importante:</b> o pacote global de Pages é público e contém somente skills, registry e adaptadores aprovados. O repositório de desenvolvimento pode continuar privado.</div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">2 · o que é instalado</div><h2>Pasta global do usuário</h2>
+<div class="gm-code">~/.gamb-maestro/
+├── current/
+├── versions/
+├── backups/
+├── state/
+│   └── install.json
+└── bin/
+    ├── gamb.ps1
+    ├── gamb.cmd
+    └── check-update.ps1</div>
+<p>O instalador baixa <code>channel.json</code>, obtém o ZIP, valida SHA-256, guarda a versão e atualiza o bootstrap global. Nenhum <code>.git</code> é criado.</p>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">3 · contexto automático</div><h2>$gamb-maestro em toda tarefa suportada</h2>
+<p>O instalador escreve somente um bloco delimitado nas instruções globais dos clientes suportados. Se o arquivo já existir, o conteúdo anterior é preservado e recebe backup.</p>
+<div class="gm-grid gm-grid--3">
+<div class="gm-card"><h3>Codex</h3><p><code>~/.codex/AGENTS.md</code> + cópia das skills para <code>~/.codex/skills</code>.</p></div>
+<div class="gm-card"><h3>Gemini / Antigravity</h3><p><code>~/.gemini/GEMINI.md</code> recebe o bootstrap global.</p></div>
+<div class="gm-card"><h3>Copilot</h3><p><code>~/.copilot/instructions/gamb-maestro.instructions.md</code> recebe o bootstrap.</p></div>
+</div>
+<div class="gm-callout" style="margin-top:18px">“Qualquer LLM” significa qualquer cliente com adapter/instrução global suportado. O Maestro não finge integração universal onde o cliente não expõe mecanismo de contexto global.</div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">4 · chamada manual</div><h2>Skill Selector simplificado</h2>
+<p>Ao chamar <code>$gamb-maestro</code> ou uma sub-skill, o selector resolve duas categorias, e somente duas:</p>
+<div class="gm-grid gm-grid--2">
+<div class="gm-card gm-required"><h3>Ativas obrigatoriamente <span class="gm-tooltip" title="Required é necessário para segurança, integridade ou execução correta.">?</span></h3><p><code>requires</code> é ativado automaticamente e não aparece como opção marcável. Cada item mostra tooltip “Obrigatório” com o motivo.</p></div>
+<div class="gm-card gm-contextual"><h3>Skills de contexto</h3><p><code>contextual</code> unifica recomendados e sugeridos. Pode chegar pré-marcado, mas o usuário pode marcar ou desmarcar.</p></div>
+</div>
+<div class="gm-actions"><span class="gm-btn gm-btn--primary">Confirmar</span><span class="gm-btn">Sem mais skills de contexto</span><span class="gm-btn">Personalizar</span></div>
+<p><a href="./selector.html">Abrir o seletor web</a>. Ele monta e copia a chamada pronta para o chat. Inserção direta depende da API do host/cliente.</p>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">5 · exemplo</div><h2>Chamando uma sub-skill</h2>
+<div class="gm-code">$gamb-css-to-variable
+
+Ativas obrigatoriamente:
+  gamb-workspace-guard
+  Motivo: protege alterações locais antes da reescrita.
+
+Skills de contexto:
+  ☑ gamb-reuse
+  ☑ gamb-accessibility
+  ☐ gamb-css-to-framework
+
+Ações:
+  Confirmar | Sem mais skills de contexto | Personalizar</div>
+<p>O usuário não precisa confirmar o required. Ele apenas controla o grupo contextual.</p>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">6 · atualização e rollback</div><h2>Administração global</h2>
+<div class="gm-grid gm-grid--4">
+<div class="gm-card"><h3>status</h3><div class="gm-code">gamb status</div></div>
+<div class="gm-card"><h3>skills</h3><div class="gm-code">gamb skills</div></div>
+<div class="gm-card"><h3>update</h3><div class="gm-code">gamb update</div></div>
+<div class="gm-card"><h3>rollback</h3><div class="gm-code">gamb rollback</div></div>
+</div>
+<p>O update reutiliza o mesmo instalador estável. O rollback volta para a versão anterior registrada sem alterar o workspace.</p>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">7 · segurança</div><h2>Instalação verificada</h2>
+<p>O bootstrap é servido por HTTPS no GitHub Pages. O pacote baixado é verificado contra SHA-256 publicado em <code>channel.json</code>. Os arquivos globais existentes recebem backup antes de o bloco Gamb ser atualizado.</p>
+<div class="gm-callout"><b>Uma linha com <code>irm | iex</code> é propositalmente conveniente.</b> Quem quiser revisar antes pode abrir <a href="./install.ps1">install.ps1</a>, baixar o ZIP manualmente e consultar <a href="./channel.json">channel.json</a>.</div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">8 · continuidade</div><h2>Não esgotar provider</h2>
+<div class="gm-grid gm-grid--3">
+<div class="gm-card"><h3>&gt; 5%</h3><p>Execução normal.</p></div>
+<div class="gm-card"><h3>≤ 5%</h3><p>Checkpoint + Remaining Plan + CONTINUE/ROUTE.</p></div>
+<div class="gm-card"><h3>≤ 2%</h3><p>Reserve Mode: só checkpoint, relatório, handoff e routing.</p></div>
+</div>
+<p>Percentuais só podem ser usados quando a origem da medição é confiável.</p>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">9 · design system</div><h2>Base fixa Gamb</h2>
+<div class="gm-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gamberine/gamb_variaveis@v1.0.2/dist/gamb-design-system.min.css"&gt;</div>
+<p>A interface consome tokens <code>--gamb-*</code>, botões e bridges já publicados. Não adiciona Tailwind ou PrimeNG como dependências. Quando esses frameworks existirem no produto, a ponte deve reutilizar os tokens do Gamb DS.</p>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">10 · status real</div><h2>Skills e runtime continuam separados</h2>
+<div class="gm-grid gm-grid--2">
+<div class="gm-card"><h3>Ecossistema de skills</h3><p><b>0.9.2 / REV.09.2.</b> Inclui Capability Admin, Skill Selector, distribuição global e contrato required/contextual.</p></div>
+<div class="gm-card"><h3>Runtime VS Code comprovado</h3><p><b>0.7.0 / REV.07.</b> A extensão ainda não deve ser descrita como se já tivesse o seletor visual e a instalação multi-origem integrados ao painel.</p></div>
+</div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">11 · GitHub Pages</div><h2>Deploy automático</h2>
+<p>O workflow publica apenas <code>site/</code> e um pacote global montado durante o build. O restante do repositório privado não é enviado ao Pages.</p>
+<div class="gm-callout">Se o repositório continuar privado, GitHub Pages exige plano compatível com Pages em repositório privado. Além disso, o site Pages é público. Se a conta não permitir Pages privado, a alternativa é um repositório público mínimo contendo somente os artefatos de distribuição.</div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">12 · download</div><h2>Instale ou baixe</h2>
+<div class="gm-actions"><a class="gm-btn gm-btn--primary btn-primary" href="./download/gamb-maestro-global.zip">Download Gamb Maestro Global</a><a class="gm-btn" href="./install.ps1">Ver instalador</a><a class="gm-btn" href="./apresentacao_gamb_maestro_rev091.html#fluxo">Apresentação</a></div>
+</div></section>
+</main>
+<footer class="gm-wrap gm-footer">Manual REV.09.2 · Gamb Maestro global · workspaceMutation=false.</footer>
+</body></html>
