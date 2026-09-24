@@ -1,23 +1,37 @@
 # Gamb Maestro: consolidação canônica
 
 <!-- REV09-CURRENT-STATE -->
-## Estado canônico atual — REV.09
+## Estado canônico atual — REV.09.2
 
-**Atualizado:** 2026-09-23  
-**Ecossistema de skills:** 0.9.0 / REV.09  
+**Atualizado:** 2026-09-24  
+**Ecossistema de skills:** 0.9.2 / REV.09.2  
 **Runtime VS Code comprovado:** 0.7.0 / REV.07  
 **Repositório:** `gamberine/gamb-maestro`, privado, canal estável `main`
 
-A REV.09 consolida o master `gamb-maestro` e o registry `gamb-*`. Ela não declara uma nova versão do VSIX: o runtime comprovado continua 0.7.0 até uma revisão própria.
+A REV.09.2 consolida o master `gamb-maestro`, o registry `gamb-*`, Skill Selector e distribuição global via GitHub Pages. Ela não declara uma nova versão do VSIX: o runtime comprovado continua 0.7.0 até uma revisão própria.
 
 Fontes operacionais atuais:
 - `docs/GAMB-MAESTRO-REV09-CONSOLIDACAO.md`: arquitetura, invariantes e sub-skills;
 - `gamb-skills/registry.json`: catálogo versionado;
 - `docs/STATUS.md`: estado comprovado e pendências;
-- `distribution/channel-stable.json`: canal de distribuição;
-- `INSTALL.md`: ponto fixo de instalação.
+- `distribution/channel-stable.json`: metadados do canal;
+- `docs/DISTRIBUICAO-REV09.2.md`: distribuição global sem clone;
+- `docs/SKILL-SELECTOR-REV09.2.md`: required/contextual;
+- `docs/PROMPT-STITCH-IDENTIDADE-VISUAL-REV09.2.md`: direção visual;
+- `INSTALL.md`: instalação global de uma linha.
 
-Invariantes novas: proteger alterações existentes e arquivos críticos; Design System/Framework/reuso antes de CSS novo; continuidade com checkpoint em <=5% e reserva em <=2%; Security e Accessibility como Quality Gates; Admin Ops em AUTO/GUIDED/PREPARE; Task Composer + Prompt Task; notificações de atualização sem instalação silenciosa.
+Invariantes atuais: proteger alterações existentes e arquivos críticos; Design System/Framework/reuso antes de CSS novo; continuidade com checkpoint em <=5% e reserva em <=2%; Security e Accessibility como Quality Gates; Admin Ops em AUTO/GUIDED/PREPARE; Task Composer + Prompt Task; `requires` automático e `contextual` controlável; instalação global não modifica workspaces.
+
+
+### Distribuição e seleção REV.09.2
+
+- comando alvo: `irm https://gamberine.github.io/gamb-maestro/install.ps1 | iex`;
+- pacote global em `~/.gamb-maestro`, sem clone Git permanente;
+- GitHub Actions monta apenas artefatos públicos aprovados e calcula SHA-256;
+- bootstrap global modelado para Codex, Gemini/Antigravity e Copilot;
+- `gamb-skill-selector` resolve required automaticamente e mostra somente skills contextuais como escolhas;
+- recomendados e sugeridos foram unificados em `contextual`;
+- documentação visual usa Gamb Design System v1.0.2 sem adicionar Tailwind/PrimeNG como dependências.
 
 O conteúdo histórico abaixo permanece preservado como evidência das revisões anteriores.
 
