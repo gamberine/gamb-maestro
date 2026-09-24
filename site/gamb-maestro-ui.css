@@ -1,0 +1,59 @@
+/*gamberine: camada visual minima do Gamb Maestro sobre o Gamb Design System */
+:root{
+  --gm-bg:var(--gamb-background,#f2f4f7);
+  --gm-surface:var(--gamb-surface,#fff);
+  --gm-text:var(--gamb-text,#191b1c);
+  --gm-muted:var(--gamb-text-muted,#575f6d);
+  --gm-border:var(--gamb-border,#d7dee6);
+  --gm-primary:var(--gamb-primary,#ed3224);
+  --gm-secondary:var(--gamb-secondary,#1b5866);
+  --gm-accent:var(--gamb-accent,#ff4089);
+  --gm-success:var(--gamb-success,#16a34a);
+  --gm-warning:var(--gamb-warning,#f59e0b);
+  --gm-danger:var(--gamb-danger,#dc2626);
+  --gm-radius:18px;
+  --gm-shadow:0 18px 50px rgba(25,27,28,.09);
+  --gm-max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--gm-bg);color:var(--gm-text);font-family:var(--gamb-font-primary,system-ui,sans-serif)}
+a{color:inherit}
+.gm-wrap{width:min(var(--gm-max),calc(100% - 32px));margin-inline:auto}
+.gm-top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--gm-border);background:color-mix(in srgb,var(--gm-surface) 90%,transparent);backdrop-filter:blur(16px)}
+.gm-top__inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.gm-brand{font-weight:800;letter-spacing:-.02em}
+.gm-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--gm-border);border-radius:999px;font:600 12px/1 var(--gamb-font-secondary,system-ui)}
+.gm-badge--ok{border-color:color-mix(in srgb,var(--gm-success) 45%,var(--gm-border));color:var(--gm-success)}
+.gm-badge--warn{border-color:color-mix(in srgb,var(--gm-warning) 45%,var(--gm-border));color:color-mix(in srgb,var(--gm-warning) 75%,black)}
+.gm-hero{padding:88px 0 68px;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+.gm-eyebrow{font:700 12px/1 var(--gamb-font-secondary,system-ui);text-transform:uppercase;letter-spacing:.16em;color:var(--gm-secondary)}
+.gm-title{font-size:clamp(44px,7vw,84px);line-height:.94;letter-spacing:-.055em;margin:14px 0 20px}
+.gm-lead{font-size:clamp(18px,2vw,22px);line-height:1.55;color:var(--gm-muted);max-width:760px}
+.gm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.gm-btn{appearance:none;border:1px solid var(--gm-border);border-radius:12px;padding:11px 15px;background:var(--gm-surface);color:var(--gm-text);font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.gm-btn:hover{border-color:var(--gamb-border-hover,var(--gm-secondary))}
+.gm-btn--primary,.btn-primary.gm-btn{background:var(--gm-primary);border-color:var(--gm-primary);color:var(--gamb-primary-foreground,#fff)}
+.gm-btn--secondary{background:var(--gm-secondary);border-color:var(--gm-secondary);color:var(--gamb-secondary-foreground,#fff)}
+.gm-btn--ghost{background:transparent}
+.gm-card{background:var(--gm-surface);border:1px solid var(--gm-border);border-radius:var(--gm-radius);box-shadow:var(--gm-shadow);padding:22px}
+.gm-grid{display:grid;gap:18px}.gm-grid--2{grid-template-columns:repeat(2,1fr)}.gm-grid--3{grid-template-columns:repeat(3,1fr)}.gm-grid--4{grid-template-columns:repeat(4,1fr)}
+.gm-section{padding:72px 0;scroll-margin-top:70px}
+.gm-section h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;line-height:1.02;margin:0 0 16px}
+.gm-section p{color:var(--gm-muted)}
+.gm-code{background:var(--gamb-contrast,#191b1c);color:var(--gamb-on-dark,#fff);border-radius:14px;padding:16px 18px;overflow:auto;font-family:var(--gamb-font-number,ui-monospace,monospace);font-size:13px;white-space:pre-wrap}
+.gm-flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gm-step{padding:9px 12px;border:1px solid var(--gm-border);border-radius:10px;background:var(--gm-surface);font:700 12px/1.2 var(--gamb-font-secondary,system-ui)}
+.gm-step--hot{border-color:var(--gm-primary);color:var(--gm-primary)}
+.gm-arrow{color:var(--gm-muted)}
+.gm-required{border-left:4px solid var(--gm-danger);background:color-mix(in srgb,var(--gm-danger) 7%,var(--gm-surface))}
+.gm-contextual{border-left:4px solid var(--gm-secondary)}
+.gm-tooltip{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gm-muted);color:#fff;font:700 11px/1 system-ui;cursor:help}
+.gm-checkbox{display:flex;align-items:flex-start;gap:10px;padding:10px 0}
+.gm-checkbox input{margin-top:5px;accent-color:var(--gm-primary)}
+.gm-kbd{font-family:var(--gamb-font-number,ui-monospace,monospace);font-size:.9em;background:var(--gamb-background-muted,#dfe2e7);padding:2px 6px;border-radius:6px}
+.gm-callout{padding:18px;border-radius:14px;background:color-mix(in srgb,var(--gm-secondary) 7%,var(--gm-surface));border:1px solid color-mix(in srgb,var(--gm-secondary) 24%,var(--gm-border))}
+.gm-install{border:2px solid color-mix(in srgb,var(--gm-primary) 55%,var(--gm-border));background:linear-gradient(135deg,color-mix(in srgb,var(--gm-primary) 6%,var(--gm-surface)),var(--gm-surface))}
+.gm-footer{padding:36px 0 64px;color:var(--gm-muted);font-size:13px}
+/*gamberine: usamos somente tokens, botoes e bridges ja publicados pelo Gamb DS; nao carregamos Tailwind ou PrimeNG como dependencias. */
+@media(max-width:900px){.gm-hero{grid-template-columns:1fr}.gm-grid--4,.gm-grid--3,.gm-grid--2{grid-template-columns:1fr}}
