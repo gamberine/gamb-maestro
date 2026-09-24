@@ -1,7 +1,7 @@
 # Gamb Maestro — Consolidação REV.09
 
 **Data:** 2026-09-23  
-**Escopo:** arquitetura operacional, skill master, sub-skills `gamb-*`, continuidade, segurança, acessibilidade, reuso, admin e distribuição.
+**Escopo:** arquitetura operacional, skill master, sub-skills `gamb-*`, continuidade, segurança, acessibilidade, reuso, admin, Skill Selector e distribuição global.
 
 ## Invariantes
 
@@ -25,7 +25,8 @@ GAMB MAESTRO
 │   └── gamb-capability-admin
 ├── Task Intelligence
 │   ├── gamb-task-composer
-│   └── gamb-prompt-task
+│   ├── gamb-prompt-task
+│   └── gamb-skill-selector
 ├── Continuity
 │   └── gamb-continuity-guard
 ├── Guards
@@ -206,3 +207,32 @@ Lifecycle:
 Regra: **EXTEND BY CONTRACT, NOT BY HARDCODE.**
 
 A REV.09.1 define skill, registry e contrato. Marketplace/painel totalmente automatizado permanece evolução de runtime.
+
+
+## Skill Selector — REV.09.2
+
+Modelo oficial:
+- `requires`: obrigatório e automático;
+- `contextual`: único grupo opcional/contextual.
+
+`requires` não aparece como checkbox. A UI mostra apenas uma área informativa "Ativas obrigatoriamente", com tooltip "Obrigatório" e motivo específico.
+
+`contextual` unifica recomendações e sugestões. Pode chegar pré-selecionado, mas o usuário mantém controle de marcação.
+
+Ações: Confirmar, Sem mais skills de contexto, Personalizar.
+
+Regra: **REQUIRED IS AUTOMATIC; CONTEXTUAL IS USER-CONTROLLABLE.**
+
+## Instalação global — REV.09.2
+
+Comando alvo:
+
+```powershell
+irm https://gamberine.github.io/gamb-maestro/install.ps1 | iex
+```
+
+O GitHub Actions monta um ZIP contendo somente `gamb-skills` e os adaptadores globais aprovados, calcula SHA-256 e publica no GitHub Pages.
+
+A instalação usa `~/.gamb-maestro`, mantém versões/backups, configura o bootstrap global nos clientes suportados e não altera workspaces.
+
+A documentação visual usa o Gamb Design System v1.0.2 como base. Tailwind e PrimeNG não são dependências do Maestro; somente bridges/tokens já publicados são reutilizados quando aplicável.
