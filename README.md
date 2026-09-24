@@ -4,9 +4,9 @@ Orquestração de assistentes com Codex como condutor, workers por capacidade/cu
 
 Leia primeiro [MAESTRO-CONSOLIDADO](MAESTRO-CONSOLIDADO.md) e [STATUS](docs/STATUS.md).
 
-## REV.09 — ecossistema de skills
+## REV.09.2 — ecossistema global de skills
 
-A REV.09 consolida o master `gamb-maestro`, registry de sub-skills, Continuity Guard, Workspace Guard, Critical Change Guard, Reuse Guard, Security, Accessibility, CSS, Admin Ops, Task Composer, Prompt Task, Handoff e plano de distribuição.
+A REV.09.2 consolida o master `gamb-maestro`, registry de sub-skills, Skill Selector, Capability Admin, guards, Quality Gates e distribuição global via GitHub Pages, sem clone local obrigatório.
 
 A especificação completa está em [docs/GAMB-MAESTRO-REV09-CONSOLIDACAO.md](docs/GAMB-MAESTRO-REV09-CONSOLIDACAO.md).
 
@@ -18,8 +18,13 @@ Ponto estável:
 Canal estável:
 [distribution/channel-stable.json](distribution/channel-stable.json)
 
-Plano:
-[docs/DISTRIBUICAO-REV09.md](docs/DISTRIBUICAO-REV09.md)
+Instalação global:
+```powershell
+irm https://gamberine.github.io/gamb-maestro/install.ps1 | iex
+```
+
+Plano atual:
+[docs/DISTRIBUICAO-REV09.2.md](docs/DISTRIBUICAO-REV09.2.md)
 
 O canal usa política `notify-before-install`: detectar nova versão informa a necessidade de atualização, mas não instala silenciosamente.
 
@@ -38,7 +43,7 @@ npm run build
 
 `apps/vscode-extension` contém o painel VS Code; `packages/core` contém contratos, seleção de providers e guard de execução. `.agents` contém o AG Kit usado pelos checks. `gamb-skills` contém as fontes oficiais das skills Gamb.
 
-A extensão VS Code comprovada continua em 0.7.0 até uma revisão específica do runtime. A REV.09 atualiza primeiro o ecossistema de skills, regras e distribuição; não deve ser confundida com versão do VSIX.
+A extensão VS Code comprovada continua em 0.7.0 até uma revisão específica do runtime. A REV.09.2 refere-se ao ecossistema de skills e à distribuição global, não ao VSIX.
 
 ## Entradas e saídas
 
@@ -49,3 +54,16 @@ Entradas de tarefas, respostas de providers, credenciais, sessões e checkpoints
 Backups e entregas locais ficam em `outputs/`; builds em `dist/`; dependências são recuperadas pelo lockfile. Revisar cada diff antes de enviar.
 
 Este repositório não conecta contas nem publica o produto automaticamente. O material de terceiros mantém suas atribuições de origem.
+
+
+## Skill Selector
+
+- `requires`: obrigatório, automático e fora da seleção;
+- `contextual`: grupo único que substitui recomendados/sugeridos;
+- ações: Confirmar, Sem mais skills de contexto, Personalizar.
+
+## Documentação pública
+
+Após o Pages estar habilitado, a documentação e o pacote global ficam em:
+
+https://gamberine.github.io/gamb-maestro/
