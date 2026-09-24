@@ -26,12 +26,13 @@ Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute
 5. Aplique `gamb-critical-change` quando houver DB, regra de negócio, auth, configuração ou arquivo global.
 6. Aplique `gamb-reuse` antes de criar código/componente/CSS.
 7. Consulte `gamb-continuity-guard` antes e durante tarefas longas.
-8. Escolha sub-skill especializada pelo registry.
-9. Escolha provider por sensibilidade, capability, quota confiável, custo e complexidade.
-10. Execute uma unidade verificável.
-11. Rode validações e gates aplicáveis.
-12. Produza evidência, status e próximo passo único.
-13. Use `gamb-handoff` em troca de janela/provider/agente.
+8. Se a tarefa cria, importa ou altera uma capacidade do ecossistema, use `gamb-capability-admin`.
+9. Escolha sub-skill especializada pelo registry.
+10. Escolha provider por sensibilidade, capability, quota confiável, custo e complexidade.
+11. Execute uma unidade verificável.
+12. Rode validações e gates aplicáveis.
+13. Produza evidência, status e próximo passo único.
+14. Use `gamb-handoff` em troca de janela/provider/agente.
 
 ## Invariantes
 
@@ -44,6 +45,8 @@ Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute
 - Nunca ativar custo pago silenciosamente.
 - Nunca usar banco como atalho para operação administrativa.
 - Nunca declarar conclusão sem evidência.
+- EXTEND BY CONTRACT, NOT BY HARDCODE.
+- Novas capacidades devem ser administráveis por registry/manifest e admitir mais de uma fonte quando aplicável.
 
 ## Continuity
 
