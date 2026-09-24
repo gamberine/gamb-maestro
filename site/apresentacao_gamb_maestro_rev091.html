@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gamb Maestro — Apresentação REV.09.2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gamberine/gamb_variaveis@v1.0.2/dist/gamb-design-system.min.css">
+<link rel="stylesheet" href="./gamb-maestro-ui.css">
+</head>
+<body>
+<header class="gm-top"><div class="gm-wrap gm-top__inner"><div class="gm-brand">Gamb Maestro</div><a class="gm-btn gm-btn--primary btn-primary" href="./download/gamb-maestro-global.zip">Download</a></div></header>
+<main>
+<section class="gm-wrap gm-hero">
+<div><div class="gm-eyebrow">REV.09.2 · distribuição global</div><h1 class="gm-title">Orquestração que acompanha o trabalho.</h1><p class="gm-lead">O Gamb Maestro transforma pedidos em planos executáveis, resolve as skills necessárias, protege o workspace, seleciona providers e preserva continuidade sem exigir um repositório local de instalação.</p><div class="gm-actions"><a class="gm-btn gm-btn--primary btn-primary" href="#fluxo">Ver fluxo</a><a class="gm-btn" href="./manual_gamb_maestro_rev091.html">Manual</a><a class="gm-btn" href="./selector.html">Testar seletor</a></div></div>
+<div class="gm-card gm-install"><div class="gm-eyebrow">instalar em uma linha</div><h2>Global. Único. Reversível.</h2><div class="gm-code">irm https://gamberine.github.io/gamb-maestro/install.ps1 | iex</div><div class="gm-actions"><a class="gm-btn gm-btn--primary btn-primary" href="./download/gamb-maestro-global.zip">Baixar pacote global</a><a class="gm-btn" href="./channel.json">Ver canal stable</a></div><p>Instala em <span class="gm-kbd">~/.gamb-maestro</span>, adiciona o bootstrap global nos clientes suportados e não cria arquivos no workspace.</p></div>
+</section>
+
+<section class="gm-section" id="fluxo"><div class="gm-wrap">
+<div class="gm-eyebrow">fluxo atualizado</div><h2>Do contexto global ao aceite</h2>
+<div class="gm-flow">
+<span class="gm-step gm-step--hot">Global Bootstrap</span><span class="gm-arrow">→</span>
+<span class="gm-step">gamb-maestro</span><span class="gm-arrow">→</span>
+<span class="gm-step">Task Composer</span><span class="gm-arrow">→</span>
+<span class="gm-step gm-step--hot">Requires automáticos</span><span class="gm-arrow">→</span>
+<span class="gm-step">Contextual Selector</span><span class="gm-arrow">→</span>
+<span class="gm-step">Guards</span><span class="gm-arrow">→</span>
+<span class="gm-step">Provider Router</span><span class="gm-arrow">→</span>
+<span class="gm-step">Execution</span><span class="gm-arrow">→</span>
+<span class="gm-step">Quality Gates</span><span class="gm-arrow">→</span>
+<span class="gm-step gm-step--hot">Evidence + Handoff</span>
+</div>
+<div class="gm-grid gm-grid--2" style="margin-top:22px">
+<div class="gm-card gm-required"><h3>Requires são invisíveis para decisão <span class="gm-tooltip" title="São necessários para segurança, integridade ou funcionamento da tarefa.">?</span></h3><p>Entram automaticamente na execução. A interface apenas informa quais estão ativas e por quê. O usuário não precisa confirmar nem pode removê-las enquanto a condição obrigatória existir.</p></div>
+<div class="gm-card gm-contextual"><h3>Contextual é a única lista opcional</h3><p>As antigas categorias “recomendadas” e “sugeridas” deixam de existir. Uma única lista contextual pode vir pré-selecionada, mas continua sob controle do usuário.</p></div>
+</div>
+<div class="gm-actions"><span class="gm-btn gm-btn--primary">Confirmar</span><span class="gm-btn">Sem mais skills de contexto</span><span class="gm-btn">Personalizar</span></div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">arquitetura</div><h2>Master pequeno, capacidades extensíveis</h2>
+<div class="gm-grid gm-grid--4">
+<div class="gm-card"><h3>Task Intelligence</h3><p>Task Composer + Prompt Task traduzem intenção em contrato operacional.</p></div>
+<div class="gm-card"><h3>Capability Plane</h3><p>Registry, Skill Selector e Capability Admin permitem crescer por contrato.</p></div>
+<div class="gm-card"><h3>Guards</h3><p>Workspace, Critical Change, Reuse e Continuity reduzem risco e perda de trabalho.</p></div>
+<div class="gm-card"><h3>Quality</h3><p>Tests, Security e Accessibility produzem evidência antes do aceite.</p></div>
+</div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">instalação global</div><h2>Sem Git local, sem sujeira no projeto</h2>
+<div class="gm-grid gm-grid--3">
+<div class="gm-card"><h3>Pages</h3><p>GitHub Actions publica somente o pacote global aprovado, instalador, manifest, registry e documentação visual.</p></div>
+<div class="gm-card"><h3>SHA-256</h3><p>O bootstrap baixa <code>channel.json</code>, verifica o hash do ZIP e só então instala.</p></div>
+<div class="gm-card"><h3>Rollback</h3><p>Versões ficam em <code>~/.gamb-maestro/versions</code>. A anterior pode ser retomada sem mexer no workspace.</p></div>
+</div>
+<div class="gm-callout" style="margin-top:18px"><b>Contexto automático:</b> Codex, Gemini/Antigravity e Copilot recebem um bloco global delimitado. Outros clientes entram por adapters quando forem comprovados. “Qualquer LLM” significa qualquer cliente suportado, não um mecanismo universal fora das APIs de cada cliente.</div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">seleção manual</div><h2>Chame uma skill e deixe o Maestro completar o contexto</h2>
+<div class="gm-code">$gamb-css-to-variable
+
+Ativas obrigatoriamente:
+  gamb-workspace-guard   [Obrigatório: protege alterações locais]
+
+Skills de contexto:
+  ☑ gamb-reuse
+  ☑ gamb-accessibility
+  ☐ gamb-css-to-framework
+
+[ Confirmar ] [ Sem mais skills de contexto ] [ Personalizar ]</div>
+<p>A versão web do seletor copia a chamada pronta para o chat. A inserção direta no campo de conversa depende do host/cliente e será conectada ao runtime quando a API do cliente permitir.</p>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">continuity guard</div><h2>A missão continua mesmo quando o provider não pode</h2>
+<div class="gm-grid gm-grid--3">
+<div class="gm-card"><h3>&gt; 5%</h3><p>Execução normal, com roteamento por custo/capacidade.</p></div>
+<div class="gm-card"><h3>≤ 5%</h3><p>Checkpoint + plano restante + decisão CONTINUE/ROUTE.</p></div>
+<div class="gm-card"><h3>≤ 2%</h3><p>Reserve Mode: apenas checkpoint, relatório, handoff e routing.</p></div>
+</div></div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">design system</div><h2>Identidade consistente sem framework extra</h2>
+<p>O site e a identidade usam o Gamb Design System v1.0.2 como fonte de tokens. A camada Maestro consome somente tokens, botões e bridges úteis; não importa Tailwind nem PrimeNG como dependências.</p>
+<div class="gm-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gamberine/gamb_variaveis@v1.0.2/dist/gamb-design-system.min.css"&gt;</div>
+<div class="gm-grid gm-grid--3" style="margin-top:18px"><div class="gm-card"><h3>Primary</h3><p><code>--gamb-primary: #ed3224</code></p></div><div class="gm-card"><h3>Secondary</h3><p><code>--gamb-secondary: #1b5866</code></p></div><div class="gm-card"><h3>Accent</h3><p><code>--gamb-accent: #ff4089</code></p></div></div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">onde pode chegar</div><h2>Plano de controle para uma equipe de agentes</h2>
+<div class="gm-grid gm-grid--2">
+<div class="gm-card"><h3>Capability Catalog</h3><p>Instalar, atualizar, ativar, desativar e reverter skills/providers/connectors por um único catálogo.</p></div>
+<div class="gm-card"><h3>Adaptive Routing</h3><p>Provider por sensibilidade, capacidade, quota, contexto, custo e saúde.</p></div>
+<div class="gm-card"><h3>Quality Engine</h3><p>Uma coleta de evidência alimenta Security, Accessibility, Performance, SEO e Code Quality.</p></div>
+<div class="gm-card"><h3>Admin Automation</h3><p>Schema + Browser + AUTO/GUIDED/PREPARE para cadastros reais e verificáveis.</p></div>
+</div>
+<div class="gm-actions" style="margin-top:24px"><a class="gm-btn gm-btn--primary btn-primary" href="./download/gamb-maestro-global.zip">Download Gamb Maestro Global</a><a class="gm-btn" href="./manual_gamb_maestro_rev091.html">Abrir manual</a></div>
+</div></section>
+</main>
+<footer class="gm-wrap gm-footer">REV.09.2 / skills 0.9.2 · runtime VS Code comprovado permanece 0.7.0 / REV.07.</footer>
+</body></html>
