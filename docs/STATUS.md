@@ -1,15 +1,15 @@
 # Status do Gamb Maestro
 
-**Atualizado:** 2026-09-23  
-**Revisão de arquitetura/skills:** REV.09 / 0.9.0  
+**Atualizado:** 2026-09-24  
+**Revisão de arquitetura/skills:** REV.09.1 / 0.9.1  
 **Runtime VS Code comprovado:** 0.7.0 / REV.07  
-**Etapa ativa:** consolidação do ecossistema `gamb-*` e distribuição estável  
+**Etapa ativa:** extensibilidade, documentação visual e distribuição estável  
 **Estado:** REV.09 preparada para integração; runtime VS Code permanece REV.07 até atualização própria
 
 ## Verdades atuais
 
 - O repositório oficial é `gamberine/gamb-maestro`, privado, com `main` como canal estável.
-- A REV.09 substitui `gamb-maestro-pilot` como entrada principal por `gamb-maestro`; skills antigas permanecem somente para compatibilidade/migração.
+- A REV.09/09.1 substitui `gamb-maestro-pilot` como entrada principal por `gamb-maestro`; skills antigas permanecem somente para compatibilidade/migração.
 - O registry oficial das novas skills está em `gamb-skills/registry.json`.
 - O núcleo de código REV.07 continua contendo política de provider/custo, `ExecutionGuard`, `FileCheckpointStore`, `AntigravityAdapter`, `WorkspaceLeaseManager`, `StagingSandbox` e `DelegatedCycleRunner`.
 - A extensão VS Code comprovada continua em 0.7.0. A versão 0.9.0 refere-se ao ecossistema de skills e às regras da REV.09, não ao VSIX.
@@ -38,6 +38,7 @@
 
 ## Quality/Guards adicionados
 
+- `gamb-capability-admin`
 - `gamb-workspace-guard`
 - `gamb-critical-change`
 - `gamb-reuse`
@@ -53,6 +54,13 @@
 - `gamb-handoff`
 - `gamb-task-composer`
 - `gamb-prompt-task`
+
+## Extensibilidade REV.09.1
+
+- `gamb-capability-admin` foi adicionada ao registry.
+- Nova capacidade deve ser registrada por contrato/manifest, não hardcoded no Master.
+- O contrato prevê múltiplas origens: local, Git, package, manifest e criação guiada.
+- Automação total pelo painel ainda é evolução de runtime.
 
 ## Validação
 

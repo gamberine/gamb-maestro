@@ -21,6 +21,8 @@
 ```text
 GAMB MAESTRO
 ├── Skill Registry (gamb-*)
+├── Capability Plane
+│   └── gamb-capability-admin
 ├── Task Intelligence
 │   ├── gamb-task-composer
 │   └── gamb-prompt-task
@@ -183,3 +185,24 @@ Atualizações futuras devem:
 3. atualizar channel-stable.json;
 4. clientes instalados com updater habilitado detectam versão diferente;
 5. informar atualização disponível; não atualizar silenciosamente sem política explícita.
+
+
+## Extensibilidade e Capability Administration — REV.09.1
+
+Requisito: o Gamb Maestro deve aceitar novas funcionalidades de forma simples, segura, rápida e preferencialmente automatizada, sem concentrar lógica específica no Master.
+
+`gamb-capability-admin` administra o ciclo de vida de skills, providers, connectors, quality gates, workflows e tools.
+
+Fontes/formatos previstos pelo contrato:
+- workspace local;
+- Git/repositório + ref;
+- package/ZIP aprovado;
+- manifest JSON/YAML;
+- criação guiada pelo Task Composer.
+
+Lifecycle:
+`DISCOVER → VALIDATE → COMPATIBILITY → SECURITY → STAGE → INSTALL → REGISTER → ENABLE → VERIFY → OBSERVE`.
+
+Regra: **EXTEND BY CONTRACT, NOT BY HARDCODE.**
+
+A REV.09.1 define skill, registry e contrato. Marketplace/painel totalmente automatizado permanece evolução de runtime.
