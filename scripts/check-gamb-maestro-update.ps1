@@ -1,57 +1,14 @@
-param(
-  [string]$StateFile = (Join-Path $HOME ".gamb-maestro\install.json"),
-  [switch]$Quiet
-)
+param([switch]$Quiet)
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference="Stop"
+$BaseUrl="https://gamberine.github.io/gamb-maestro"
+$StateFile=Join-Path $HOME ".gamb-maestro\state\install.json"
 
-function Write-Gamb([string]$Message) {
-  if (-not $Quiet) {
-    Write-Host "[GAMB-MAESTRO] $Message"
-  }
-}
-
-if (!(Test-Path $StateFile)) {
-  Write-Gamb "Instalacao nao encontrada."
-  exit 2
-}
-
-$state = Get-Content $StateFile -Raw | ConvertFrom-Json
-$repoRoot = $state.source
-
-if (!(Test-Path (Join-Path $repoRoot ".git"))) {
-  Write-Gamb "Repositorio de origem indisponivel: $repoRoot"
-  exit 3
-}
-
-Push-Location $repoRoot
-try {
-  git fetch --quiet origin main
-  if ($LASTEXITCODE -ne 0) {
-    Write-Gamb "Nao foi possivel consultar origin/main."
-    exit 4
-  }
-
-  $channelRaw = git show "origin/main:distribution/channel-stable.json" 2>$null
-  if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($channelRaw)) {
-    Write-Gamb "Canal stable ainda nao esta disponivel em origin/main."
-    exit 5
-  }
-
-  $channel = ($channelRaw -join [Environment]::NewLine) | ConvertFrom-Json
-  $installedVersion = [string]$state.version
-  $availableVersion = [string]$channel.version
-
-  if ($installedVersion -eq $availableVersion) {
-    Write-Gamb "Versao atualizada: $installedVersion."
-    exit 0
-  }
-
-  Write-Gamb "Atualizacao disponivel: $installedVersion -> $availableVersion ($($channel.revision))."
-  Write-Gamb "Instalacao automatica nao sera executada."
-  Write-Gamb "Abra: $($channel.install_page)"
-  exit 10
-}
-finally {
-  Pop-Location
-}
+function Say([string]$m){if(-not $Quiet){Write-Host "[GAMB-MAESTRO] $m"}}
+if(!(Test-Path $StateFile)){Say "Instalacao global nao encontrada.";exit 2}
+$state=Get-Content $StateFile -Raw | ConvertFrom-Json
+try{$channel=Invoke-RestMethod "$BaseUrl/channel.json" -TimeoutSec 20}catch{Say "Canal stable indisponivel.";exit 3}
+if([string]$state.version -eq [string]$channel.version){Say "Atualizado: $($state.version).";exit 0}
+Say "Atualizacao disponivel: $($state.version) -> $($channel.version) ($($channel.revision))."
+Say "Execute: irm $BaseUrl/install.ps1 | iex"
+exit 10

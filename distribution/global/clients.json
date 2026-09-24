@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "marker_start": "<!-- GAMB-MAESTRO-GLOBAL:START -->",
+  "marker_end": "<!-- GAMB-MAESTRO-GLOBAL:END -->",
+  "clients": [
+    {
+      "id": "codex",
+      "status": "supported",
+      "instruction_path": ".codex/AGENTS.md",
+      "skill_path": ".codex/skills",
+      "install_skills": true,
+      "reason": "Codex usa instrução global e diretório de skills no escopo do usuário."
+    },
+    {
+      "id": "gemini-antigravity",
+      "status": "supported",
+      "instruction_path": ".gemini/GEMINI.md",
+      "install_skills": false,
+      "reason": "Gemini/Antigravity recebe o bootstrap global por GEMINI.md; skills continuam na instalação central do Maestro."
+    },
+    {
+      "id": "copilot",
+      "status": "supported",
+      "instruction_path": ".copilot/instructions/gamb-maestro.instructions.md",
+      "install_skills": false,
+      "reason": "Copilot recebe instrução global no escopo do usuário; capabilities detalhadas permanecem na instalação central."
+    }
+  ]
+}

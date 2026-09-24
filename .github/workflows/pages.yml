@@ -1,0 +1,83 @@
+name: Deploy Gamb Maestro Global to Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "gamb-skills/**"
+      - "distribution/global/**"
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "gamb-maestro-pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Prepare public site
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf public package
+          mkdir -p public/download package/global
+
+          cp -R site/. public/
+          cp -R gamb-skills package/
+          cp -R distribution/global/. package/global/
+          cp gamb-skills/registry.json public/registry.json
+
+          cp gamb-skills/registry.json package/registry.json
+
+          (
+            cd package
+            zip -qr "$GITHUB_WORKSPACE/public/download/gamb-maestro-global.zip" .
+          )
+
+          SHA256="$(sha256sum public/download/gamb-maestro-global.zip | awk '{print $1}')"
+          VERSION="$(jq -r '.version' gamb-skills/registry.json)"
+          REVISION="$(jq -r '.revision' gamb-skills/registry.json)"
+
+          cat > public/channel.json <<EOF
+          {
+            "channel": "stable",
+            "ecosystem": "gamb-maestro",
+            "version": "$VERSION",
+            "revision": "$REVISION",
+            "artifact_url": "https://gamberine.github.io/gamb-maestro/download/gamb-maestro-global.zip",
+            "sha256": "$SHA256",
+            "installer_url": "https://gamberine.github.io/gamb-maestro/install.ps1",
+            "registry_url": "https://gamberine.github.io/gamb-maestro/registry.json",
+            "home_url": "https://gamberine.github.io/gamb-maestro/"
+          }
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
