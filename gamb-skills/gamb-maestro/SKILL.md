@@ -27,12 +27,13 @@ Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute
 6. Aplique `gamb-reuse` antes de criar código/componente/CSS.
 7. Consulte `gamb-continuity-guard` antes e durante tarefas longas.
 8. Se a tarefa cria, importa ou altera uma capacidade do ecossistema, use `gamb-capability-admin`.
-9. Escolha sub-skill especializada pelo registry.
-10. Escolha provider por sensibilidade, capability, quota confiável, custo e complexidade.
-11. Execute uma unidade verificável.
-12. Rode validações e gates aplicáveis.
-13. Produza evidência, status e próximo passo único.
-14. Use `gamb-handoff` em troca de janela/provider/agente.
+9. Use `gamb-skill-selector` para resolver `requires` automáticos e skills `contextual` quando houver mais de uma capability aplicável.
+10. Escolha sub-skill especializada pelo registry.
+11. Escolha provider por sensibilidade, capability, quota confiável, custo e complexidade.
+12. Execute uma unidade verificável.
+13. Rode validações e gates aplicáveis.
+14. Produza evidência, status e próximo passo único.
+15. Use `gamb-handoff` em troca de janela/provider/agente.
 
 ## Invariantes
 
@@ -47,6 +48,9 @@ Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute
 - Nunca declarar conclusão sem evidência.
 - EXTEND BY CONTRACT, NOT BY HARDCODE.
 - Novas capacidades devem ser administráveis por registry/manifest e admitir mais de uma fonte quando aplicável.
+- `requires` é automático, obrigatório e não marcável.
+- `contextual` unifica recomendações/sugestões e permanece controlável pelo usuário.
+- Relações entre skills pertencem ao registry, não ao Master.
 
 ## Continuity
 
