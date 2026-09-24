@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gamb Maestro — Skill Selector</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gamberine/gamb_variaveis@v1.0.2/dist/gamb-design-system.min.css">
+<link rel="stylesheet" href="./gamb-maestro-ui.css">
+<style>
+.gm-select{width:100%;padding:12px;border:1px solid var(--gm-border);border-radius:12px;background:var(--gm-surface);color:var(--gm-text)}
+.gm-list{display:grid;gap:10px;margin-top:12px}.gm-item{padding:12px;border:1px solid var(--gm-border);border-radius:12px;background:var(--gm-surface)}
+.gm-item__top{display:flex;align-items:center;justify-content:space-between;gap:12px}.gm-item small{display:block;color:var(--gm-muted);margin-top:5px}
+.gm-output{min-height:180px}.is-hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="gm-top"><div class="gm-wrap gm-top__inner"><div class="gm-brand">Gamb Maestro · Skill Selector</div><a class="gm-btn" href="./">Voltar</a></div></header>
+<main>
+<section class="gm-wrap gm-hero">
+<div><div class="gm-eyebrow">manual invocation helper</div><h1 class="gm-title">Escolha uma skill.<br>O contexto vem junto.</h1><p class="gm-lead">Required é automático e não marcável. Contextual é uma lista única, pré-selecionada quando fizer sentido e sempre controlável pelo usuário.</p></div>
+<div class="gm-card">
+<label for="primary"><b>Sub-skill principal</b></label>
+<select id="primary" class="gm-select"><option value="">Carregando registry...</option></select>
+<div class="gm-actions"><button id="load" class="gm-btn gm-btn--primary btn-primary" type="button">Resolver contexto</button></div>
+</div>
+</section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-grid gm-grid--2">
+<div class="gm-card gm-required">
+<h2 style="font-size:26px">Ativas obrigatoriamente <span class="gm-tooltip" title="Required: entra automaticamente e não precisa de confirmação.">?</span></h2>
+<p>Não entram na lista de seleção. Cada item explica por que é obrigatório.</p>
+<div id="required" class="gm-list"><div class="gm-item">Selecione uma skill principal.</div></div>
+</div>
+<div class="gm-card gm-contextual">
+<h2 style="font-size:26px">Skills de contexto</h2>
+<p>Grupo único. Itens podem chegar marcados, mas podem ser alterados manualmente.</p>
+<div id="contextual" class="gm-list"><div class="gm-item">Selecione uma skill principal.</div></div>
+<div id="otherWrap" class="is-hidden">
+<h3 style="margin-top:20px">Outras skills</h3>
+<div id="others" class="gm-list"></div>
+</div>
+</div>
+</div>
+
+<div class="gm-actions">
+<button id="confirm" class="gm-btn gm-btn--primary btn-primary" type="button">Confirmar</button>
+<button id="none" class="gm-btn" type="button">Sem mais skills de contexto</button>
+<button id="customize" class="gm-btn" type="button">Personalizar</button>
+</div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+<div class="gm-eyebrow">chamada pronta</div><h2>Copiar para o chat</h2>
+<textarea id="output" class="gm-select gm-output" spellcheck="false" aria-label="Prompt gerado"></textarea>
+<div class="gm-actions"><button id="copy" class="gm-btn gm-btn--primary btn-primary" type="button">Copiar chamada</button></div>
+<p>A página web copia para a área de transferência. Inserção direta no chat depende da API do cliente/host; o runtime do VS Code poderá usar a mesma resolução para inserir diretamente quando essa ponte estiver implementada.</p>
+</div></section>
+</main>
+
+<script>
+let registry=null, primary=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function init(){
+  registry=await fetch('./registry.json',{cache:'no-store'}).then(r=>r.json());
+  const skills=registry.skills.filter(s=>s.name!=='gamb-maestro').sort((a,b)=>a.name.localeCompare(b.name));
+  $('primary').innerHTML='<option value="">Selecione...</option>'+skills.map(s=>'<option value="'+esc(s.name)+'">'+esc(s.name)+'</option>').join('');
+}
+function selectedContext(){
+  return [...document.querySelectorAll('[data-skill-check]:checked')].map(x=>x.value);
+}
+function render(){
+  primary=registry.skills.find(s=>s.name===$('primary').value);
+  if(!primary){return}
+  const req=primary.requires||[];
+  const ctx=primary.contextual||[];
+  $('required').innerHTML=req.length?req.map(r=>'<div class="gm-item"><div class="gm-item__top"><b>'+esc(r.skill)+'</b><span class="gm-tooltip" title="Obrigatório: '+esc(r.reason)+'">?</span></div><small>'+esc(r.reason)+'</small></div>').join(''):'<div class="gm-item">Nenhuma skill required adicional.</div>';
+  $('contextual').innerHTML=ctx.length?ctx.map((r,i)=>'<label class="gm-item gm-checkbox"><input data-skill-check type="checkbox" value="'+esc(r.skill)+'" '+(r.selected?'checked':'')+'><span><b>'+esc(r.skill)+'</b><small>'+esc(r.reason)+(r.when?' · quando: '+esc(r.when):'')+'</small></span></label>').join(''):'<div class="gm-item">Nenhuma skill contextual sugerida.</div>';
+  const used=new Set([primary.name,...req.map(x=>x.skill),...ctx.map(x=>x.skill),'gamb-maestro']);
+  const others=registry.skills.filter(s=>!used.has(s.name)).sort((a,b)=>a.name.localeCompare(b.name));
+  $('others').innerHTML=others.map(s=>'<label class="gm-item gm-checkbox"><input data-skill-check type="checkbox" value="'+esc(s.name)+'"><span><b>'+esc(s.name)+'</b><small>'+esc((s.capabilities||[]).join(' · '))+'</small></span></label>').join('');
+  build();
+}
+function build(noContext=false){
+  if(!primary){$('output').value='$gamb-maestro';return}
+  const context=noContext?[]:selectedContext();
+  const lines=['$gamb-maestro','','Skill principal: '+primary.name];
+  if(context.length){lines.push('Skills de contexto confirmadas: '+context.join(', '))}
+  else{lines.push('Sem mais skills de contexto.')}
+  lines.push('Resolver requires automaticamente pelo registry e explicar cada obrigatório quando relevante.');
+  $('output').value=lines.join('\n');
+}
+$('load').addEventListener('click',render);
+$('primary').addEventListener('change',render);
+$('confirm').addEventListener('click',()=>build(false));
+$('none').addEventListener('click',()=>{document.querySelectorAll('[data-skill-check]').forEach(x=>x.checked=false);build(true)});
+$('customize').addEventListener('click',()=>{$('otherWrap').classList.toggle('is-hidden')});
+$('copy').addEventListener('click',async()=>{await navigator.clipboard.writeText($('output').value);$('copy').textContent='Copiado';setTimeout(()=>$('copy').textContent='Copiar chamada',1200)});
+document.addEventListener('change',e=>{if(e.target.matches('[data-skill-check]'))build(false)});
+init().catch(e=>{$('primary').innerHTML='<option>Falha ao carregar registry</option>';console.error(e)});
+</script>
+</body></html>
