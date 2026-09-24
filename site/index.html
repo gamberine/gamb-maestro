@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Gamb Maestro - instalação global, documentação e skills">
+<title>Gamb Maestro</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gamberine/gamb_variaveis@v1.0.2/dist/gamb-design-system.min.css">
+<link rel="stylesheet" href="./gamb-maestro-ui.css">
+</head>
+<body>
+<header class="gm-top"><div class="gm-wrap gm-top__inner"><div class="gm-brand">Gamb Maestro</div><div><span class="gm-badge gm-badge--ok">REV.09.2 · skills 0.9.2</span> <span class="gm-badge gm-badge--warn">VS Code runtime 0.7.0</span></div></div></header>
+
+<main>
+<section class="gm-wrap gm-hero">
+  <div>
+    <div class="gm-eyebrow">global · multimodelo · sem clone local</div>
+    <h1 class="gm-title">Gamb<br>Maestro</h1>
+    <p class="gm-lead">Instalação única no perfil do usuário, contexto automático nos clientes suportados, seleção inteligente de skills e continuidade entre providers sem alterar o workspace.</p>
+    <div class="gm-actions">
+      <a class="gm-btn gm-btn--primary btn-primary" href="#instalar">Instalar agora</a>
+      <a class="gm-btn" href="./apresentacao_gamb_maestro_rev092.html#fluxo">Ver apresentação</a>
+      <a class="gm-btn" href="./manual_gamb_maestro_rev092.html">Manual</a>
+      <a class="gm-btn" href="./selector.html">Seletor de skills</a>
+    </div>
+  </div>
+  <div class="gm-card gm-install">
+    <div class="gm-eyebrow">uma linha</div>
+    <h2>Instalação global</h2>
+    <div class="gm-code" id="installCode">irm https://gamberine.github.io/gamb-maestro/install.ps1 | iex</div>
+    <div class="gm-actions">
+      <button class="gm-btn gm-btn--primary btn-primary" type="button" onclick="copyInstall()">Copiar comando</button>
+      <a class="gm-btn" href="./download/gamb-maestro-global.zip">Download ZIP</a>
+    </div>
+    <p>Baixa somente o pacote global aprovado, valida SHA-256 e instala em <span class="gm-kbd">~/.gamb-maestro</span>. Nenhum repositório Git é criado no computador.</p>
+  </div>
+</section>
+
+<section class="gm-section" id="instalar"><div class="gm-wrap">
+  <div class="gm-eyebrow">instalação</div><h2>Sem tocar no workspace</h2>
+  <div class="gm-grid gm-grid--3">
+    <div class="gm-card"><h3>Global</h3><p>Skills, manifests, adaptadores e estado ficam no perfil do usuário.</p></div>
+    <div class="gm-card"><h3>Automático</h3><p>O bootstrap global adiciona o contexto do <b>$gamb-maestro</b> aos clientes suportados.</p></div>
+    <div class="gm-card"><h3>Reversível</h3><p>Versões ficam em diretórios separados e o comando <span class="gm-kbd">gamb rollback</span> retorna à anterior.</p></div>
+  </div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+  <div class="gm-eyebrow">skill selector</div><h2>Obrigatório sem atrapalhar a escolha</h2>
+  <div class="gm-grid gm-grid--2">
+    <div class="gm-card gm-required"><h3>Ativas obrigatoriamente <span class="gm-tooltip" title="Skills required são adicionadas automaticamente porque protegem ou viabilizam a execução.">?</span></h3><p>Itens <code>requires</code> não aparecem como checkbox. São ativados automaticamente e mostram apenas o motivo em tooltip.</p></div>
+    <div class="gm-card gm-contextual"><h3>Skills de contexto</h3><p>Recomendados e sugeridos foram unificados em <code>contextual</code>. Podem chegar pré-marcados e o usuário pode marcar/desmarcar.</p></div>
+  </div>
+  <div class="gm-actions">
+    <span class="gm-btn gm-btn--primary">Confirmar</span>
+    <span class="gm-btn">Sem mais skills de contexto</span>
+    <span class="gm-btn">Personalizar</span>
+  </div>
+</div></section>
+
+<section class="gm-section"><div class="gm-wrap">
+  <div class="gm-eyebrow">design system</div><h2>Gamb DS como base</h2>
+  <p>Esta página carrega o Gamb Design System completo e usa somente tokens, botões e bridges já existentes. Tailwind e PrimeNG não são carregados como dependências extras.</p>
+  <div class="gm-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gamberine/gamb_variaveis@v1.0.2/dist/gamb-design-system.min.css"&gt;</div>
+</div></section>
+</main>
+
+<footer class="gm-wrap gm-footer">Gamb Maestro REV.09.2 · distribuição pública contém apenas artefatos globais aprovados.</footer>
+<script>
+function copyInstall(){navigator.clipboard.writeText(document.getElementById('installCode').textContent.trim()).then(()=>alert('Comando copiado.'))}
+</script>
+</body>
+</html>
