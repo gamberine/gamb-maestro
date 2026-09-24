@@ -1,12 +1,17 @@
 {
   "channel": "stable",
   "ecosystem": "gamb-maestro",
-  "version": "0.9.1",
-  "revision": "REV.09.1",
+  "version": "0.9.2",
+  "revision": "REV.09.2",
   "updated": "2026-09-24",
-  "install_page": "https://github.com/gamberine/gamb-maestro/blob/main/INSTALL.md",
-  "installer": "https://github.com/gamberine/gamb-maestro/blob/main/scripts/install-gamb-maestro.ps1",
+  "install_page": "https://gamberine.github.io/gamb-maestro/",
+  "installer": "https://gamberine.github.io/gamb-maestro/install.ps1",
   "registry": "gamb-skills/registry.json",
   "update_policy": "notify-before-install",
-  "notes": "Private repository. REV.09.1 adds capability administration and multi-source extensibility contracts; authenticated GitHub access is required."
+  "notes": "REV.09.2 adds global no-clone distribution and required/contextual skill selection. Pages publishes only approved distribution artifacts.",
+  "artifact": "https://gamberine.github.io/gamb-maestro/download/gamb-maestro-global.zip",
+  "public_registry": "https://gamberine.github.io/gamb-maestro/registry.json",
+  "selector": "https://gamberine.github.io/gamb-maestro/selector.html",
+  "distribution_mode": "github-pages-global",
+  "workspace_mutation": false
 }
