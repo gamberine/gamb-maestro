@@ -1,10 +1,10 @@
 # Status do Gamb Maestro
 
 **Atualizado:** 2026-09-24  
-**Revisão de arquitetura/skills:** REV.09.1 / 0.9.1  
+**Revisão de arquitetura/skills:** REV.09.2 / 0.9.2  
 **Runtime VS Code comprovado:** 0.7.0 / REV.07  
-**Etapa ativa:** extensibilidade, documentação visual e distribuição estável  
-**Estado:** REV.09 preparada para integração; runtime VS Code permanece REV.07 até atualização própria
+**Etapa ativa:** instalação global via GitHub Pages, Skill Selector e documentação visual  
+**Estado:** REV.09.2 preparada para integração; runtime VS Code permanece REV.07 até atualização própria
 
 ## Verdades atuais
 
@@ -39,6 +39,7 @@
 ## Quality/Guards adicionados
 
 - `gamb-capability-admin`
+- `gamb-skill-selector`
 - `gamb-workspace-guard`
 - `gamb-critical-change`
 - `gamb-reuse`
@@ -55,6 +56,24 @@
 - `gamb-task-composer`
 - `gamb-prompt-task`
 
+## Skill Selector REV.09.2
+
+- `requires` é automático, obrigatório e não aparece como checkbox.
+- Required aparece apenas em seção informativa com tooltip de motivo.
+- `contextual` unifica recomendados e sugeridos.
+- Ações: Confirmar, Sem mais skills de contexto, Personalizar.
+- Relações vivem no registry.
+
+## Distribuição global REV.09.2
+
+- instalador de uma linha preparado para `https://gamberine.github.io/gamb-maestro/install.ps1`;
+- instalação em `~/.gamb-maestro`, sem clone local;
+- package gerado pelo GitHub Actions e validado por SHA-256;
+- bootstrap global para Codex, Gemini/Antigravity e Copilot;
+- nenhum workspace é alterado;
+- Pages publica apenas artefatos aprovados;
+- ativação efetiva do Pages ainda depende do ambiente/plano GitHub e deve ser verificada após merge.
+
 ## Extensibilidade REV.09.1
 
 - `gamb-capability-admin` foi adicionada ao registry.
@@ -62,10 +81,16 @@
 - O contrato prevê múltiplas origens: local, Git, package, manifest e criação guiada.
 - Automação total pelo painel ainda é evolução de runtime.
 
+## Design System
+
+- documentação visual usa Gamb Design System v1.0.2;
+- camada local usa tokens, botões e bridges existentes;
+- Tailwind e PrimeNG não são adicionados como dependências.
+
 ## Validação
 
 A consolidação e os arquivos de distribuição foram preparados via GitHub. Os checks locais de runtime (`npm run check`, `npm test`, `npm run check:agents`, `npm run test:antigravity`) ainda precisam ser executados em um checkout antes de declarar uma atualização de código/VSIX concluída.
 
 ## Próximo passo único
 
-Validar a REV.09 em checkout local, especialmente `check:agents` e os scripts PowerShell, antes de promover qualquer mudança futura no runtime VS Code.
+Após merge da REV.09.2, validar o workflow Pages, a URL pública, o hash do pacote e o bootstrap PowerShell. Checks do runtime VS Code continuam separados.
