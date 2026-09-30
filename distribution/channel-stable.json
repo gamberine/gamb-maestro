@@ -3,30 +3,30 @@
   "ecosystem": "gamb-maestro",
   "version": "1.0.0",
   "platforms": ["windows-x64"],
-  "release_page": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.0",
+  "release_page": "https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0",
   "release_tag": "v1.0.0",
   "installer_artifact": "gamb-maestro-1.0.0-windows.zip",
   "extension_artifact": "gamb-maestro-vscode-1.0.0.vsix",
   "skills_artifact": "gamb-maestro-skills-1.0.0.zip",
   "manifest": {
     "artifact": "MANIFEST-SHA256.txt",
-    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.0/downloads/MANIFEST-SHA256.txt"
+    "url": "https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/MANIFEST-SHA256.txt"
   },
   "components": {
     "windows": {
       "version": "1.0.0",
       "artifact": "gamb-maestro-1.0.0-windows.zip",
-      "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.0/downloads/gamb-maestro-1.0.0-windows.zip"
+      "url": "https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-1.0.0-windows.zip"
     },
     "vsix": {
       "version": "1.0.0",
       "artifact": "gamb-maestro-vscode-1.0.0.vsix",
-      "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.0/downloads/gamb-maestro-vscode-1.0.0.vsix"
+      "url": "https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-vscode-1.0.0.vsix"
     },
     "skills": {
       "version": "1.0.0",
       "artifact": "gamb-maestro-skills-1.0.0.zip",
-      "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.0/downloads/gamb-maestro-skills-1.0.0.zip"
+      "url": "https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-skills-1.0.0.zip"
     }
   },
   "update_policy": "notify-before-install",

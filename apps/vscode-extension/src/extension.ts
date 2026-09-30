@@ -95,7 +95,7 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
     try {
       if (type === 'refresh') return void await this.render();
       if (type === 'open-docs') return void await vscode.commands.executeCommand('vscode.open', vscode.Uri.joinPath(this.context.extensionUri, 'GUIA-1.0.0.md'));
-      if (type === 'open-releases') return void await vscode.env.openExternal(vscode.Uri.parse(vscode.workspace.getConfiguration('gambMaestro').get('releaseUrl', 'https://gitlab.com/gamberine/gamb-maestro/-/releases')));
+      if (type === 'open-releases') return void await vscode.env.openExternal(vscode.Uri.parse(vscode.workspace.getConfiguration('gambMaestro').get('releaseUrl', 'https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases')));
       if (type === 'open-settings') return void await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:gamberine.gamb-maestro-vscode');
       if (type === 'open-command-palette') return void await vscode.commands.executeCommand('workbench.action.showCommands');
       if (type === 'open-ssh-config') {

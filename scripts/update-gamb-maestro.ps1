@@ -2,7 +2,7 @@
 param(
   [ValidateSet('vsix','skills','windows')][string[]]$Component = @('vsix','skills','windows'),
   [string]$StateFile = (Join-Path $env:USERPROFILE '.gamb-maestro\install.json'),
-  [string]$ChannelUrl = 'https://gitlab.com/gamberine/gamb-maestro/-/raw/main/distribution/channel-stable.json',
+  [string]$ChannelUrl = 'https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/raw/main/distribution/channel-stable.json',
   [string]$ChannelFile,
   [string]$CodeCommand = 'code',
   [switch]$Approve,
@@ -101,9 +101,9 @@ try {
     }
 
     $state.components | Add-Member -NotePropertyName $name -NotePropertyValue ([string]$definition.version) -Force
-    $state.version = [string]$channel.version
-    $state.updatedAt = (Get-Date).ToString('o')
-    $state.lastVerifiedSha256 = $verifiedHash
+    $state | Add-Member -NotePropertyName version -NotePropertyValue ([string]$channel.version) -Force
+    $state | Add-Member -NotePropertyName updatedAt -NotePropertyValue ((Get-Date).ToString('o')) -Force
+    $state | Add-Member -NotePropertyName lastVerifiedSha256 -NotePropertyValue $verifiedHash -Force
     Save-GambJsonAtomic -Path $StateFile -Value $state
     Write-Host "[GAMB-MAESTRO] Componente $name atualizado para $($definition.version)."
   }

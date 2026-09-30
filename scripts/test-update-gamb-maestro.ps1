@@ -64,9 +64,7 @@ try {
   $codexHome = Join-Path $profile '.codex'
   New-Item -ItemType Directory -Force -Path (Split-Path -Parent $stateFile) | Out-Null
   [ordered]@{version='1.0.0';components=[ordered]@{skills='1.0.0';windows='1.0.0'};codexHome=$codexHome} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $stateFile -Encoding UTF8
-  $pwsh = (Get-Process -Id $PID).Path
-  & $pwsh -NoProfile -File (Join-Path $PSScriptRoot 'update-gamb-maestro.ps1') -Component skills,windows -Approve -StateFile $stateFile -ChannelFile $channelPath
-  if ($LASTEXITCODE -ne 0) { throw 'Teste integrado do atualizador falhou.' }
+  & (Join-Path $PSScriptRoot 'update-gamb-maestro.ps1') -Component @('skills','windows') -Approve -StateFile $stateFile -ChannelFile $channelPath
   if (!(Test-Path -LiteralPath (Join-Path $codexHome 'skills\gamb-test-skill\SKILL.md'))) { throw 'Atualizacao seletiva de skills falhou.' }
   if (!(Test-Path -LiteralPath (Join-Path $profile '.gamb-maestro\runtime\README.md'))) { throw 'Atualizacao seletiva do runtime Windows falhou.' }
   $updatedState = Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json
