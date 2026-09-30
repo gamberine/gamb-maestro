@@ -17,3 +17,25 @@ O instalador:
 - não instala providers, modelos, CLIs ou credenciais.
 
 Atualizações são notificadas pelo canal estável e só são aplicadas após confirmação do usuário.
+
+## Atualização standalone
+
+O atualizador não depende de checkout Git nem de `.git`. Para consultar o canal:
+
+```powershell
+& "$env:USERPROFILE\.gamb-maestro\check-update.ps1"
+```
+
+Escolha somente os componentes desejados e confirme explicitamente:
+
+```powershell
+& "$env:USERPROFILE\.gamb-maestro\update.ps1" -Component vsix,skills -Approve
+```
+
+Os componentes aceitos são `vsix`, `skills` e `windows`. Antes de instalar, o script baixa o manifesto da mesma GitLab Release e exige SHA-256 válido para cada artefato. Cada alteração cria backup em `%USERPROFILE%\.gamb-maestro\backups` e uma falha dispara rollback automático.
+
+Para restaurar manualmente o backup mais recente:
+
+```powershell
+& "$env:USERPROFILE\.gamb-maestro\update.ps1" -RollbackLatest -Approve
+```

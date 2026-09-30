@@ -12,6 +12,7 @@
 - perfis Remote SSH e política SFTP;
 - sincronização opt-in de metadados de tarefas por projeto via VS Code Settings Sync;
 - instalador e empacotamento Windows;
+- atualizador standalone por componente, com confirmação, SHA-256 e rollback local;
 - site estático para GitLab Pages.
 
 ## Limites comprovados

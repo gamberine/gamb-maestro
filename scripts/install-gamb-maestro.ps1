@@ -32,5 +32,9 @@ $stateDir = Join-Path $env:USERPROFILE ".gamb-maestro"
 New-Item -ItemType Directory -Force -Path $stateDir | Out-Null
 $checker = Join-Path $PackageRoot "scripts\check-gamb-maestro-update.ps1"
 if (Test-Path -LiteralPath $checker) { Copy-Item -LiteralPath $checker -Destination (Join-Path $stateDir "check-update.ps1") -Force }
-[ordered]@{ecosystem="gamb-maestro";version="1.0.0";installedAt=(Get-Date).ToString("o");releasePage="https://gitlab.com/gamberine/gamb-maestro/-/releases";codexHome=$TargetCodexHome;skills=$installed;vsixInstalled=$vsixInstalled} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $stateDir "install.json") -Encoding UTF8
+$updater = Join-Path $PackageRoot "scripts\update-gamb-maestro.ps1"
+$module = Join-Path $PackageRoot "scripts\GambMaestro.Update.psm1"
+if (Test-Path -LiteralPath $updater) { Copy-Item -LiteralPath $updater -Destination (Join-Path $stateDir "update.ps1") -Force }
+if (Test-Path -LiteralPath $module) { Copy-Item -LiteralPath $module -Destination (Join-Path $stateDir "GambMaestro.Update.psm1") -Force }
+[ordered]@{ecosystem="gamb-maestro";version="1.0.0";components=[ordered]@{windows="1.0.0";skills="1.0.0";vsix=$(if ($vsixInstalled) { "1.0.0" } else { "not-installed" })};installedAt=(Get-Date).ToString("o");releasePage="https://gitlab.com/gamberine/gamb-maestro/-/releases";codexHome=$TargetCodexHome;skills=$installed;vsixInstalled=$vsixInstalled} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $stateDir "install.json") -Encoding UTF8
 Write-Host "[GAMB-MAESTRO] Instalacao 1.0.0 concluida. Skills: $($installed.Count). VSIX: $vsixInstalled"

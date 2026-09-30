@@ -4,6 +4,7 @@ export * from './execution/file-checkpoint-store.js';
 export * from './execution/execution-guard.js';
 export * from './execution/antigravity-adapter.js';
 export * from './execution/http-llm-adapter.js';
+export * from './execution/provider-adapter-registry.js';
 export * from './execution/types.js';
 export * from './execution/delegated-types.js';
 export * from './execution/workspace-lease-manager.js';

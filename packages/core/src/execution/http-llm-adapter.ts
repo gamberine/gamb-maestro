@@ -21,6 +21,7 @@ export interface HttpLlmAdapterOptions {
   baseUrl: string;
   model: string;
   apiKey?: () => Promise<string | undefined>;
+  credentialRequired?: boolean;
   timeoutMs?: number;
   fetchImpl?: typeof fetch;
 }
@@ -85,8 +86,9 @@ export class HttpLlmAdapter implements ProviderAdapter<HttpLlmInput, HttpLlmOutp
   async execute(input: HttpLlmInput): Promise<HttpLlmOutput> {
     if (!this.enabled) throw new HttpProviderError('Provider disabled.');
     const apiKey = await this.options.apiKey?.();
-    const local = ['ollama', 'llamafile'].includes(this.id);
-    if (!local && !apiKey) throw new HttpProviderError('Provider credential is not configured.', 401);
+    const credentialRequired = this.options.credentialRequired
+      ?? !['ollama', 'llamafile'].includes(this.id);
+    if (credentialRequired && !apiKey) throw new HttpProviderError('Provider credential is not configured.', 401);
 
     const controller = new AbortController();
     const abort = () => controller.abort();
@@ -97,6 +99,8 @@ export class HttpLlmAdapter implements ProviderAdapter<HttpLlmInput, HttpLlmOutp
       if (apiKey && this.options.protocol === 'anthropic') {
         headers['x-api-key'] = apiKey;
         headers['anthropic-version'] = '2023-06-01';
+      } else if (apiKey && this.options.protocol === 'gemini') {
+        headers['x-goog-api-key'] = apiKey;
       } else if (apiKey) {
         headers.authorization = `Bearer ${apiKey}`;
       }

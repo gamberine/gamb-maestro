@@ -9,6 +9,7 @@ import { WorkspaceLeaseManager, LeaseConflictError } from './workspace-lease-man
 import { StagingSandbox, OutOfScopeError } from './staging-sandbox.js';
 import { FileCheckpointStore } from './file-checkpoint-store.js';
 import { TaskRecord, TaskTestSummary } from './task-record.js';
+import {INITIAL_PROVIDER_CATALOG, type ProviderDescriptor} from '../providers/catalog.js';
 
 export interface DelegatedCycleHandlers {
   /**
@@ -36,13 +37,16 @@ export interface DelegatedCycleHandlers {
 export class DelegatedCycleRunner {
   private readonly leaseManager: WorkspaceLeaseManager;
   private readonly checkpointStore: FileCheckpointStore;
+  private readonly providers: Map<string, ProviderDescriptor>;
 
   constructor(options: {
     checkpointStore: FileCheckpointStore;
     leaseManager?: WorkspaceLeaseManager;
+    providers?: readonly ProviderDescriptor[];
   }) {
     this.checkpointStore = options.checkpointStore;
     this.leaseManager = options.leaseManager ?? new WorkspaceLeaseManager();
+    this.providers = new Map((options.providers ?? INITIAL_PROVIDER_CATALOG).map((provider) => [provider.id, provider]));
   }
 
   get leases(): WorkspaceLeaseManager {
@@ -55,17 +59,35 @@ export class DelegatedCycleRunner {
   ): Promise<DelegatedCycleResult> {
     const startTime = Date.now();
 
-    if (unit.authorizedProviderIds && !unit.authorizedProviderIds.includes(unit.providerId)) {
-      return {
-        taskId: unit.taskId,
-        status: 'paused',
-        reason: `provider_authorization_required: ${unit.providerId}`,
-        conductorAccepted: false,
-        completedSteps: [],
-        pendingSteps: unit.steps.map((step) => step.id),
-        filesModified: [],
-        durationMs: Date.now() - startTime,
-      };
+    const provider = this.providers.get(unit.providerId);
+    const pause = (reason: string): DelegatedCycleResult => ({
+      taskId: unit.taskId,
+      status: 'paused',
+      reason,
+      conductorAccepted: false,
+      completedSteps: [],
+      pendingSteps: unit.steps.map((step) => step.id),
+      filesModified: [],
+      durationMs: Date.now() - startTime,
+    });
+
+    if (!provider) return pause(`provider_not_registered: ${unit.providerId}`);
+    if (!unit.authorizedProviderIds?.includes(unit.providerId)) {
+      return pause(`provider_authorization_required: ${unit.providerId}`);
+    }
+    const paidExecution = provider.costClass === 'paid_api' && unit.transport !== 'ollama_http';
+    if (paidExecution && unit.allowPaidProviders !== true) {
+      return pause(`paid_consent_required: ${unit.providerId}`);
+    }
+    if (!unit.transport) return pause(`transport_required: ${unit.providerId}`);
+    if (!provider.transports?.includes(unit.transport)) {
+      return pause(`provider_transport_not_supported: ${unit.providerId}:${unit.transport}`);
+    }
+    if (!unit.allowedTransports?.includes(unit.transport)) {
+      return pause(`transport_authorization_required: ${unit.transport}`);
+    }
+    if (!handlers.conductorReview) {
+      return pause('conductor_review_required');
     }
 
     // 1. Scope pre-validation
@@ -259,12 +281,7 @@ export class DelegatedCycleRunner {
       const diffSummary = await sandbox.computeDiff();
 
       // 7. Conductor review (Codex accepts or rejects)
-      let reviewResult: ConductorReviewResult = unit.authorizedProviderIds
-        ? {approved: false, reason: 'conductor_review_required'}
-        : {approved: true};
-      if (handlers.conductorReview) {
-        reviewResult = await handlers.conductorReview(diffSummary, unit);
-      }
+      const reviewResult: ConductorReviewResult = await handlers.conductorReview(diffSummary, unit);
 
       if (!reviewResult.approved) {
         // Conductor rejected the proposed diff

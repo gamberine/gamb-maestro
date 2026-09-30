@@ -1,6 +1,7 @@
 param(
   [string]$StateFile = (Join-Path $env:USERPROFILE ".gamb-maestro\install.json"),
   [string]$ChannelUrl = "https://gitlab.com/gamberine/gamb-maestro/-/raw/main/distribution/channel-stable.json",
+  [string]$ChannelFile,
   [switch]$Quiet
 )
 
@@ -17,7 +18,7 @@ if (!(Test-Path -LiteralPath $StateFile)) {
 
 $state = Get-Content -LiteralPath $StateFile -Raw | ConvertFrom-Json
 try {
-  $channel = Invoke-RestMethod -Uri $ChannelUrl -Method Get -TimeoutSec 20
+  $channel = if ($ChannelFile) { Get-Content -LiteralPath $ChannelFile -Raw | ConvertFrom-Json } else { Invoke-RestMethod -Uri $ChannelUrl -Method Get -TimeoutSec 20 }
 }
 catch {
   Write-Gamb "Nao foi possivel consultar o canal stable no GitLab."
@@ -26,12 +27,20 @@ catch {
 
 $installedVersion = [string]$state.version
 $availableVersion = [string]$channel.version
-if ($installedVersion -eq $availableVersion) {
+$updates = @()
+foreach ($name in @('windows','vsix','skills')) {
+  $installed = if ($state.components -and $state.components.$name) { [string]$state.components.$name } else { $installedVersion }
+  $available = if ($channel.components -and $channel.components.$name) { [string]$channel.components.$name.version } else { $availableVersion }
+  if ($installed -ne $available) { $updates += [pscustomobject]@{name=$name;installed=$installed;available=$available} }
+}
+if ($installedVersion -eq $availableVersion -and $updates.Count -eq 0) {
   Write-Gamb "Versao atualizada: $installedVersion."
   exit 0
 }
 
 Write-Gamb "Atualizacao disponivel: $installedVersion -> $availableVersion."
 Write-Gamb "Nenhum componente sera baixado ou instalado sem confirmacao."
+foreach ($update in $updates) { Write-Gamb "Componente disponivel: $($update.name) $($update.installed) -> $($update.available)" }
+Write-Gamb "Para escolher componentes: .\update.ps1 -Component vsix,skills -Approve"
 Write-Gamb "Abra: $($channel.release_page)"
 exit 10

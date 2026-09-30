@@ -51,6 +51,9 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
       objective: 'Tenta ler segredos',
       conductor: 'codex',
       providerId: 'google-antigravity',
+      authorizedProviderIds: ['google-antigravity'],
+      transport: 'cli',
+      allowedTransports: ['cli'],
       workspacePath: workspaceDir,
       scope: {
         allowedPaths: ['src/**'],
@@ -72,6 +75,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
       workerExecutor: async () => {
         workerCalled = true;
       },
+      conductorReview: async () => ({approved: true}),
     });
 
     expect(result.status).toBe('rejected');
@@ -100,6 +104,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
       objective: 'Tarefa A longa',
       conductor: 'codex',
       providerId: 'google-antigravity',
+      authorizedProviderIds: ['google-antigravity'], transport: 'cli', allowedTransports: ['cli'],
       workspacePath: workspaceDir,
       scope: { allowedPaths: ['src/**'] },
       budget: { maxAttempts: 2, timeoutMs: 10000 },
@@ -112,6 +117,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
       objective: 'Tarefa B conflitante no mesmo workspace',
       conductor: 'codex',
       providerId: 'google-antigravity',
+      authorizedProviderIds: ['google-antigravity'], transport: 'cli', allowedTransports: ['cli'],
       workspacePath: workspaceDir,
       scope: { allowedPaths: ['src/**'] },
       budget: { maxAttempts: 2, timeoutMs: 10000 },
@@ -124,6 +130,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
     // Runner should reject task B due to active lease
     const resultB = await runner.runCycle(unitB, {
       workerExecutor: async () => {},
+      conductorReview: async () => ({approved: true}),
     });
 
     expect(resultB.status).toBe('rejected');
@@ -156,6 +163,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
       objective: 'Tarefa repetida',
       conductor: 'codex',
       providerId: 'google-antigravity',
+      authorizedProviderIds: ['google-antigravity'], transport: 'cli', allowedTransports: ['cli'],
       workspacePath: workspaceDir,
       scope: { allowedPaths: ['src/**'] },
       budget: { maxAttempts: 2 }, // Limit is 2; 3rd attempt should be blocked
@@ -164,6 +172,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
 
     const result = await runner.runCycle(unit, {
       workerExecutor: async () => {},
+      conductorReview: async () => ({approved: true}),
     });
 
     expect(result.status).toBe('rejected');
@@ -197,6 +206,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
       objective: 'Tarefa com duas etapas',
       conductor: 'codex',
       providerId: 'google-antigravity',
+      authorizedProviderIds: ['google-antigravity'], transport: 'cli', allowedTransports: ['cli'],
       workspacePath: workspaceDir,
       scope: { allowedPaths: ['src/**'] },
       budget: { maxAttempts: 5 },
@@ -213,6 +223,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
         executedSteps.push(step.id);
         await sandbox.writeStagedFile(step.targetFiles[0] ?? `src/${step.id}.ts`, `// Content for ${step.id}`);
       },
+      conductorReview: async () => ({approved: true}),
     });
 
     expect(result.status).toBe('completed');
@@ -241,6 +252,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
       objective: 'Corrigir funcao add',
       conductor: 'codex',
       providerId: 'google-antigravity',
+      authorizedProviderIds: ['google-antigravity'], transport: 'cli', allowedTransports: ['cli'],
       workspacePath: workspaceDir,
       scope: { allowedPaths: ['src/calc.ts'] },
       budget: { maxAttempts: 3 },
@@ -299,6 +311,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
       objective: 'Mudanca duvidosa',
       conductor: 'codex',
       providerId: 'google-antigravity',
+      authorizedProviderIds: ['google-antigravity'], transport: 'cli', allowedTransports: ['cli'],
       workspacePath: workspaceDir,
       scope: { allowedPaths: ['src/important.ts'] },
       budget: { maxAttempts: 2 },
@@ -348,6 +361,7 @@ describe('DelegatedCycleRunner & P4 Requirements', () => {
       objective: 'Gerar modulo utilitario atraves do worker Antigravity',
       conductor: 'codex',
       providerId: adapter.id,
+      authorizedProviderIds: [adapter.id], transport: 'cli', allowedTransports: ['cli'],
       workspacePath: workspaceDir,
       scope: { allowedPaths: ['src/helper.ts'] },
       budget: { maxAttempts: 2, timeoutMs: 15000 },

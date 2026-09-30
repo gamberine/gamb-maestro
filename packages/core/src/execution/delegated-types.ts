@@ -1,4 +1,5 @@
 import { TaskTestSummary } from './task-record.js';
+import type {ProviderTransport} from '../providers/catalog.js';
 
 export interface TaskScope {
   /**
@@ -70,7 +71,8 @@ export interface DelegatedWorkUnit {
   readonly providerId: string;
   readonly authorizedProviderIds?: string[];
   readonly allowPaidProviders?: boolean;
-  readonly allowedTransports?: string[];
+  readonly transport?: ProviderTransport;
+  readonly allowedTransports?: ProviderTransport[];
   readonly workspacePath: string;
   readonly scope: TaskScope;
   readonly budget: TaskBudget;

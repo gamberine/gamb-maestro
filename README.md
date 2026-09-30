@@ -16,6 +16,8 @@ O Maestro mantém cada tarefa sob um condutor identificado, limita workers por e
 
 O pacote inicial instala as skills e, quando presente no pacote, a extensão VSIX. Nenhum modelo, provider, CLI ou API paga é instalado ou ativado automaticamente.
 
+Depois da instalação inicial, `~/.gamb-maestro/update.ps1` atualiza separadamente VSIX, skills ou runtime Windows diretamente de uma GitLab Release. O fluxo exige `-Approve`, valida SHA-256, mantém backup local e restaura automaticamente em caso de falha. Ele não depende de Git nem de uma pasta `.git`.
+
 ## Componentes
 
 - `packages/core`: registry, roteamento, execução delegada, checkpoints e adapters.
