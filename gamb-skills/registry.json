@@ -1,0 +1,263 @@
+{
+  "ecosystem": "gamb-maestro",
+  "version": "1.0.0",
+  "revision": "PUBLIC-1.0",
+  "updated": "2026-09-28",
+  "skills": [
+    {
+      "name": "gamb-maestro",
+      "status": "active",
+      "version": "0.9.1",
+      "capabilities": [
+        "orchestration",
+        "routing",
+        "progressive-disclosure"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-capability-admin",
+      "status": "experimental",
+      "version": "0.9.1",
+      "capabilities": [
+        "capability-lifecycle",
+        "multi-source",
+        "install",
+        "update",
+        "rollback",
+        "registry"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-continuity-guard",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "quota",
+        "context",
+        "checkpoint",
+        "resume",
+        "routing"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-workspace-guard",
+      "status": "active",
+      "version": "0.9.0",
+      "capabilities": [
+        "reread",
+        "hash",
+        "locks",
+        "change-queue",
+        "recovery"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-critical-change",
+      "status": "active",
+      "version": "0.9.0",
+      "capabilities": [
+        "database",
+        "business-rules",
+        "global-files",
+        "approval"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-reuse",
+      "status": "active",
+      "version": "0.9.0",
+      "capabilities": [
+        "search-existing",
+        "reuse",
+        "extend",
+        "duplication"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-security",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "appsec",
+        "security-gates",
+        "findings"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-accessibility",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "wcag",
+        "emag",
+        "responsive",
+        "a11y-gates"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-css-to-variable",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "css-scss-sass-less",
+        "variables",
+        "tokens",
+        "deduplication"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-css-to-framework",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "bootstrap",
+        "tailwind",
+        "framework-migration"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-admin-ops",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "admin",
+        "backoffice",
+        "auto",
+        "guided",
+        "prepare"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-php-wordpress",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "php",
+        "wordpress",
+        "acf",
+        "cpt",
+        "hooks"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-design",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "figma",
+        "ui",
+        "ux",
+        "design-system"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-automation",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "automation",
+        "checkpoints",
+        "retries",
+        "observability"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-handoff",
+      "status": "active",
+      "version": "0.9.0",
+      "capabilities": [
+        "handoff",
+        "resume",
+        "evidence",
+        "next-step"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-task-composer",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "discovery",
+        "blueprint",
+        "execution-contract"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-prompt-task",
+      "status": "experimental",
+      "version": "0.9.0",
+      "capabilities": [
+        "provider-prompt",
+        "task-instruction"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    }
+  ]
+}

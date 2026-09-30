@@ -1,0 +1,85 @@
+{
+  "name": "gamb-maestro-vscode",
+  "publisher": "gamberine",
+  "displayName": "Gamb Maestro",
+  "description": "Orquestração segura de condutores, providers, connectors e tarefas verificáveis.",
+  "version": "1.0.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/gamberine/gamb-maestro.git"
+  },
+  "type": "module",
+  "main": "./dist/extension.cjs",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:gambMaestro.openDashboard",
+    "onView:gambMaestro.dashboardView"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "gambMaestro.openDashboard",
+        "title": "Gamb Maestro: Abrir painel"
+      },
+      {
+        "command": "gambMaestro.configureProvider",
+        "title": "Gamb Maestro: Configurar credencial de provider"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {"id": "gambMaestro", "title": "Gamb Maestro", "icon": "resources/maestro.svg"}
+      ]
+    },
+    "views": {
+      "gambMaestro": [
+        {"type": "webview", "id": "gambMaestro.dashboardView", "name": "Painel"}
+      ]
+    },
+    "configuration": {
+      "title": "Gamb Maestro",
+      "properties": {
+        "gambMaestro.antigravityPriority": {
+          "type": "boolean",
+          "default": true,
+          "description": "Prioriza o Google Antigravity entre workers elegíveis, sem substituir o Codex como condutor."
+        },
+        "gambMaestro.allowPaidFallback": {
+          "type": "boolean",
+          "default": false,
+          "description": "Compatibilidade legada. A versão 1.0.0 exige consentimento explícito por tarefa e não faz fallback pago."
+        },
+        "gambMaestro.releaseUrl": {
+          "type": "string",
+          "default": "https://gitlab.com/gamberine/gamb-maestro/-/releases",
+          "description": "Página oficial de releases do Gamb Maestro."
+        },
+        "gambMaestro.projectId": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Identidade estável do projeto usada para sincronizar somente suas tarefas entre computadores. Use o mesmo valor nos workspaces equivalentes."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit -p tsconfig.json",
+    "build": "node esbuild.mjs",
+    "package": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Force ../../outputs | Out-Null; npx @vscode/vsce package --no-git-tag-version --no-dependencies --out ../../outputs/gamb-maestro-vscode-1.0.0.vsix\"",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@gamb-maestro/core": "1.0.0"
+  },
+  "files": [
+    "dist/extension.cjs",
+    "GUIA-1.0.0.md",
+    "LICENSE.md",
+    "resources/maestro.svg"
+  ]
+}

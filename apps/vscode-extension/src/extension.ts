@@ -1,0 +1,156 @@
+import {randomBytes, randomUUID} from 'node:crypto';
+import {execFile} from 'node:child_process';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import {promisify} from 'node:util';
+import {CAPABILITY_REGISTRY, DEFAULT_CONDUCTOR_ORDER, FileCheckpointStore, INITIAL_PROVIDER_CATALOG, type ProviderDescriptor, type TaskOperationalStatus} from '@gamb-maestro/core';
+import * as vscode from 'vscode';
+import {TaskSyncService} from './task-sync.js';
+import {renderDashboardHtml, type DashboardSnapshot, type ProviderRuntimeState, type RemoteProfileView} from './webview/dashboard.js';
+
+const execFileAsync = promisify(execFile);
+const ENABLED_KEY = 'gambMaestro.providers.enabled';
+const CONDUCTOR_ORDER_KEY = 'gambMaestro.conductor.order';
+const REMOTE_PROFILES_KEY = 'gambMaestro.remote.profiles';
+const secretKey = (providerId: string): string => `gambMaestro.${providerId}.apiKey`;
+
+function nonce(): string { return randomBytes(24).toString('base64url'); }
+async function commandExists(command: string): Promise<boolean> {
+  try { await execFileAsync('where.exe', [command], {windowsHide: true, timeout: 3000}); return true; } catch { return false; }
+}
+async function localHealth(url: string): Promise<boolean> {
+  try { const response = await fetch(url, {signal: AbortSignal.timeout(1500)}); return response.ok; } catch { return false; }
+}
+function enabledMap(context: vscode.ExtensionContext): Record<string, boolean> {
+  const saved = context.globalState.get<Record<string, boolean>>(ENABLED_KEY, {});
+  return Object.fromEntries(INITIAL_PROVIDER_CATALOG.map((provider) => [provider.id, saved[provider.id] ?? provider.defaultEnabled ?? false]));
+}
+
+async function collectRuntime(context: vscode.ExtensionContext): Promise<ProviderRuntimeState[]> {
+  const enabled = enabledMap(context);
+  const userProfile = process.env.USERPROFILE ?? '';
+  const antigravityAvailable = fs.existsSync(path.join(userProfile, '.gemini', 'bin', 'agy.exe')) || Boolean(vscode.extensions.getExtension('google.google-antigravity'));
+  const availability: Record<string, boolean> = {
+    codex: true,
+    'google-antigravity': antigravityAvailable,
+    claude: await commandExists('claude'),
+    ollama: await localHealth('http://127.0.0.1:11434/api/version'),
+    llamafile: await localHealth('http://127.0.0.1:8080/v1/models'),
+    hermes: await commandExists('hermes'),
+    copilot: Boolean(vscode.extensions.getExtension('github.copilot')),
+  };
+  const result: ProviderRuntimeState[] = [];
+  for (const provider of INITIAL_PROVIDER_CATALOG) {
+    const configured = ['codex', 'google-antigravity', 'ollama', 'llamafile', 'hermes', 'copilot'].includes(provider.id)
+      ? Boolean(availability[provider.id])
+      : Boolean(await context.secrets.get(secretKey(provider.id)));
+    const available = availability[provider.id] ?? configured;
+    result.push({id: provider.id, registered: true, configured, available, enabled: enabled[provider.id] ?? false, authorized: false, healthy: available, transport: provider.transports?.[0], detail: available ? 'Disponível neste perfil; execução ainda depende da tarefa.' : configured ? 'Configurado, mas indisponível no momento.' : 'Não configurado ou runtime não detectado.', evidence: available ? 'measured' : 'official'});
+  }
+  return result;
+}
+
+function safeString(value: unknown, max: number): string | null { if (typeof value !== 'string') return null; const trimmed = value.trim(); return trimmed && trimmed.length <= max ? trimmed : null; }
+
+class MaestroDashboardController implements vscode.WebviewViewProvider {
+  private panel?: vscode.WebviewPanel;
+  private view?: vscode.WebviewView;
+  private feedback?: DashboardSnapshot['feedback'];
+  constructor(private readonly context: vscode.ExtensionContext, private readonly store: FileCheckpointStore, private readonly taskSync: TaskSyncService, private readonly projectId: string) {}
+
+  resolveWebviewView(view: vscode.WebviewView): void {
+    this.view = view;
+    this.prepare(view.webview);
+    void this.render();
+  }
+  openPanel(): void {
+    this.panel = vscode.window.createWebviewPanel('gambMaestro.dashboard', 'Gamb Maestro', vscode.ViewColumn.One, {enableScripts: true, retainContextWhenHidden: true});
+    this.prepare(this.panel.webview);
+    this.panel.onDidDispose(() => { this.panel = undefined; });
+    void this.render();
+  }
+  private prepare(webview: vscode.Webview): void {
+    webview.options = {enableScripts: true};
+    webview.onDidReceiveMessage((message) => this.handle(message));
+  }
+  private async render(): Promise<void> {
+    const snapshot: DashboardSnapshot = {
+      providers: INITIAL_PROVIDER_CATALOG,
+      runtime: await collectRuntime(this.context),
+      connectors: CAPABILITY_REGISTRY,
+      conductorOrder: this.context.globalState.get<string[]>(CONDUCTOR_ORDER_KEY, [...DEFAULT_CONDUCTOR_ORDER]),
+      tasks: await this.taskSync.reconcile(),
+      remoteProfiles: this.context.globalState.get<RemoteProfileView[]>(REMOTE_PROFILES_KEY, []),
+      workspaceName: vscode.workspace.workspaceFolders?.[0]?.name ?? 'sem workspace', feedback: this.feedback,
+    };
+    const html = renderDashboardHtml(snapshot, nonce());
+    if (this.panel) this.panel.webview.html = html;
+    if (this.view) this.view.webview.html = html;
+  }
+  private async handle(message: unknown): Promise<void> {
+    if (typeof message !== 'object' || message === null || !('type' in message)) return;
+    const payload = message as Record<string, unknown>;
+    const type = safeString(payload.type, 60);
+    this.feedback = undefined;
+    try {
+      if (type === 'refresh') return void await this.render();
+      if (type === 'open-docs') return void await vscode.commands.executeCommand('vscode.open', vscode.Uri.joinPath(this.context.extensionUri, 'GUIA-1.0.0.md'));
+      if (type === 'open-releases') return void await vscode.env.openExternal(vscode.Uri.parse(vscode.workspace.getConfiguration('gambMaestro').get('releaseUrl', 'https://gitlab.com/gamberine/gamb-maestro/-/releases')));
+      if (type === 'open-settings') return void await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:gamberine.gamb-maestro-vscode');
+      if (type === 'open-command-palette') return void await vscode.commands.executeCommand('workbench.action.showCommands');
+      if (type === 'open-ssh-config') {
+        const config = path.join(process.env.USERPROFILE ?? '', '.ssh', 'config');
+        if (!fs.existsSync(config)) throw new Error('Arquivo ~/.ssh/config não existe. Crie-o manualmente antes de cadastrar hosts.');
+        return void await vscode.commands.executeCommand('vscode.open', vscode.Uri.file(config));
+      }
+      if (type === 'toggle-provider') {
+        const providerId = safeString(payload.providerId, 40);
+        if (!providerId || !INITIAL_PROVIDER_CATALOG.some((p) => p.id === providerId)) throw new Error('Provider inválido.');
+        const values = enabledMap(this.context); values[providerId] = !values[providerId];
+        await this.context.globalState.update(ENABLED_KEY, values);
+        this.feedback = {kind: 'success', message: `${providerId} ${values[providerId] ? 'habilitado para elegibilidade' : 'desativado'}. Nenhuma execução foi autorizada.`};
+      } else if (type === 'configure-provider') {
+        const providerId = safeString(payload.providerId, 40);
+        const provider = INITIAL_PROVIDER_CATALOG.find((p) => p.id === providerId);
+        if (!provider) throw new Error('Provider inválido.');
+        const value = await vscode.window.showInputBox({title: `Configurar ${provider.label}`, prompt: 'A chave será guardada somente no SecretStorage deste perfil.', password: true, ignoreFocusOut: true, validateInput: (input) => input.trim().length >= 12 ? undefined : 'Informe uma chave válida.'});
+        if (value) await this.context.secrets.store(secretKey(provider.id), value.trim());
+      } else if (type === 'move-conductor-up' || type === 'move-conductor-down') {
+        const id = safeString(payload.providerId, 40); const order = this.context.globalState.get<string[]>(CONDUCTOR_ORDER_KEY, [...DEFAULT_CONDUCTOR_ORDER]); const index = id ? order.indexOf(id) : -1;
+        const target = type === 'move-conductor-up' ? index - 1 : index + 1;
+        if (index >= 0 && target >= 0 && target < order.length) { const current = order[index]!; const replacement = order[target]!; order[index] = replacement; order[target] = current; await this.context.globalState.update(CONDUCTOR_ORDER_KEY, order); }
+      } else if (type === 'createTask') {
+        const objective = safeString(payload.objective, 400); const provider = safeString(payload.provider, 40);
+        if (!objective || !provider || (provider !== 'none' && !INITIAL_PROVIDER_CATALOG.some((p) => p.id === provider))) throw new Error('Objetivo ou provider inválido.');
+        const order = this.context.globalState.get<string[]>(CONDUCTOR_ORDER_KEY, [...DEFAULT_CONDUCTOR_ORDER]); const now = new Date().toISOString();
+        await this.store.saveTask({schemaVersion: '1.0.0', id: randomUUID(), projectId: this.projectId, objective, conductor: order[0] ?? 'codex', conductorOrder: order, approvedConductors: [order[0] ?? 'codex'], authorizedProviders: provider === 'none' ? [] : [provider], allowPaidProviders: false, provider: provider === 'none' ? undefined : provider, status: 'ready', startedAt: now, updatedAt: now, completedSteps: [], pendingSteps: ['Revisar escopo, orçamento e sucessão antes do ciclo delegado'], filesModified: [], resumeInstruction: 'Revisar a tarefa no painel do Gamb Maestro.'});
+        await this.taskSync.reconcile();
+        this.feedback = {kind: 'success', message: 'Checkpoint 1.0.0 criado. Nenhum provider foi executado.'};
+      } else if (type === 'pause-task' || type === 'resume-task') {
+        const id = safeString(payload.taskId, 100); if (!id) throw new Error('Tarefa inválida.'); const task = await this.store.getTask(id); if (!task) throw new Error('Tarefa não encontrada.');
+        const next: TaskOperationalStatus = type === 'pause-task' ? 'paused' : 'ready'; await this.store.saveTask({...task, status: next, updatedAt: new Date().toISOString()});
+        await this.taskSync.reconcile();
+      } else if (type === 'add-remote') {
+        const hostAlias = await vscode.window.showInputBox({title: 'Adicionar perfil SSH/SFTP', prompt: 'Alias já existente em ~/.ssh/config', validateInput: (input) => /^[A-Za-z0-9._-]+$/.test(input) ? undefined : 'Use apenas letras, números, ponto, hífen e sublinhado.'});
+        if (hostAlias) { const remotePath = await vscode.window.showInputBox({title: 'Pasta remota', value: '/', validateInput: (input) => input.startsWith('/') ? undefined : 'Use caminho absoluto.'}); if (remotePath) { const profiles = this.context.globalState.get<RemoteProfileView[]>(REMOTE_PROFILES_KEY, []); profiles.push({id: randomUUID(), hostAlias, remotePath}); await this.context.globalState.update(REMOTE_PROFILES_KEY, profiles); } }
+      } else if (type === 'open-remote') {
+        const id = safeString(payload.profileId, 100); const profile = this.context.globalState.get<RemoteProfileView[]>(REMOTE_PROFILES_KEY, []).find((p) => p.id === id); if (!profile) throw new Error('Perfil remoto não encontrado.');
+        await vscode.commands.executeCommand('vscode.openFolder', vscode.Uri.parse(`vscode-remote://ssh-remote+${encodeURIComponent(profile.hostAlias)}${profile.remotePath}`), true);
+      }
+      await this.render();
+    } catch (error) { this.feedback = {kind: 'error', message: error instanceof Error ? error.message : 'Falha ao processar ação.'}; await this.render(); }
+  }
+}
+
+export function activate(context: vscode.ExtensionContext): void {
+  const store = new FileCheckpointStore(path.join(context.globalStorageUri.fsPath, 'checkpoints'));
+  const projectId = vscode.workspace.getConfiguration('gambMaestro').get<string>('projectId')?.trim()
+    || vscode.workspace.workspaceFolders?.[0]?.name
+    || 'sem-workspace';
+  const taskSync = new TaskSyncService(context.globalState, store, projectId);
+  taskSync.register();
+  const controller = new MaestroDashboardController(context, store, taskSync, projectId);
+  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 10); status.text = '$(server-process) Maestro 1.0'; status.tooltip = 'Abrir painel operacional do Gamb Maestro.'; status.command = 'gambMaestro.openDashboard'; status.show();
+  context.subscriptions.push(status, vscode.window.registerWebviewViewProvider('gambMaestro.dashboardView', controller), vscode.window.onDidChangeWindowState(({focused}) => { if (focused) void taskSync.reconcile(); }), vscode.commands.registerCommand('gambMaestro.openDashboard', () => controller.openPanel()), vscode.commands.registerCommand('gambMaestro.configureProvider', async () => { const selected = await vscode.window.showQuickPick(INITIAL_PROVIDER_CATALOG.filter((p) => p.requirements?.some((r) => /chave/i.test(r))).map((p) => ({label: p.label, id: p.id}))); if (!selected) return; const value = await vscode.window.showInputBox({title: `Configurar ${selected.label}`, password: true, ignoreFocusOut: true}); if (value) await context.secrets.store(secretKey(selected.id), value.trim()); }));
+}
+export function deactivate(): void {}

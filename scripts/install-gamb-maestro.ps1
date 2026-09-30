@@ -1,0 +1,36 @@
+param(
+  [string]$PackageRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
+  [string]$TargetCodexHome = $(if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE ".codex" }),
+  [switch]$SkipVsix
+)
+
+$ErrorActionPreference = "Stop"
+$skillsSource = Join-Path $PackageRoot "gamb-skills"
+$registryPath = Join-Path $skillsSource "registry.json"
+if (!(Test-Path -LiteralPath $registryPath)) { throw "Registry nao encontrado: $registryPath" }
+$registry = Get-Content -LiteralPath $registryPath -Raw | ConvertFrom-Json
+$destination = Join-Path $TargetCodexHome "skills"
+New-Item -ItemType Directory -Force -Path $destination | Out-Null
+$stamp = Get-Date -Format "yyyyMMddHHmmss"
+$installed = @()
+foreach ($skill in $registry.skills) {
+  $source = Join-Path $skillsSource $skill.name
+  if (!(Test-Path -LiteralPath $source)) { continue }
+  $target = Join-Path $destination $skill.name
+  if (Test-Path -LiteralPath $target) { Copy-Item -LiteralPath $target -Destination "$target.backup-$stamp" -Recurse -Force }
+  New-Item -ItemType Directory -Force -Path $target | Out-Null
+  Copy-Item -Path (Join-Path $source "*") -Destination $target -Recurse -Force
+  $installed += $skill.name
+}
+$vsixInstalled = $false
+if (!$SkipVsix) {
+  $vsix = Get-ChildItem -LiteralPath $PackageRoot -Filter "gamb-maestro-vscode-1.0.0.vsix" -File | Select-Object -First 1
+  $code = Get-Command code -ErrorAction SilentlyContinue
+  if ($vsix -and $code) { & $code.Source --install-extension $vsix.FullName --force; if ($LASTEXITCODE -ne 0) { throw "Falha ao instalar VSIX." }; $vsixInstalled = $true }
+}
+$stateDir = Join-Path $env:USERPROFILE ".gamb-maestro"
+New-Item -ItemType Directory -Force -Path $stateDir | Out-Null
+$checker = Join-Path $PackageRoot "scripts\check-gamb-maestro-update.ps1"
+if (Test-Path -LiteralPath $checker) { Copy-Item -LiteralPath $checker -Destination (Join-Path $stateDir "check-update.ps1") -Force }
+[ordered]@{ecosystem="gamb-maestro";version="1.0.0";installedAt=(Get-Date).ToString("o");releasePage="https://gitlab.com/gamberine/gamb-maestro/-/releases";codexHome=$TargetCodexHome;skills=$installed;vsixInstalled=$vsixInstalled} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $stateDir "install.json") -Encoding UTF8
+Write-Host "[GAMB-MAESTRO] Instalacao 1.0.0 concluida. Skills: $($installed.Count). VSIX: $vsixInstalled"

@@ -1,0 +1,28 @@
+stages: [validate, build, pages]
+
+default:
+  image: node:22
+
+validate:
+  stage: validate
+  script:
+    - npm ci --ignore-scripts
+    - npm run check
+    - npm test
+
+build:
+  stage: build
+  script:
+    - npm ci --ignore-scripts
+    - npm run build
+  artifacts:
+    paths: [apps/vscode-extension/dist]
+
+pages:
+  stage: pages
+  script:
+    - test -f public/index.html
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

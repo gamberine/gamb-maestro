@@ -1,0 +1,2 @@
+# AG Kit manifest.lock.json hashes exact bytes. Preserve upstream line endings.
+.agents/** -text

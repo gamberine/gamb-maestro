@@ -1,0 +1,45 @@
+# Local dependencies and generated artifacts
+node_modules/
+dist/
+build/
+coverage/
+.vscode-test/
+.vscode/
+outputs/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.tsbuildinfo
+*.log
+*.zip
+*.vsix
+*.bak
+*.tmp
+
+# Credentials, local configuration and runtime inputs/outputs
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+.data/
+.cache/
+checkpoints/
+sessions/
+*.local.*
+credentials*.json
+tokens*.json
+
+# Only reviewed AG Kit memory templates belong in Git.
+.agents/memory/*
+!.agents/memory/MEMORY.md
+!.agents/memory/project-conventions.md
+!.agents/memory/tech-decisions.md
+!.agents/memory/user-preferences.md
+!.agents/memory/feedback-history.md

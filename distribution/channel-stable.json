@@ -1,0 +1,13 @@
+{
+  "channel": "stable",
+  "ecosystem": "gamb-maestro",
+  "version": "1.0.0",
+  "platforms": ["windows-x64"],
+  "release_page": "https://gitlab.com/gamberine/gamb-maestro/-/releases",
+  "installer_artifact": "gamb-maestro-1.0.0-windows.zip",
+  "extension_artifact": "gamb-maestro-vscode-1.0.0.vsix",
+  "skills_artifact": "gamb-maestro-skills-1.0.0.zip",
+  "manifest": "MANIFEST-SHA256.txt",
+  "update_policy": "notify-before-install",
+  "telemetry": "none"
+}
