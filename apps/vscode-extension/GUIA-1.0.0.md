@@ -1,4 +1,4 @@
-# Gamb Maestro 1.0.0
+# Gamb Painel Maestro 1.0.0
 
 O painel pode ser aberto pela atividade **Gamb Maestro**, pela barra inferior ou pelo comando `Gamb Maestro: Abrir painel`.
 
