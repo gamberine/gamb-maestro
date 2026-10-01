@@ -1,8 +1,8 @@
 {
   "name": "gamb-maestro-vscode",
   "publisher": "gamberine",
-  "displayName": "Gamb Maestro",
-  "description": "Orquestração segura de condutores, providers, connectors e tarefas verificáveis.",
+  "displayName": "Painel Gamb Maestro",
+  "description": "Dashboard de controle e configuração do Universo Gamb Maestro.",
   "version": "1.0.0",
   "private": true,
   "repository": {
@@ -37,7 +37,7 @@
     },
     "views": {
       "gambMaestro": [
-        {"type": "webview", "id": "gambMaestro.dashboardView", "name": "Painel"}
+        {"type": "webview", "id": "gambMaestro.dashboardView", "name": "Painel Gamb Maestro"}
       ]
     },
     "configuration": {

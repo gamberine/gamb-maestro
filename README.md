@@ -6,13 +6,20 @@ Orquestração segura de condutores, providers e ferramentas para desenvolviment
 
 O Maestro mantém cada tarefa sob um condutor identificado, limita workers por escopo e orçamento, exige consentimento para custo pago e preserva evidências sem armazenar prompts, respostas ou credenciais.
 
+## Nomenclatura oficial
+
+- **Universo Gamb Maestro**: ecossistema completo de orquestração, skills, runtime, providers, guards, automações, quality gates, distribuição e evolução.
+- **Painel Gamb Maestro**: instalação dashboard de controle e configuração do Universo Gamb Maestro no VS Code. O Painel administra e apresenta o ecossistema, mas não representa sozinho todo o Universo.
+
+A apresentação viva do projeto reúne arquitetura, aplicações, vantagens, estado do GitLab e cronologia em [gamb-maestro-gitlab-1-0-0-0371b8.gitlab.io](https://gamb-maestro-gitlab-1-0-0-0371b8.gitlab.io/). Versões e links são preenchidos a partir do canal stable, registry e API pública do GitLab.
+
 ## Instalação no Windows
 
 1. Baixe `gamb-maestro-1.0.0-windows.zip` na página de Releases.
 2. Confira o SHA-256 publicado.
 3. Extraia o ZIP.
 4. Execute `install.ps1` no PowerShell.
-5. Abra o painel **Gamb Maestro** no VS Code.
+5. Abra o **Painel Gamb Maestro** no VS Code para controlar e configurar o Universo Gamb Maestro.
 
 O pacote inicial instala as skills e, quando presente no pacote, a extensão VSIX. Nenhum modelo, provider, CLI ou API paga é instalado ou ativado automaticamente.
 
@@ -21,10 +28,11 @@ Depois da instalação inicial, `~/.gamb-maestro/update.ps1` atualiza separadame
 ## Componentes
 
 - `packages/core`: registry, roteamento, execução delegada, checkpoints e adapters.
-- `apps/vscode-extension`: painel 1.0.0, SecretStorage e controles por perfil.
+- `apps/vscode-extension`: Painel Gamb Maestro 1.0.0, SecretStorage e controles por perfil.
 - `gamb-skills`: skills oficiais do ecossistema.
 - `distribution`: canal estável, manifests e documentação de instalação.
-- `public`: página de apresentação para GitLab Pages.
+- `public`: apresentação viva do Universo Gamb Maestro para GitLab Pages.
+- `distribution/timeline.json`: cronologia canônica de adições, substituições e remoções por versão.
 
 ## Desenvolvimento
 

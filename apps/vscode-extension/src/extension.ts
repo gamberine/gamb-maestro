@@ -64,7 +64,7 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
     void this.render();
   }
   openPanel(): void {
-    this.panel = vscode.window.createWebviewPanel('gambMaestro.dashboard', 'Gamb Maestro', vscode.ViewColumn.One, {enableScripts: true, retainContextWhenHidden: true});
+    this.panel = vscode.window.createWebviewPanel('gambMaestro.dashboard', 'Painel Gamb Maestro', vscode.ViewColumn.One, {enableScripts: true, retainContextWhenHidden: true});
     this.prepare(this.panel.webview);
     this.panel.onDidDispose(() => { this.panel = undefined; });
     void this.render();
@@ -150,7 +150,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const taskSync = new TaskSyncService(context.globalState, store, projectId);
   taskSync.register();
   const controller = new MaestroDashboardController(context, store, taskSync, projectId);
-  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 10); status.text = '$(server-process) Maestro 1.0'; status.tooltip = 'Abrir painel operacional do Gamb Maestro.'; status.command = 'gambMaestro.openDashboard'; status.show();
+  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 10); status.text = '$(server-process) Painel Maestro 1.0'; status.tooltip = 'Abrir o Painel Gamb Maestro para controlar e configurar o Universo Gamb Maestro.'; status.command = 'gambMaestro.openDashboard'; status.show();
   context.subscriptions.push(status, vscode.window.registerWebviewViewProvider('gambMaestro.dashboardView', controller), vscode.window.onDidChangeWindowState(({focused}) => { if (focused) void taskSync.reconcile(); }), vscode.commands.registerCommand('gambMaestro.openDashboard', () => controller.openPanel()), vscode.commands.registerCommand('gambMaestro.configureProvider', async () => { const selected = await vscode.window.showQuickPick(INITIAL_PROVIDER_CATALOG.filter((p) => p.requirements?.some((r) => /chave/i.test(r))).map((p) => ({label: p.label, id: p.id}))); if (!selected) return; const value = await vscode.window.showInputBox({title: `Configurar ${selected.label}`, password: true, ignoreFocusOut: true}); if (value) await context.secrets.store(secretKey(selected.id), value.trim()); }));
 }
 export function deactivate(): void {}

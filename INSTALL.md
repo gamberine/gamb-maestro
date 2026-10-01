@@ -1,4 +1,6 @@
-# Instalação do Gamb Maestro 1.0.0
+# Instalação do Painel e do Universo Gamb Maestro 1.0.0
+
+O **Universo Gamb Maestro** é o ecossistema completo de skills, runtime, providers, guards, automações e qualidade. O **Painel Gamb Maestro** é a instalação dashboard no VS Code usada para controlar e configurar esse universo.
 
 ## Pacote inicial
 
@@ -12,7 +14,7 @@ O instalador:
 
 - cria backup recuperável das skills existentes;
 - instala as skills no diretório do Codex;
-- instala o VSIX quando o comando `code` estiver disponível;
+- instala o VSIX do Painel Gamb Maestro quando o comando `code` estiver disponível;
 - grava apenas metadados operacionais em `%USERPROFILE%\.gamb-maestro\install.json`;
 - não instala providers, modelos, CLIs ou credenciais.
 

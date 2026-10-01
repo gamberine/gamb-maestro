@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "updated": "2026-10-01",
+  "entries": [
+    {
+      "version": "REV.07 / 0.7.0",
+      "date": "2026-09-28",
+      "status": "historical",
+      "title": "Primeiro runtime comprovado no VS Code",
+      "summary": "O dashboard operacional ganhou painel, checkpoints, staging, lease e executor delegado no núcleo.",
+      "added": [
+        "Painel no VS Code",
+        "Checkpoints e staging",
+        "Adapter Antigravity",
+        "Executor delegado"
+      ],
+      "removed": []
+    },
+    {
+      "version": "REV.09 / 0.9.0",
+      "date": "2026-09-28",
+      "status": "historical",
+      "title": "Ecossistema modular de skills",
+      "summary": "O Universo Gamb Maestro passou a separar master, guards, especialidades, qualidade, composição de tarefas e handoff.",
+      "added": [
+        "Continuity Guard",
+        "Workspace Guard e Critical Change",
+        "Quality Gates de segurança e acessibilidade",
+        "Task Composer, Prompt Task e Handoff"
+      ],
+      "removed": [
+        "Dependência de uma única sessão para manter a missão"
+      ]
+    },
+    {
+      "version": "REV.09.1 / 0.9.1",
+      "date": "2026-09-28",
+      "status": "historical",
+      "title": "Administração de capacidades",
+      "summary": "A evolução do ecossistema ganhou ciclo administrável para descobrir, validar, instalar, registrar, atualizar e reverter capacidades.",
+      "added": [
+        "gamb-capability-admin",
+        "Múltiplas fontes de capacidade",
+        "Contrato de compatibilidade e rollback",
+        "Separação explícita entre skill e runtime"
+      ],
+      "removed": [
+        "Inclusão de capacidade por hardcode como caminho principal"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-28",
+      "status": "current",
+      "title": "Distribuição pública integrada",
+      "summary": "Runtime, Painel Gamb Maestro, skills, instalador, atualizador e documentação passaram a formar uma distribuição pública verificável.",
+      "added": [
+        "Registry de providers, connectors e tools",
+        "Painel Gamb Maestro 1.0.0 no VS Code",
+        "Instalador e atualização por componente com SHA-256 e rollback",
+        "Release pública, pacotes separados e GitLab Pages"
+      ],
+      "removed": [
+        "Fallback pago automático",
+        "Telemetria própria",
+        "Dependência de checkout Git para atualizar uma instalação"
+      ]
+    },
+    {
+      "version": "1.0.0 · apresentação viva",
+      "date": "2026-10-01",
+      "status": "current",
+      "title": "Universo e Painel com identidades claras",
+      "summary": "A apresentação passou a consolidar arquitetura, aplicações, vantagens, versões, mudanças e estado do GitLab em um único ponto.",
+      "added": [
+        "Índice horizontal com transições GSAP",
+        "Cronologia de adições e remoções",
+        "Dados dinâmicos do canal, registry, pipeline, commit e Release",
+        "Distinção entre Universo Gamb Maestro e Painel Gamb Maestro"
+      ],
+      "removed": [
+        "Versões antigas apresentadas como estado atual",
+        "Links de download fixos no conteúdo visual"
+      ]
+    }
+  ]
+}

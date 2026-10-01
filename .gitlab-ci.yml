@@ -21,7 +21,9 @@ build:
 pages:
   stage: pages
   script:
+    - npm run build:pages-data
     - test -f public/index.html
+    - test -f public/data/project.json
   artifacts:
     paths: [public]
   rules:

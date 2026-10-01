@@ -6,6 +6,7 @@ coverage/
 .vscode-test/
 .vscode/
 outputs/
+public/data/project.json
 __pycache__/
 *.py[cod]
 .venv/
