@@ -54,7 +54,7 @@ button, input, select { font: inherit; }
 .top-links a:hover { border-color: var(--accent); color: var(--text); }
 
 main {
-  max-width: 1080px;
+  max-width: 1280px;
   margin: auto;
   padding: 1rem 0;
 }
