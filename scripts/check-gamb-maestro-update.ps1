@@ -25,6 +25,11 @@ catch {
   exit 4
 }
 
+if ($channel.PSObject.Properties['publication_status'] -and [string]$channel.publication_status -ne 'published') {
+  Write-Gamb "Canal em validacao. Nenhuma atualizacao sera oferecida antes da publicacao."
+  exit 0
+}
+
 $installedVersion = [string]$state.version
 $availableVersion = [string]$channel.version
 $updates = @()

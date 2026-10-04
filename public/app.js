@@ -36,11 +36,13 @@ function renderSkills(registry) {
     const dot = document.createElement('i');
     dot.className = `skill-status ${skill.status === 'active' ? 'active' : ''}`;
     const name = document.createElement('strong');
-    name.textContent = skill.name;
+    name.textContent = safeText(skill.displayNamePtBr, skill.name);
+    name.title = skill.name;
     const status = document.createElement('span');
-    status.textContent = `${skill.status} · ${skill.version}`;
+    const statusLabels = {active: 'Ativa', experimental: 'Experimental', disabled: 'Desativada', deprecated: 'Obsoleta'};
+    status.textContent = `${statusLabels[skill.status] ?? safeText(skill.status)} · ${skill.version}`;
     const capabilities = document.createElement('p');
-    capabilities.textContent = Array.isArray(skill.capabilities) ? skill.capabilities.join(' · ') : '';
+    capabilities.textContent = safeText(skill.descriptionPtBr, Array.isArray(skill.capabilities) ? skill.capabilities.join(' · ') : '');
     header.append(dot, name, status);
     article.append(header, capabilities);
     return article;
@@ -85,7 +87,7 @@ function renderTimeline(entries) {
 
 function applySnapshot(data) {
   if (!data) return;
-  const version = data.channel?.version ?? data.definitions?.universe?.version ?? '1.0.0';
+  const version = data.channel?.version ?? data.definitions?.universe?.version ?? '1.0.1';
   const panelVersion = data.definitions?.panel?.version ?? version;
   setText('[data-bind="ecosystem-version"]', version);
   setText('[data-bind="panel-version"]', panelVersion);

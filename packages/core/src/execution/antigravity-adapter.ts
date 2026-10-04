@@ -1,5 +1,7 @@
 import * as cp from 'node:child_process';
 import * as fs from 'node:fs';
+import {renderContextEnvelope} from '../context/context-envelope.js';
+import type {ContextEnvelope} from '../context/types.js';
 import {
   ProviderAdapter,
   ProviderFailureKind,
@@ -7,7 +9,8 @@ import {
 } from './types.js';
 
 export interface AntigravityInput {
-  prompt: string;
+  prompt?: string;
+  contextEnvelope?: ContextEnvelope;
   model?: string;
   conversationId?: string;
   timeoutMs?: number;
@@ -73,8 +76,10 @@ export class AntigravityAdapter
   async execute(input: AntigravityInput): Promise<AntigravityOutput> {
     const model = input.model ?? this.defaultModel;
     const timeoutMs = input.timeoutMs ?? this.defaultTimeoutMs;
+    const prompt = input.contextEnvelope ? renderContextEnvelope(input.contextEnvelope) : input.prompt?.trim();
+    if (!prompt) throw new Error('antigravity_prompt_or_context_required');
 
-    const args: string[] = ['--print', input.prompt, '--model', model];
+    const args: string[] = ['--print', prompt, '--model', model];
 
     if (input.conversationId) {
       args.push('--conversation', input.conversationId);
@@ -98,14 +103,32 @@ export class AntigravityAdapter
       let stdout = '';
       let stderr = '';
       let timedOut = false;
+      let settled = false;
+      let forceTimer: NodeJS.Timeout | undefined;
+
+      const timeoutError = () => new AntigravityExecutionError(
+        `Execution timed out after ${timeoutMs}ms`,
+        child.exitCode,
+        stdout,
+        stderr,
+      );
 
       const timer = setTimeout(() => {
         timedOut = true;
-        child.kill('SIGINT');
-        setTimeout(() => {
-          if (!child.killed) {
+        child.kill('SIGTERM');
+        forceTimer = setTimeout(() => {
+          if (settled) return;
+          if (process.platform === 'win32' && child.pid) {
+            const killer = cp.spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], {
+              stdio: 'ignore',
+              windowsHide: true,
+            });
+            killer.unref();
+          } else {
             child.kill('SIGKILL');
           }
+          settled = true;
+          reject(timeoutError());
         }, 2000);
       }, timeoutMs);
 
@@ -118,23 +141,22 @@ export class AntigravityAdapter
       });
 
       child.on('error', (err) => {
+        if (settled) return;
+        settled = true;
         clearTimeout(timer);
+        if (forceTimer) clearTimeout(forceTimer);
         reject(err);
       });
 
       child.on('close', (code) => {
+        if (settled) return;
+        settled = true;
         clearTimeout(timer);
+        if (forceTimer) clearTimeout(forceTimer);
         const durationMs = Date.now() - startTime;
 
         if (timedOut) {
-          reject(
-            new AntigravityExecutionError(
-              `Execution timed out after ${timeoutMs}ms`,
-              code,
-              stdout,
-              stderr,
-            ),
-          );
+          reject(timeoutError());
           return;
         }
 

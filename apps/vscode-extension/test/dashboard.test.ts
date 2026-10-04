@@ -19,7 +19,7 @@ describe('renderDashboardHtml', () => {
   it('renderiza controles com CSP estrita e fronteira operacional', () => {
     const html = renderDashboardHtml(snapshot, 'fixed-nonce');
 
-    expect(html).toContain('Painel Gamb Maestro <small>1.0.0</small>');
+    expect(html).toContain('Painel Gamb Maestro <small>1.0.1</small>');
     expect(html).toContain('Runtime detectado.');
     expect(html).toContain('Criar checkpoint');
     expect(html).toContain('Cabresto operacional');

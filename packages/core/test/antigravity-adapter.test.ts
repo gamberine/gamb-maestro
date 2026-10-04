@@ -109,6 +109,23 @@ describe('AntigravityAdapter (P3)', () => {
     expect(classification.retry?.retryAfterMs).toBe(5000);
   });
 
+  it('encerra uma execução travada dentro do limite configurado', async () => {
+    const spawnWithoutClose = (() => {
+      const child = new EventEmitter() as any;
+      child.stdout = new EventEmitter();
+      child.stderr = new EventEmitter();
+      child.kill = () => true;
+      return child;
+    }) as any;
+    const adapter = new AntigravityAdapter({
+      executablePath: 'mock-agy.exe',
+      defaultTimeoutMs: 10,
+      spawnFn: spawnWithoutClose,
+    });
+
+    await expect(adapter.execute({prompt: 'teste'})).rejects.toThrow('Execution timed out after 10ms');
+  }, 3000);
+
   it('integra com ExecutionGuard realizando failover e pausa controlada', async () => {
     const store = new MockCheckpointStore();
     const guard = new ExecutionGuard<AntigravityInput, AntigravityOutput>(store);
@@ -132,7 +149,8 @@ describe('AntigravityAdapter (P3)', () => {
     expect(store.last?.retryAt).toBeTruthy();
   });
 
-  it('executa teste real com o binario agy.exe se disponivel no sistema', async () => {
+  const liveTest = process.env.GAMB_RUN_LIVE_ANTIGRAVITY_TEST === '1' ? it : it.skip;
+  liveTest('executa teste real opt-in com o binario agy.exe se disponivel no sistema', async () => {
     const realAgyPath = 'C:\\Users\\gambe\\.gemini\\bin\\agy.exe';
     if (!fs.existsSync(realAgyPath)) {
       return;
@@ -146,6 +164,7 @@ describe('AntigravityAdapter (P3)', () => {
     const output = await adapter.execute({
       prompt: 'Identifique-se em uma unica frase curta. Nao altere arquivos.',
       model: 'gemini-3.8-flash-low',
+      timeoutMs: 15000,
     });
 
     expect(output.exitCode).toBe(0);

@@ -14,7 +14,7 @@ export interface TaskTestSummary {
 }
 
 export interface TaskRecord {
-  schemaVersion?: '0.7.0' | '1.0.0';
+  schemaVersion?: '0.7.0' | '1.0.0' | '1.0.1';
   id: string;
   projectId: string;
   objective: string;
@@ -35,6 +35,12 @@ export interface TaskRecord {
   approvedConductors?: string[];
   authorizedProviders?: string[];
   allowPaidProviders?: boolean;
+  officialConductor?: string;
+  activeConductor?: string;
+  conductorEpoch?: number;
+  conductorPolicyRevision?: number;
+  contextCapsuleId?: string;
+  continuityRequired?: boolean;
 }
 
 export function validateTaskRecord(data: unknown): TaskRecord {
@@ -114,7 +120,11 @@ export function validateTaskRecord(data: unknown): TaskRecord {
   }
 
   return {
-    schemaVersion: record.schemaVersion === '1.0.0' ? '1.0.0' : '0.7.0',
+    schemaVersion: record.schemaVersion === '1.0.1'
+      ? '1.0.1'
+      : record.schemaVersion === '1.0.0'
+        ? '1.0.0'
+        : '0.7.0',
     id: record.id,
     projectId: record.projectId,
     objective: record.objective,
@@ -137,5 +147,15 @@ export function validateTaskRecord(data: unknown): TaskRecord {
     approvedConductors: Array.isArray(record.approvedConductors) && record.approvedConductors.every((v) => typeof v === 'string') ? [...record.approvedConductors] as string[] : undefined,
     authorizedProviders: Array.isArray(record.authorizedProviders) && record.authorizedProviders.every((v) => typeof v === 'string') ? [...record.authorizedProviders] as string[] : undefined,
     allowPaidProviders: typeof record.allowPaidProviders === 'boolean' ? record.allowPaidProviders : undefined,
+    officialConductor: typeof record.officialConductor === 'string' ? record.officialConductor : undefined,
+    activeConductor: typeof record.activeConductor === 'string' ? record.activeConductor : undefined,
+    conductorEpoch: typeof record.conductorEpoch === 'number' && Number.isInteger(record.conductorEpoch) && record.conductorEpoch >= 0
+      ? record.conductorEpoch
+      : undefined,
+    conductorPolicyRevision: typeof record.conductorPolicyRevision === 'number' && Number.isInteger(record.conductorPolicyRevision) && record.conductorPolicyRevision >= 1
+      ? record.conductorPolicyRevision
+      : undefined,
+    contextCapsuleId: typeof record.contextCapsuleId === 'string' ? record.contextCapsuleId : undefined,
+    continuityRequired: typeof record.continuityRequired === 'boolean' ? record.continuityRequired : undefined,
   };
 }

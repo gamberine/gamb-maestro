@@ -1,11 +1,13 @@
 {
   "ecosystem": "gamb-maestro",
-  "version": "1.0.0",
-  "revision": "PUBLIC-1.0",
-  "updated": "2026-09-28",
+  "version": "1.0.1",
+  "revision": "PUBLIC-1.0.1",
+  "updated": "2026-10-04",
   "skills": [
     {
       "name": "gamb-maestro",
+      "displayNamePtBr": "Gamb Maestro",
+      "descriptionPtBr": "Orquestra o ecossistema, protege o espaço de trabalho e preserva a continuidade.",
       "status": "active",
       "version": "0.9.1",
       "capabilities": [
@@ -20,6 +22,8 @@
     },
     {
       "name": "gamb-capability-admin",
+      "displayNamePtBr": "Gamb Administração de Capacidades",
+      "descriptionPtBr": "Administra inclusão, validação, atualização e reversão de capacidades.",
       "status": "experimental",
       "version": "0.9.1",
       "capabilities": [
@@ -37,6 +41,8 @@
     },
     {
       "name": "gamb-continuity-guard",
+      "displayNamePtBr": "Gamb Proteção de Continuidade",
+      "descriptionPtBr": "Protege tarefa, quota e retomada antes do esgotamento do provedor.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
@@ -53,6 +59,8 @@
     },
     {
       "name": "gamb-workspace-guard",
+      "displayNamePtBr": "Gamb Proteção do Espaço de Trabalho",
+      "descriptionPtBr": "Protege alterações locais com releitura, hashes, bloqueios e recuperação.",
       "status": "active",
       "version": "0.9.0",
       "capabilities": [
@@ -69,6 +77,8 @@
     },
     {
       "name": "gamb-critical-change",
+      "displayNamePtBr": "Gamb Controle de Alterações Críticas",
+      "descriptionPtBr": "Controla mudanças críticas em dados, autenticação, regras e arquivos globais.",
       "status": "active",
       "version": "0.9.0",
       "capabilities": [
@@ -84,6 +94,8 @@
     },
     {
       "name": "gamb-reuse",
+      "displayNamePtBr": "Gamb Reutilização",
+      "descriptionPtBr": "Pesquisa e amplia recursos existentes antes de criar novas abstrações.",
       "status": "active",
       "version": "0.9.0",
       "capabilities": [
@@ -99,6 +111,8 @@
     },
     {
       "name": "gamb-security",
+      "displayNamePtBr": "Gamb Segurança",
+      "descriptionPtBr": "Aplica verificações de segurança adaptadas à tecnologia e ao risco.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
@@ -113,6 +127,8 @@
     },
     {
       "name": "gamb-accessibility",
+      "displayNamePtBr": "Gamb Acessibilidade",
+      "descriptionPtBr": "Aplica verificações de acessibilidade, semântica e responsividade.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
@@ -128,6 +144,8 @@
     },
     {
       "name": "gamb-css-to-variable",
+      "displayNamePtBr": "Gamb CSS para Variáveis",
+      "descriptionPtBr": "Reduz duplicação de estilos e extrai variáveis e tokens reutilizáveis.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
@@ -143,6 +161,8 @@
     },
     {
       "name": "gamb-css-to-framework",
+      "displayNamePtBr": "Gamb CSS para Framework",
+      "descriptionPtBr": "Converte estilos para recursos nativos do framework comprovado no projeto.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
@@ -157,6 +177,8 @@
     },
     {
       "name": "gamb-admin-ops",
+      "displayNamePtBr": "Gamb Operações Administrativas",
+      "descriptionPtBr": "Executa ou orienta cadastros administrativos com escopo e persistência validados.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
@@ -173,6 +195,8 @@
     },
     {
       "name": "gamb-php-wordpress",
+      "displayNamePtBr": "Gamb PHP e WordPress",
+      "descriptionPtBr": "Especializa tarefas PHP e WordPress com segurança e integração nativa.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
@@ -189,6 +213,8 @@
     },
     {
       "name": "gamb-design",
+      "displayNamePtBr": "Gamb Design",
+      "descriptionPtBr": "Orienta interface, experiência, sistema de design e fidelidade visual.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
@@ -204,6 +230,8 @@
     },
     {
       "name": "gamb-automation",
+      "displayNamePtBr": "Gamb Automação",
+      "descriptionPtBr": "Estrutura automações com gatilhos, estado, retomada e observabilidade.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
@@ -219,6 +247,8 @@
     },
     {
       "name": "gamb-handoff",
+      "displayNamePtBr": "Gamb Transferência de Continuidade",
+      "descriptionPtBr": "Transfere tarefas entre agentes e provedores sem duplicar contexto.",
       "status": "active",
       "version": "0.9.0",
       "capabilities": [
@@ -234,6 +264,8 @@
     },
     {
       "name": "gamb-task-composer",
+      "displayNamePtBr": "Gamb Composição de Tarefas",
+      "descriptionPtBr": "Transforma uma intenção em contrato de execução verificável.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
@@ -248,11 +280,31 @@
     },
     {
       "name": "gamb-prompt-task",
+      "displayNamePtBr": "Gamb Prompt de Tarefa",
+      "descriptionPtBr": "Converte o contrato aprovado em instrução curta para o provedor executor.",
       "status": "experimental",
       "version": "0.9.0",
       "capabilities": [
         "provider-prompt",
         "task-instruction"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-context-guard",
+      "displayNamePtBr": "Gamb Proteção de Contexto",
+      "descriptionPtBr": "Reduz contexto e releituras sem perder decisões, segurança ou continuidade.",
+      "status": "experimental",
+      "version": "1.0.1",
+      "capabilities": [
+        "context-capsule",
+        "context-budget",
+        "incremental-resume",
+        "error-knowledge",
+        "strategy-deduplication"
       ],
       "source": {
         "type": "maestro",

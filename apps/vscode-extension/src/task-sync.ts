@@ -60,6 +60,12 @@ export function sanitizeTaskForSync(input: unknown): TaskRecord | null {
     approvedConductors: sanitizedList(task.approvedConductors),
     authorizedProviders: sanitizedList(task.authorizedProviders),
     allowPaidProviders: task.allowPaidProviders,
+    officialConductor: task.officialConductor ? sanitizedText(task.officialConductor, 80) : undefined,
+    activeConductor: task.activeConductor ? sanitizedText(task.activeConductor, 80) : undefined,
+    conductorEpoch: task.conductorEpoch,
+    conductorPolicyRevision: task.conductorPolicyRevision,
+    contextCapsuleId: task.contextCapsuleId ? sanitizedText(task.contextCapsuleId, 160) : undefined,
+    continuityRequired: task.continuityRequired,
   };
 }
 

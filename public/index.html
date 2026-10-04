@@ -24,12 +24,12 @@
       <div class="topbar-status" aria-live="polite">
         <span class="live-dot" aria-hidden="true"></span>
         <span id="sync-label">Dados do canal stable</span>
-        <strong data-bind="ecosystem-version">1.0.0</strong>
+        <strong data-bind="ecosystem-version">1.0.1</strong>
       </div>
       <nav class="top-links" aria-label="Links do projeto">
         <a id="repository-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0">Repositório</a>
-        <a id="release-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0">Release</a>
-        <a class="button" id="download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-1.0.0-windows.zip">Baixar</a>
+        <a id="release-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.1">Release</a>
+        <a class="button" id="download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">Baixar</a>
         
       </nav>
     </div>
@@ -44,7 +44,7 @@
         <p class="hero-lead">O <strong><span style="color: #2563eb;">Painel</span> Gamb-Maestro</strong>: painel prático integrado direto ao seu editor de código (VS Code / Antigravity) para configurar, acompanhar execuções e gerenciar seus assistentes no dia a dia.
         <div class="hero-actions">
           <a class="button primary" href="#indice">Explorar o universo</a>
-          <a class="button" id="download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-1.0.0-windows.zip">Baixar versão&nbsp;<span data-bind="ecosystem-version">1.0.0</span></a>
+          <a class="button" id="download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">Baixar versão&nbsp;<span data-bind="ecosystem-version">1.0.1</span></a>
           <a class="button quiet" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/blob/main/INSTALL.md">Como instalar</a>
         </div>
         <p class="hero-note">Sem telemetria própria · sem fallback pago automático · confirmação antes de instalar atualizações</p>
@@ -53,7 +53,7 @@
       <aside class="universe-card" aria-label="Mapa do Universo Gamb Maestro">
         <div class="universe-card-head">
           <span class="status-pill"><i></i> canal stable</span>
-          <span>v<span data-bind="ecosystem-version">1.0.0</span></span>
+          <span>v<span data-bind="ecosystem-version">1.0.1</span></span>
         </div>
         <div class="orbit" aria-hidden="true">
           <div class="orbit-ring ring-one"></div>
@@ -66,7 +66,7 @@
         </div>
         <dl class="quick-metrics">
           <div><dt>Skills registradas</dt><dd data-bind="skills-total">17</dd></div>
-          <div><dt>Painel Gamb Maestro</dt><dd>v<span data-bind="panel-version">1.0.0</span></dd></div>
+          <div><dt>Painel Gamb Maestro</dt><dd>v<span data-bind="panel-version">1.0.1</span></dd></div>
           <div><dt>Pipeline</dt><dd id="hero-pipeline">consultando</dd></div>
         </dl>
       </aside>
@@ -75,11 +75,11 @@
     <section class="live-console" aria-labelledby="live-title">
       <div><p class="eyebrow">Controle geral</p><h2 id="live-title">Estado real do GitLab</h2></div>
       <dl class="live-grid">
-        <div><dt>Versão publicada</dt><dd data-bind="ecosystem-version">1.0.0</dd></div>
+        <div><dt>Versão preparada</dt><dd data-bind="ecosystem-version">1.0.1</dd></div>
         <div><dt>Branch</dt><dd id="live-branch">main</dd></div>
         <div><dt>Último commit</dt><dd id="live-commit">carregando</dd></div>
         <div><dt>Pipeline</dt><dd id="live-pipeline">carregando</dd></div>
-        <div><dt>Release</dt><dd id="live-release">v1.0.0</dd></div>
+        <div><dt>Release pública</dt><dd id="live-release">v1.0.0</dd></div>
         <div><dt>Atualizado</dt><dd><time id="live-updated">dados empacotados</time></dd></div>
       </dl>
     </section>
@@ -171,11 +171,11 @@
           <article class="chapter" id="comecar" data-title="Começar">
             <div class="chapter-heading"><span>09 · Começar</span><h3>Instale o Painel. Use o Universo.</h3><p>O pacote Windows instala a interface de controle, as skills e os componentes disponíveis, sem ativar modelos pagos ou credenciais.</p></div>
             <div class="start-grid">
-              <div><b>01</b><h4>Baixe</h4><p>Use a Release stable e confira o manifesto SHA-256.</p><a id="windows-download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-1.0.0-windows.zip">Pacote Windows</a></div>
+              <div><b>01</b><h4>Baixe</h4><p>Use a Release estável e confira o manifesto SHA-256.</p><a id="windows-download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">Pacote Windows</a></div>
               <div><b>02</b><h4>Instale</h4><pre><code>.\install.ps1</code></pre><p>O instalador preserva backup e registra somente metadados operacionais.</p></div>
               <div><b>03</b><h4>Abra o Painel</h4><p>No VS Code, execute <code>Gamb Maestro: Abrir painel</code> para controlar o universo.</p><a id="manual-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/blob/main/INSTALL.md">Manual completo</a></div>
             </div>
-            <div class="chapter-actions"><a class="button primary" id="skills-download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-skills-1.0.0.zip">Baixar skills</a><a class="button" id="vsix-download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-vscode-1.0.0.vsix">Baixar Painel VSIX</a></div>
+            <div class="chapter-actions"><a class="button primary" id="skills-download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.1/downloads/gamb-maestro-skills-1.0.1.zip">Baixar skills</a><a class="button" id="vsix-download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.1/downloads/gamb-maestro-vscode-1.0.1.vsix">Baixar Painel VSIX</a></div>
           </article>
         </div>
       </div>
@@ -189,8 +189,8 @@
   </main>
 
   <footer class="footer">
-    <div><b>Universo Gamb Maestro</b><span>v<span data-bind="ecosystem-version">1.0.0</span></span></div>
-    <p>Painel Gamb Maestro v<span data-bind="panel-version">1.0.0</span> · Windows primeiro · sem telemetria própria</p>
+    <div><b>Universo Gamb Maestro</b><span>v<span data-bind="ecosystem-version">1.0.1</span></span></div>
+    <p>Painel Gamb Maestro v<span data-bind="panel-version">1.0.1</span> · Windows primeiro · sem telemetria própria</p>
     <p>Dados atualizados pela pipeline e pela API pública do GitLab.</p>
   </footer>
 </body>

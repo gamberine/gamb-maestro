@@ -1,0 +1,6 @@
+interface:
+  display_name: "Gamb Proteção de Contexto"
+  short_description: "Continuidade com contexto mínimo e seguro"
+  default_prompt: "Use $gamb-context-guard para retomar esta tarefa com o menor contexto seguro."
+policy:
+  allow_implicit_invocation: true

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updated": "2026-10-01",
+  "updated": "2026-10-04",
   "entries": [
     {
       "version": "REV.07 / 0.7.0",
@@ -51,7 +51,7 @@
     {
       "version": "1.0.0",
       "date": "2026-09-28",
-      "status": "current",
+      "status": "historical",
       "title": "Distribuição pública integrada",
       "summary": "Runtime, Painel Gamb Maestro, skills, instalador, atualizador e documentação passaram a formar uma distribuição pública verificável.",
       "added": [
@@ -69,7 +69,7 @@
     {
       "version": "1.0.0 · apresentação viva",
       "date": "2026-10-01",
-      "status": "current",
+      "status": "historical",
       "title": "Universo e Painel com identidades claras",
       "summary": "A apresentação passou a consolidar arquitetura, aplicações, vantagens, versões, mudanças e estado do GitLab em um único ponto.",
       "added": [
@@ -81,6 +81,26 @@
       "removed": [
         "Versões antigas apresentadas como estado atual",
         "Links de download fixos no conteúdo visual"
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-10-04",
+      "status": "current",
+      "title": "Continuidade inteligente e contexto controlado",
+      "summary": "O Universo Gamb Maestro ganhou uma base local verificável para retomar tarefas com contexto reduzido, transferir a condução com autoridade cercada e evitar aprovações repetidas dentro do contrato autorizado.",
+      "added": [
+        "Cápsula de contexto incremental e orçamento de contexto",
+        "Base sanitizada de erros e deduplicação de estratégias",
+        "Autoridade persistente do orquestrador com heartbeat, epoch e fencing token",
+        "Tomada de condução e retorno ao orquestrador oficial em ponto seguro",
+        "Contrato de execução com autorização única por escopo",
+        "Gamb Proteção de Contexto e nomes técnicos explicados em português"
+      ],
+      "removed": [
+        "Releitura integral da conversa como padrão de retomada",
+        "Aprovação repetida para cada transferência já autorizada",
+        "Rótulos de interface sem tradução técnica"
       ]
     }
   ]

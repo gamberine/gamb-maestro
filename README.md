@@ -1,10 +1,10 @@
-# Gamb Maestro 1.0.0
+# Gamb Maestro 1.0.1
 
 Este repositório público contém o runtime, a extensão VS Code, as skills Gamb distribuíveis e a documentação operacional. Ferramentas internas de desenvolvimento e materiais históricos não fazem parte da distribuição pública.
 
 Orquestração segura de condutores, providers e ferramentas para desenvolvimento assistido.
 
-O Maestro mantém cada tarefa sob um condutor identificado, limita workers por escopo e orçamento, exige consentimento para custo pago e preserva evidências sem armazenar prompts, respostas ou credenciais.
+O Maestro mantém cada tarefa sob um orquestrador identificado, limita executores por escopo e orçamento, exige autorização para custo pago e preserva evidências sem armazenar prompts, respostas ou credenciais. A versão 1.0.1 acrescenta contexto incremental, retomada econômica e autoridade persistente para transferência e retorno da condução.
 
 ## Nomenclatura oficial
 
@@ -15,7 +15,7 @@ A apresentação viva do projeto reúne arquitetura, aplicações, vantagens, es
 
 ## Instalação no Windows
 
-1. Baixe `gamb-maestro-1.0.0-windows.zip` na página de Releases.
+1. Baixe `gamb-maestro-1.0.1-windows.zip` na página de Releases.
 2. Confira o SHA-256 publicado.
 3. Extraia o ZIP.
 4. Execute `install.ps1` no PowerShell.
@@ -27,8 +27,8 @@ Depois da instalação inicial, `~/.gamb-maestro/update.ps1` atualiza separadame
 
 ## Componentes
 
-- `packages/core`: registry, roteamento, execução delegada, checkpoints e adapters.
-- `apps/vscode-extension`: Painel Gamb Maestro 1.0.0, SecretStorage e controles por perfil.
+- `packages/core`: registry, roteamento, execução delegada, cápsulas de contexto, checkpoints e adaptadores.
+- `apps/vscode-extension`: Painel Gamb Maestro 1.0.1, SecretStorage e controles por perfil.
 - `gamb-skills`: skills oficiais do ecossistema.
 - `distribution`: canal estável, manifests e documentação de instalação.
 - `public`: apresentação viva do Universo Gamb Maestro para GitLab Pages.
@@ -50,9 +50,10 @@ npm run build
 ## Segurança
 
 - Segredos ficam no SecretStorage do VS Code.
-- Ativar um provider não autoriza execução nem custo.
-- Providers pagos exigem consentimento explícito por tarefa.
+- Ativar um provedor não autoriza execução nem custo.
+- Provedores pagos exigem autorização explícita no contrato da tarefa.
+- A autorização única cobre somente o escopo, os provedores e as ações registrados.
 - SSH usa aliases do OpenSSH; senhas não entram no projeto.
 - Alterações de workers passam por staging, testes, diff e revisão do condutor.
 
-Consulte [INSTALL.md](INSTALL.md), [manual da extensão](apps/vscode-extension/GUIA-1.0.0.md) e [política de segurança](SECURITY.md).
+Consulte [INSTALL.md](INSTALL.md), [manual da extensão](apps/vscode-extension/GUIA-1.0.1.md) e [política de segurança](SECURITY.md).
