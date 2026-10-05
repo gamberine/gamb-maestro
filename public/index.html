@@ -15,6 +15,7 @@
 
   <!-- Tailwind CSS CDN com plugins -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 
   <!-- Configuração Tailwind Customizada -->
   <script data-purpose="tailwind-config">
@@ -476,7 +477,7 @@
         id="presentation-deck">
 
         <!-- SLIDE 01: Complexidade Coordenada -->
-        <div class="slide-pane block transition-opacity duration-300" id="slide-content-0">
+        <div class="slide-pane block transition-opacity duration-300" id="porque">
           <div class="max-w-3xl mb-6 sm:mb-8">
             <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">01 · POR QUÊ</span>
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Complexidade
@@ -552,7 +553,7 @@
         </div>
 
         <!-- SLIDE 02: Fluxo -->
-        <div class="slide-pane hidden transition-opacity duration-300" id="slide-content-1">
+        <div class="slide-pane hidden transition-opacity duration-300" id="fluxo">
           <div class="max-w-3xl mb-6 sm:mb-8">
             <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">02 · FLUXO</span>
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Um pedido simples
@@ -622,7 +623,7 @@
         </div>
 
         <!-- SLIDE 03: Universo e Painel -->
-        <div class="slide-pane hidden transition-opacity duration-300" id="slide-content-2">
+        <div class="slide-pane hidden transition-opacity duration-300" id="universo-painel">
           <div class="max-w-3xl mb-6 sm:mb-8">
             <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">03 · IDENTIDADE</span>
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">O Painel controla.
@@ -684,7 +685,7 @@
         </div>
 
         <!-- SLIDE 04: Arquitetura -->
-        <div class="slide-pane hidden transition-opacity duration-300" id="slide-content-3">
+        <div class="slide-pane hidden transition-opacity duration-300" id="arquitetura">
           <div class="max-w-3xl mb-6 sm:mb-8">
             <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">04 · ARQUITETURA</span>
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Modular por
@@ -740,7 +741,7 @@
         </div>
 
         <!-- SLIDE 05: Capacidades -->
-        <div class="slide-pane hidden transition-opacity duration-300" id="slide-content-4">
+        <div class="slide-pane hidden transition-opacity duration-300" id="capacidades">
           <div class="max-w-3xl mb-5 sm:mb-6">
             <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">05 · CAPACIDADES</span>
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2">Especialização rastreável.
@@ -813,7 +814,7 @@
         </div>
 
         <!-- SLIDE 06: Controle -->
-        <div class="slide-pane hidden transition-opacity duration-300" id="slide-content-5">
+        <div class="slide-pane hidden transition-opacity duration-300" id="controle">
           <div class="max-w-3xl mb-6 sm:mb-8">
             <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">06 · CONTROLE</span>
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Onde o Maestro
@@ -864,7 +865,7 @@
         </div>
 
         <!-- SLIDE 07: Aplicações -->
-        <div class="slide-pane hidden transition-opacity duration-300" id="slide-content-6">
+        <div class="slide-pane hidden transition-opacity duration-300" id="aplicacoes">
           <div class="max-w-3xl mb-6 sm:mb-8">
             <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">07 · APLICAÇÕES</span>
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Um mesmo controle
@@ -915,7 +916,7 @@
         </div>
 
         <!-- SLIDE 08: Cronologia -->
-        <div class="slide-pane hidden transition-opacity duration-300" id="slide-content-7">
+        <div class="slide-pane hidden transition-opacity duration-300" id="cronologia">
           <div class="max-w-3xl mb-6 sm:mb-8">
             <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">08 · CRONOLOGIA</span>
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">O que entrou, mudou
@@ -951,7 +952,7 @@
         </div>
 
         <!-- SLIDE 09: Começar -->
-        <div class="slide-pane hidden transition-opacity duration-300" id="slide-content-8">
+        <div class="slide-pane hidden transition-opacity duration-300" id="comecar">
           <div class="max-w-3xl mb-6 sm:mb-8">
             <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">09 · COMEÇAR</span>
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Instale o Painel.
