@@ -32,11 +32,11 @@ const data = {
   commit,
   project: {
     id: 87031464,
-    path: 'gamberine/gamb-maestro-gitlab-1.0.0',
+    path: 'gamberine/gamb-maestro',
     name: 'Universo Gamb Maestro',
-    repository: 'https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0',
+    repository: 'https://gitlab.com/gamberine/gamb-maestro',
     api: 'https://gitlab.com/api/v4/projects/87031464',
-    pages: 'https://gamb-maestro-gitlab-1-0-0-0371b8.gitlab.io/'
+    pages: 'https://gamb-maestro-a99c98.gitlab.io/'
   },
   definitions: {
     universe: {

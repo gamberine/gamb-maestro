@@ -25,9 +25,9 @@ const {
 } = process.env;
 
 const files = [
-  ["gamb-maestro-1.0.0-windows.zip", "package"],
-  ["gamb-maestro-skills-1.0.0.zip", "package"],
-  ["gamb-maestro-vscode-1.0.0.vsix", "package"],
+  [`gamb-maestro-${version}-windows.zip`, "package"],
+  [`gamb-maestro-skills-${version}.zip`, "package"],
+  [`gamb-maestro-vscode-${version}.vsix`, "package"],
   ["MANIFEST-SHA256.txt", "other"],
 ];
 

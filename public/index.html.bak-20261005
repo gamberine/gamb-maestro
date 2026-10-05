@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apresentação, arquitetura, controle, versões e cronologia do Universo Gamb Maestro.">
+  <meta name="theme-color" content="#071017">
+  <title>Universo Gamb Maestro · Estado, arquitetura e evolução</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="progress" id="page-progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Universo Gamb Maestro, início">
+        <span class="brand-mark" aria-hidden="true">GM</span>
+        <span><b>GAMB MAESTRO</b><small>universo de orquestração</small></span>
+      </a>
+      <div class="topbar-status" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="sync-label">Dados do canal stable</span>
+        <strong data-bind="ecosystem-version">1.0.1</strong>
+      </div>
+      <nav class="top-links" aria-label="Links do projeto">
+        <a id="repository-link" href="https://gitlab.com/gamberine/gamb-maestro">Repositório</a>
+        <a id="release-link" href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1">Release</a>
+        <a class="button" id="download-link" href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">Baixar</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">· Orquestração · Múltiplas IAs · Automação · Confiabilidade · Controle </p>
+        <h1 id="hero-title">Um ecossistema para orquestrar modelos de inteligência artificial, bases de conhecimento, automações, rotinas e fluxos de trabalho complexos</h1>
+        <p class="hero-lead">O <strong><span style="color: #2563eb;">Ecossistema</span> Gamb-Maestro</strong>: reúne diferentes modelos de inteligência artificial, bases de conhecimento atualizadas, regras de segurança e histórico de ações em uma única estrutura organizada.</p>
+        <p class="hero-lead">O <strong><span style="color: #2563eb;">Painel</span> Gamb-Maestro</strong>: painel prático integrado direto ao seu editor de código (VS Code / Antigravity) para configurar, acompanhar execuções e gerenciar seus assistentes no dia a dia.
+        <div class="hero-actions">
+          <a class="button primary" href="#indice">Explorar o universo</a>
+          <a class="button" id="download-link" href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">Baixar versão&nbsp;<span data-bind="ecosystem-version">1.0.1</span></a>
+          <a class="button quiet" href="https://gitlab.com/gamberine/gamb-maestro/-/blob/main/INSTALL.md">Como instalar</a>
+        </div>
+        <p class="hero-note">Sem telemetria própria · sem fallback pago automático · confirmação antes de instalar atualizações</p>
+      </div>
+
+      <aside class="universe-card" aria-label="Mapa do Universo Gamb Maestro">
+        <div class="universe-card-head">
+          <span class="status-pill"><i></i> canal stable</span>
+          <span>v<span data-bind="ecosystem-version">1.0.1</span></span>
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <div class="orbit-ring ring-one"></div>
+          <div class="orbit-ring ring-two"></div>
+          <div class="orbit-core">GM</div>
+          <span class="orbit-node node-skills">skills</span>
+          <span class="orbit-node node-guards">guards</span>
+          <span class="orbit-node node-panel">painel</span>
+          <span class="orbit-node node-quality">quality</span>
+        </div>
+        <dl class="quick-metrics">
+          <div><dt>Skills registradas</dt><dd data-bind="skills-total">17</dd></div>
+          <div><dt>Painel Gamb Maestro</dt><dd>v<span data-bind="panel-version">1.0.1</span></dd></div>
+          <div><dt>Pipeline</dt><dd id="hero-pipeline">consultando</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="live-console" aria-labelledby="live-title">
+      <div><p class="eyebrow">Controle geral</p><h2 id="live-title">Estado real do GitLab</h2></div>
+      <dl class="live-grid">
+        <div><dt>Versão preparada</dt><dd data-bind="ecosystem-version">1.0.1</dd></div>
+        <div><dt>Branch</dt><dd id="live-branch">main</dd></div>
+        <div><dt>Último commit</dt><dd id="live-commit">carregando</dd></div>
+        <div><dt>Pipeline</dt><dd id="live-pipeline">carregando</dd></div>
+        <div><dt>Release pública</dt><dd id="live-release">v1.0.0</dd></div>
+        <div><dt>Atualizado</dt><dd><time id="live-updated">dados empacotados</time></dd></div>
+      </dl>
+    </section>
+
+    <section class="presentation" id="indice" aria-labelledby="index-title">
+      <div class="presentation-head">
+        <div><p class="eyebrow">Índice da apresentação</p><h2 id="index-title">Do propósito à evolução</h2></div>
+        <div class="deck-controls" aria-label="Controles da apresentação">
+          <button class="round-button" id="chapter-prev" type="button" aria-label="Capítulo anterior">←</button>
+          <span id="chapter-position" aria-live="polite">01 / 09</span>
+          <button class="round-button" id="chapter-next" type="button" aria-label="Próximo capítulo">→</button>
+        </div>
+      </div>
+
+      <nav class="chapter-nav" aria-label="Índice dos capítulos">
+        <a href="#porque" data-chapter="0" aria-current="true"><span>01</span>Por quê</a>
+        <a href="#fluxo" data-chapter="1"><span>02</span>Fluxo</a>
+        <a href="#universo-painel" data-chapter="2"><span>03</span>Universo e Painel</a>
+        <a href="#arquitetura" data-chapter="3"><span>04</span>Arquitetura</a>
+        <a href="#capacidades" data-chapter="4"><span>05</span>Capacidades</a>
+        <a href="#controle" data-chapter="5"><span>06</span>Controle</a>
+        <a href="#aplicacoes" data-chapter="6"><span>07</span>Aplicações</a>
+        <a href="#cronologia" data-chapter="7"><span>08</span>Cronologia</a>
+        <a href="#comecar" data-chapter="8"><span>09</span>Começar</a>
+      </nav>
+
+      <div class="deck" id="story-deck" tabindex="0" aria-label="Apresentação horizontal. Use as setas para navegar.">
+        <div class="deck-track" id="story-track">
+          <article class="chapter" id="porque" data-title="Por quê">
+            <div class="chapter-heading"><span>01 · Por quê</span><h3>Complexidade coordenada, não improvisada.</h3><p>Projetos com vários agentes ficam frágeis quando cada executor interpreta a tarefa de um jeito, recria componentes, perde alterações locais ou termina sem evidência.</p></div>
+            <div class="card-grid three">
+              <div class="feature-card"><b>Contexto</b><h4>Menos repetição</h4><p>Blueprints, disclosure progressivo e handoff evitam prompts gigantes e recomeços.</p></div>
+              <div class="feature-card"><b>Segurança</b><h4>Menos perda</h4><p>Releitura, hashes, locks e fila de mudanças protegem o trabalho existente.</p></div>
+              <div class="feature-card"><b>Qualidade</b><h4>Aceite com evidência</h4><p>Testes, segurança, acessibilidade, diff e revisão entram antes do encerramento.</p></div>
+              <div class="feature-card"><b>Custo</b><h4>Quota preservada</h4><p>Continuity Guard registra o estado e roteia antes do esgotamento.</p></div>
+              <div class="feature-card"><b>Reuso</b><h4>Construir menos, aproveitar melhor</h4><p>Design System, framework e componentes existentes vêm antes de novas abstrações.</p></div>
+              <div class="feature-card"><b>Operação</b><h4>Controle central</h4><p>O Painel Gamb Maestro mostra providers, sucessão, tarefas, connectors e perfis remotos.</p></div>
+            </div>
+          </article>
+
+          <article class="chapter" id="fluxo" data-title="Fluxo">
+            <div class="chapter-heading"><span>02 · Fluxo</span><h3>Um pedido simples vira execução controlada.</h3><p>O Maestro descobre o projeto, compõe o contrato, protege o workspace, escolhe capacidades e fecha cada unidade com evidência.</p></div>
+            <ol class="flow-list">
+              <li><b>01</b><span>Pedido</span><small>objetivo e intenção</small></li><li><b>02</b><span>Discovery</span><small>projeto e contexto</small></li><li><b>03</b><span>Contrato</span><small>escopo e aceite</small></li><li><b>04</b><span>Guards</span><small>risco e workspace</small></li><li><b>05</b><span>Routing</span><small>capacidade e provider</small></li><li><b>06</b><span>Execução</span><small>unidade verificável</small></li><li><b>07</b><span>Quality</span><small>gates aplicáveis</small></li><li><b>08</b><span>Evidência</span><small>resultado e próximo passo</small></li>
+            </ol>
+            <blockquote>A sessão pode mudar. A missão, o estado e o próximo passo continuam.</blockquote>
+          </article>
+
+          <article class="chapter" id="universo-painel" data-title="Universo e Painel">
+            <div class="chapter-heading"><span>03 · Identidade</span><h3>O Painel controla. O Universo realiza.</h3><p>Os nomes são relacionados, mas representam camadas diferentes do mesmo produto.</p></div>
+            <div class="identity-grid">
+              <section class="identity-card universe-identity"><div class="identity-number">U</div><p class="label">Ecossistema</p><h4>Universo Gamb Maestro</h4><p>Master, skills, runtime, providers, guards, automações, contratos, quality gates, distribuição e evolução do projeto.</p><ul><li>Orquestra intenção e execução</li><li>Preserva continuidade</li><li>Aplica regras e qualidade</li><li>Funciona além de uma interface específica</li></ul></section>
+              <section class="identity-card panel-identity"><div class="identity-number">P</div><p class="label">Instalação dashboard</p><h4>Painel Gamb Maestro</h4><p>Aplicação instalada no VS Code para visualizar, controlar e configurar o Universo Gamb Maestro.</p><ul><li>Providers e disponibilidade</li><li>Ordem de condutores</li><li>Tarefas e checkpoints</li><li>Connectors, SSH e configurações</li></ul></section>
+            </div>
+          </article>
+
+          <article class="chapter" id="arquitetura" data-title="Arquitetura">
+            <div class="chapter-heading"><span>04 · Arquitetura</span><h3>Modular por contrato.</h3><p>O master coordena. Registry, adapters e manifests permitem ampliar o sistema sem transformar a orquestração em hardcode.</p></div>
+            <div class="architecture-map">
+              <div class="architecture-node primary-node"><small>Coordenação</small><strong>gamb-maestro</strong><span>intenção · discovery · routing · aceite</span></div><div class="architecture-node"><small>Capacidades</small><strong>Registry</strong><span>skills · tools · connectors · workflows</span></div><div class="architecture-node"><small>Proteção</small><strong>Guards</strong><span>workspace · critical · reuse · continuity</span></div><div class="architecture-node"><small>Execução</small><strong>Runtime</strong><span>adapters · providers · staging · SSH</span></div><div class="architecture-node"><small>Interface</small><strong>Painel</strong><span>controle · configuração · observação</span></div><div class="architecture-node"><small>Aceite</small><strong>Quality + Evidence</strong><span>tests · security · a11y · handoff</span></div>
+            </div>
+          </article>
+
+          <article class="chapter" id="capacidades" data-title="Capacidades">
+            <div class="chapter-heading"><span>05 · Capacidades</span><h3>Especialização rastreável.</h3><p>As skills oficiais usam o prefixo <code>gamb-</code>. A lista abaixo é preenchida pelo registry publicado a cada pipeline.</p></div>
+            <div class="capability-summary"><span><b data-bind="skills-total">17</b> registradas</span><span><b id="skills-active">5</b> active</span><span><b id="skills-experimental">12</b> experimental</span><span>Registry <b data-bind="registry-revision">PUBLIC-1.0</b></span></div>
+            <div class="skill-grid" id="skill-grid" aria-live="polite"><p>Carregando registry de capacidades...</p></div>
+          </article>
+
+          <article class="chapter" id="controle" data-title="Controle">
+            <div class="chapter-heading"><span>06 · Controle</span><h3>Onde o Maestro intervém.</h3><p>Cada ponto de atuação reduz uma classe de risco antes que ela vire retrabalho, custo ou perda de estado.</p></div>
+            <div class="control-matrix">
+              <div><b>Antes</b><h4>Discovery e contrato</h4><p>Descobre projeto, instruções, estado, impacto e critérios de aceite.</p></div><div><b>Durante</b><h4>Guards e routing</h4><p>Protege arquivos, controla mudanças críticas e escolhe capacidades adequadas.</p></div><div><b>Na execução</b><h4>Staging e providers</h4><p>Isola alterações, limita custo e não ativa fallback pago silencioso.</p></div><div><b>No aceite</b><h4>Quality gates</h4><p>Verifica testes, segurança, acessibilidade e evidência proporcional ao risco.</p></div><div><b>Na continuidade</b><h4>Checkpoint e handoff</h4><p>Preserva o que foi feito, o que falta e como retomar com segurança.</p></div><div><b>Na interface</b><h4>Painel Gamb Maestro</h4><p>Centraliza observação, configuração e controles operacionais do universo.</p></div>
+            </div>
+          </article>
+
+          <article class="chapter" id="aplicacoes" data-title="Aplicações">
+            <div class="chapter-heading"><span>07 · Aplicações</span><h3>Um mesmo controle para contextos diferentes.</h3><p>O Maestro se aplica quando execução assistida precisa de continuidade, regras, especialização e evidência.</p></div>
+            <div class="application-grid">
+              <div><span>01</span><h4>Desenvolvimento</h4><p>Implementação, correção, revisão, testes, refatoração e manutenção de repositórios.</p></div><div><span>02</span><h4>Design e front-end</h4><p>Figma, Design System, tokens, responsividade, acessibilidade e fidelidade visual.</p></div><div><span>03</span><h4>CMS e backoffice</h4><p>WordPress, conteúdo, cadastros e operações AUTO, GUIDED ou PREPARE.</p></div><div><span>04</span><h4>Infraestrutura</h4><p>Perfis SSH/SFTP, staging, promoção controlada e validação de integridade.</p></div><div><span>05</span><h4>Automação</h4><p>Triggers, estado, retries, checkpoints, observabilidade e recuperação.</p></div><div><span>06</span><h4>Equipes de agentes</h4><p>Condutor, workers, providers, handoff e responsabilidade verificável.</p></div>
+            </div>
+          </article>
+
+          <article class="chapter" id="cronologia" data-title="Cronologia">
+            <div class="chapter-heading"><span>08 · Cronologia</span><h3>O que entrou, mudou ou saiu.</h3><p>A cronologia é mantida no repositório e publicada com a mesma pipeline do site.</p></div>
+            <div class="timeline" id="timeline" aria-live="polite"><p>Carregando cronologia...</p></div>
+          </article>
+
+          <article class="chapter" id="comecar" data-title="Começar">
+            <div class="chapter-heading"><span>09 · Começar</span><h3>Instale o Painel. Use o Universo.</h3><p>O pacote Windows instala a interface de controle, as skills e os componentes disponíveis, sem ativar modelos pagos ou credenciais.</p></div>
+            <div class="start-grid">
+              <div><b>01</b><h4>Baixe</h4><p>Use a Release estável e confira o manifesto SHA-256.</p><a id="windows-download-link" href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">Pacote Windows</a></div>
+              <div><b>02</b><h4>Instale</h4><pre><code>.\install.ps1</code></pre><p>O instalador preserva backup e registra somente metadados operacionais.</p></div>
+              <div><b>03</b><h4>Abra o Painel</h4><p>No VS Code, execute <code>Gamb Maestro: Abrir painel</code> para controlar o universo.</p><a id="manual-link" href="https://gitlab.com/gamberine/gamb-maestro/-/blob/main/INSTALL.md">Manual completo</a></div>
+            </div>
+            <div class="chapter-actions"><a class="button primary" id="skills-download-link" href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-skills-1.0.1.zip">Baixar skills</a><a class="button" id="vsix-download-link" href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-vscode-1.0.1.vsix">Baixar Painel VSIX</a></div>
+          </article>
+        </div>
+      </div>
+      <p class="deck-help">Role sobre a apresentação, use as setas ou selecione um item do índice. Em telas menores, os capítulos seguem verticalmente.</p>
+    </section>
+
+    <section class="activity" aria-labelledby="activity-title">
+      <div class="section-heading"><div><p class="eyebrow">Atividade recente</p><h2 id="activity-title">O que está acontecendo agora</h2></div><p>Commits e estado da pipeline são consultados diretamente na API pública do GitLab. Se a API estiver indisponível, a apresentação continua usando o snapshot produzido pela pipeline.</p></div>
+      <ol class="commit-list" id="commit-list"><li>Consultando atividade do repositório...</li></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><b>Universo Gamb Maestro</b><span>v<span data-bind="ecosystem-version">1.0.1</span></span></div>
+    <p>Painel Gamb Maestro v<span data-bind="panel-version">1.0.1</span> · Windows primeiro · sem telemetria própria</p>
+    <p>Dados atualizados pela pipeline e pela API pública do GitLab.</p>
+  </footer>
+</body>
+</html>

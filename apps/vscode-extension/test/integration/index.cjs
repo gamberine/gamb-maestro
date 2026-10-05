@@ -16,7 +16,7 @@ exports.run = async function run() {
     'Dashboard command was not registered by the extension',
   );
   assert.ok(commands.includes('gambMaestro.configureProvider'));
-  assert.equal(extension.packageJSON.version, '1.0.0');
+  assert.equal(extension.packageJSON.version, '1.0.1');
 
   const config = vscode.workspace.getConfiguration('gambMaestro');
   assert.equal(config.get('antigravityPriority'), true);
@@ -27,7 +27,7 @@ exports.run = async function run() {
 
   const activeTab = vscode.window.tabGroups.activeTabGroup.activeTab;
   assert.ok(activeTab, 'No active editor tab after opening dashboard');
-  assert.equal(activeTab.label, 'Gamb Maestro');
+  assert.equal(activeTab.label, 'Painel Gamb Maestro');
   assert.ok(activeTab.input instanceof vscode.TabInputWebview);
   assert.ok(
     activeTab.input.viewType.endsWith('gambMaestro.dashboard'),

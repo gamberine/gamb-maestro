@@ -52,7 +52,7 @@ try {
   @($skillsZip,$windowsZip) | ForEach-Object { "$((Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($_))" } | Set-Content -LiteralPath $releaseManifest -Encoding ascii
   $channelPath = Join-Path $fixture 'channel.json'
   [ordered]@{
-    version='1.0.1';update_policy='notify-before-install';
+    version='1.0.1';publication_status='published';update_policy='notify-before-install';
     manifest=[ordered]@{artifact='MANIFEST-SHA256.txt';url=$releaseManifest};
     components=[ordered]@{
       skills=[ordered]@{version='1.0.1';artifact=[IO.Path]::GetFileName($skillsZip);url=$skillsZip};

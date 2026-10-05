@@ -2,7 +2,7 @@
 param(
   [ValidateSet('vsix','skills','windows')][string[]]$Component = @('vsix','skills','windows'),
   [string]$StateFile = (Join-Path $env:USERPROFILE '.gamb-maestro\install.json'),
-  [string]$ChannelUrl = 'https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/raw/main/distribution/channel-stable.json',
+  [string]$ChannelUrl = 'https://gitlab.com/gamberine/gamb-maestro/-/raw/main/distribution/channel-stable.json',
   [string]$ChannelFile,
   [string]$CodeCommand = 'code',
   [switch]$Approve,
@@ -27,6 +27,7 @@ if ($RollbackLatest) {
 
 if (!$Approve) { throw 'Nenhum download ou instalacao foi feito. Confirme explicitamente com -Approve.' }
 $channel = if ($ChannelFile) { Get-Content -LiteralPath $ChannelFile -Raw | ConvertFrom-Json } else { Invoke-RestMethod -Uri $ChannelUrl -TimeoutSec 30 }
+if ($channel.PSObject.Properties['publication_status'] -and [string]$channel.publication_status -ne 'published') { throw 'Canal ainda nao publicado. Atualizacao bloqueada.' }
 if ([string]$channel.update_policy -ne 'notify-before-install') { throw 'Politica de atualizacao do canal nao e compativel.' }
 if (-not $channel.manifest.url) { throw 'Canal sem URL do manifesto SHA-256.' }
 

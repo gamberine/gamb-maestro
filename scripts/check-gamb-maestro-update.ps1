@@ -1,6 +1,6 @@
 param(
   [string]$StateFile = (Join-Path $env:USERPROFILE ".gamb-maestro\install.json"),
-  [string]$ChannelUrl = "https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/raw/main/distribution/channel-stable.json",
+  [string]$ChannelUrl = "https://gitlab.com/gamberine/gamb-maestro/-/raw/main/distribution/channel-stable.json",
   [string]$ChannelFile,
   [switch]$Quiet
 )
@@ -23,6 +23,11 @@ try {
 catch {
   Write-Gamb "Nao foi possivel consultar o canal stable no GitLab."
   exit 4
+}
+
+if ($channel.PSObject.Properties['publication_status'] -and [string]$channel.publication_status -ne 'published') {
+  Write-Gamb "Canal em validacao. Nenhuma atualizacao sera oferecida antes da publicacao."
+  exit 0
 }
 
 $installedVersion = [string]$state.version

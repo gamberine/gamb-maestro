@@ -306,6 +306,16 @@ p {
   box-shadow: var(--shadow);
 }
 
+#presentation-deck {
+  min-height: 620px;
+}
+
+@media (max-width: 991px) {
+  #download-link {
+    display: none !important;
+  }
+}
+
 .universe-card-head {
   display: flex;
   align-items: center;

@@ -29,45 +29,45 @@ pages:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
-release_v1_0_0:
+release_v1_0_1:
   stage: release
   image: registry.gitlab.com/gitlab-org/cli:latest
   script:
-    - test -f outputs/gamb-maestro-1.0.0-windows.zip
-    - test -f outputs/gamb-maestro-skills-1.0.0.zip
-    - test -f outputs/gamb-maestro-vscode-1.0.0.vsix
+    - test -f outputs/gamb-maestro-1.0.1-windows.zip
+    - test -f outputs/gamb-maestro-skills-1.0.1.zip
+    - test -f outputs/gamb-maestro-vscode-1.0.1.vsix
     - test -f outputs/MANIFEST-SHA256.txt
   release:
-    tag_name: v1.0.0
-    name: Gamb Maestro v1.0.0
+    tag_name: v1.0.1
+    name: Gamb Maestro v1.0.1
     description: CHANGELOG.md
     assets:
       links:
-        - name: gamb-maestro-1.0.0-windows.zip
-          url: $CI_PROJECT_URL/-/raw/$CI_COMMIT_SHORT_SHA/outputs/gamb-maestro-1.0.0-windows.zip
-          filepath: /gamb-maestro-1.0.0-windows.zip
+        - name: gamb-maestro-1.0.1-windows.zip
+          url: $CI_PROJECT_URL/-/raw/$CI_COMMIT_SHORT_SHA/outputs/gamb-maestro-1.0.1-windows.zip
+          filepath: /gamb-maestro-1.0.1-windows.zip
           link_type: package
-        - name: gamb-maestro-skills-1.0.0.zip
-          url: $CI_PROJECT_URL/-/raw/$CI_COMMIT_SHORT_SHA/outputs/gamb-maestro-skills-1.0.0.zip
-          filepath: /gamb-maestro-skills-1.0.0.zip
+        - name: gamb-maestro-skills-1.0.1.zip
+          url: $CI_PROJECT_URL/-/raw/$CI_COMMIT_SHORT_SHA/outputs/gamb-maestro-skills-1.0.1.zip
+          filepath: /gamb-maestro-skills-1.0.1.zip
           link_type: package
-        - name: gamb-maestro-vscode-1.0.0.vsix
-          url: $CI_PROJECT_URL/-/raw/$CI_COMMIT_SHORT_SHA/outputs/gamb-maestro-vscode-1.0.0.vsix
-          filepath: /gamb-maestro-vscode-1.0.0.vsix
+        - name: gamb-maestro-vscode-1.0.1.vsix
+          url: $CI_PROJECT_URL/-/raw/$CI_COMMIT_SHORT_SHA/outputs/gamb-maestro-vscode-1.0.1.vsix
+          filepath: /gamb-maestro-vscode-1.0.1.vsix
           link_type: package
         - name: MANIFEST-SHA256.txt
           url: $CI_PROJECT_URL/-/raw/$CI_COMMIT_SHORT_SHA/outputs/MANIFEST-SHA256.txt
           filepath: /MANIFEST-SHA256.txt
           link_type: other
   rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TITLE == "release: publish Gamb Maestro 1.0.0"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TITLE == "release: publish Gamb Maestro 1.0.1"'
 
-sync_release_v1_0_0_assets:
+sync_release_v1_0_1_assets:
   stage: release
   script:
     - node scripts/sync-gitlab-release-assets.mjs
   variables:
-    GAMB_RELEASE_TAG: v1.0.0
-    GAMB_RELEASE_VERSION: 1.0.0
+    GAMB_RELEASE_TAG: v1.0.1
+    GAMB_RELEASE_VERSION: 1.0.1
   rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TITLE == "fix: repair Gamb Maestro 1.0.0 release links"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TITLE == "fix: repair Gamb Maestro 1.0.1 release links"'

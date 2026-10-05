@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.1 - 2026-10-04
+
+- Cápsula de contexto incremental para retomar pelo próximo passo sem reler toda a conversa.
+- Envelope de contexto sanitizado e limitado, disponível para execução no adaptador Antigravity.
+- Orçamento de contexto com decisões de continuar, dividir, transferir ou preservar reserva.
+- Base deduplicada de erros e estratégias que não devem ser repetidas.
+- Autoridade persistente do orquestrador com heartbeat, epoch e fencing token.
+- Tomada de condução por substituto e retorno ao orquestrador oficial somente em ponto seguro.
+- Contrato de execução com autorização única por escopo, provedor e ação crítica.
+- Nova skill `gamb-context-guard`, elevando o registry para 18 skills.
+- Nomes e descrições das skills apresentados em português, preservando os identificadores técnicos.
+- Empacotamento e instalação orientados pela versão canônica, com canal bloqueado enquanto estiver em validação.
+- Teste externo do Antigravity alterado para opt-in, evitando consumo silencioso de modelo.
+
 ## Apresentação e identidade - 2026-10-01
 
 - Definição oficial do Universo Gamb Maestro como ecossistema completo.

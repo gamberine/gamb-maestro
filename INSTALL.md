@@ -1,10 +1,10 @@
-# Instalação do Painel e do Universo Gamb Maestro 1.0.0
+# Instalação do Painel e do Universo Gamb Maestro 1.0.1
 
 O **Universo Gamb Maestro** é o ecossistema completo de skills, runtime, providers, guards, automações e qualidade. O **Painel Gamb Maestro** é a instalação dashboard no VS Code usada para controlar e configurar esse universo.
 
 ## Pacote inicial
 
-Baixe `gamb-maestro-1.0.0-windows.zip`, valide o arquivo `MANIFEST-SHA256.txt`, extraia e execute:
+Baixe `gamb-maestro-1.0.1-windows.zip`, valide o arquivo `MANIFEST-SHA256.txt`, extraia e execute:
 
 ```powershell
 .\install.ps1
@@ -18,7 +18,9 @@ O instalador:
 - grava apenas metadados operacionais em `%USERPROFILE%\.gamb-maestro\install.json`;
 - não instala providers, modelos, CLIs ou credenciais.
 
-Atualizações são notificadas pelo canal estável e só são aplicadas após confirmação do usuário.
+Por padrão, o instalador usa somente os diretórios globais do usuário: `%USERPROFILE%\.codex\skills` e `%USERPROFILE%\.gamb-maestro`. Os parâmetros `-TargetCodexHome` e `-StateRoot` existem para ambientes controlados e testes isolados.
+
+Atualizações são notificadas pelo canal estável. Uma única autorização com `-Approve` cobre os componentes informados no comando, sem confirmações repetidas durante a mesma execução. Mudanças fora desse contrato continuam bloqueadas.
 
 ## Atualização standalone
 
@@ -28,13 +30,15 @@ O atualizador não depende de checkout Git nem de `.git`. Para consultar o canal
 & "$env:USERPROFILE\.gamb-maestro\check-update.ps1"
 ```
 
-Escolha somente os componentes desejados e confirme explicitamente:
+Escolha somente os componentes desejados e autorize a execução uma vez:
 
 ```powershell
 & "$env:USERPROFILE\.gamb-maestro\update.ps1" -Component vsix,skills -Approve
 ```
 
 Os componentes aceitos são `vsix`, `skills` e `windows`. Antes de instalar, o script baixa o manifesto da mesma GitLab Release e exige SHA-256 válido para cada artefato. Cada alteração cria backup em `%USERPROFILE%\.gamb-maestro\backups` e uma falha dispara rollback automático.
+
+O componente `vsix` atualiza somente o **Painel Gamb Maestro**. O componente `skills` atualiza o ecossistema de skills sem alterar o Painel. O componente `windows` atualiza os scripts e a documentação operacional. Todos os destinos são do usuário e não escrevem em outros repositórios.
 
 Para restaurar manualmente o backup mais recente:
 

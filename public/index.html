@@ -1,197 +1,1203 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Apresentação, arquitetura, controle, versões e cronologia do Universo Gamb Maestro.">
-  <meta name="theme-color" content="#071017">
-  <title>Universo Gamb Maestro · Estado, arquitetura e evolução</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="./styles.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script defer src="./app.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-  <div class="progress" id="page-progress" aria-hidden="true"></div>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+  <title>Gamb Maestro - Universo de Orquestração &amp; Plano de Controle</title>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#inicio" aria-label="Universo Gamb Maestro, início">
-        <span class="brand-mark" aria-hidden="true">GM</span>
-        <span><b>GAMB MAESTRO</b><small>universo de orquestração</small></span>
+  <!-- Fontes Oficiais: Oxanium, Saira Semi Condensed, Share Tech Mono -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Saira+Semi+Condensed:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN com plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+  <!-- Configuração Tailwind Customizada -->
+  <script data-purpose="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#ed3224',
+              redHover: '#ff4d3f',
+              teal: '#1b5866',
+              cyan: '#2a7d90',
+              cyanGlow: '#2ce2a2',
+              pink: '#ff4089',
+              blue: '#5ca8ff',
+              green: '#10b981',
+              darkBg: '#050a0f',
+              surface: '#071017',
+              surfaceAlt: '#0b1620',
+              border: '#162e3d',
+              borderLight: '#1f4157'
+            }
+          },
+          fontFamily: {
+            oxanium: ['Oxanium', 'ui-sans-serif', 'sans-serif'],
+            saira: ['Saira Semi Condensed', 'system-ui', 'sans-serif'],
+            mono: ['Share Tech Mono', 'monospace']
+          },
+          boxShadow: {
+            'glow-red': '0 0 35px -5px rgba(237, 50, 36, 0.35)',
+            'glow-cyan': '0 0 25px -5px rgba(42, 125, 144, 0.4)',
+            'radar': '0 0 50px rgba(27, 88, 102, 0.25) inset'
+          },
+          animation: {
+            'pulse-fast': 'pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 38s linear infinite',
+            'spin-reverse': 'spin 50s linear reverse infinite'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style data-purpose="custom-scrollbars">
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #071017;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1b5866;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ed3224;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .radar-grid {
+      background-image:
+        radial-gradient(circle at center, rgba(27, 88, 102, 0.15) 0, rgba(7, 16, 23, 0.95) 75%),
+        linear-gradient(to right, rgba(22, 46, 61, 0.3) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 46, 61, 0.3) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    @keyframes radar-pulse {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: scale(0.95);
+        opacity: 0.6;
+      }
+    }
+
+    .radar-pulse {
+      animation: radar-pulse 4s ease-in-out infinite;
+    }
+
+    div#presentation-deck {
+      min-height: 620px;
+    }
+
+    @media (max-width: 991px) {
+      #download-link {
+        display: none !important;
+      }
+    }
+
+    .subLogotext {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 1.1px;
+      margin-bottom: 0;
+      line-height: 1;
+      padding-bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#050a0f] text-slate-200 font-saira selection:bg-brand-red selection:text-white antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+  <!-- Retículo de Fundo Tático -->
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-20"
+    style="background-image: radial-gradient(#1b5866 0.75px, transparent 0.75px); background-size: 24px 24px;"></div>
+
+  <!-- BEGIN: MainHeader -->
+  <header
+    class="sticky top-0 z-50 border-b border-brand-border bg-[#071017]/90 backdrop-blur-md px-8 sm:px-0 py-2.5 sm:py-3 transition-all duration-200">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <!-- Brand & Emblema GM -->
+      <a class="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none" href="#">
+        <div
+          class="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#071017] border border-brand-border flex items-center justify-center p-1.5 shadow-sm group-hover:border-brand-red/60 transition-colors flex-shrink-0">
+          <svg class="w-full h-full" fill="none" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" stroke="#162e3d" stroke-dasharray="4 4" stroke-width="2"></circle>
+            <path
+              d="M 78 28 C 70 18, 58 14, 45 14 C 24 14, 14 28, 14 50 C 14 72, 24 86, 47 86 C 63 86, 74 76, 76 60 L 76 50 L 48 50"
+              stroke="url(#hdr-cp-grad)" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path>
+            <path d="M 32 64 L 42 38 L 50 50 L 58 38 L 68 64" stroke="#ffffff" stroke-linecap="round"
+              stroke-linejoin="round" stroke-width="4.5"></path>
+            <circle cx="50" cy="50" fill="#ed3224" r="5"></circle>
+            <circle cx="50" cy="50" fill="#fff" r="2"></circle>
+            <circle cx="42" cy="38" fill="#5ca8ff" r="3.5"></circle>
+            <circle cx="58" cy="38" fill="#ff4089" r="3.5"></circle>
+            <defs>
+              <linearGradient id="hdr-cp-grad" x1="0%" x2="100%" y1="0%" y2="100%">
+                <stop offset="0%" stop-color="#ed3224"></stop>
+                <stop offset="50%" stop-color="#ff4089"></stop>
+                <stop offset="100%" stop-color="#1b5866"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-baseline gap-1.5 leading-none">
+            <span class="font-oxanium font-extrabold text-lg sm:text-xl tracking-wider text-white">GAMB</span>
+            <span class="font-oxanium font-extrabold text-lg sm:text-xl tracking-wider text-brand-red">MAESTRO</span>
+          </div>
+          <span class="subLogotext font-mono text-brand-cyan uppercase mt-0.5">Universo de
+            Orquestração</span>
+        </div>
       </a>
-      <div class="topbar-status" aria-live="polite">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="sync-label">Dados do canal stable</span>
-        <strong data-bind="ecosystem-version">1.0.0</strong>
+
+      <!-- Status Operacional do GitLab e Links Rápidos -->
+      <div class="flex items-center gap-2 sm:gap-6">
+        <div
+          class="flex items-center gap-1.5 sm:gap-2 bg-[#0b1620] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#162e3d]">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="text-[11px] sm:text-xs font-mono text-slate-300">GitLab <span class="hidden sm:inline">ao
+              vivo</span> <span class="text-emerald-400 font-semibold" data-bind="ecosystem-version">1.0.1</span></span>
+        </div>
+
+        <nav class="flex items-center gap-1.5 sm:gap-2 text-xs font-mono" data-purpose="header-navigation">
+          <a class="hidden sm:inline-block px-3 py-1.5 rounded text-slate-300 hover:text-white hover:bg-brand-surfaceAlt border border-transparent hover:border-brand-border transition-all"
+            id="repository-link" href="https://gitlab.com/gamberine/gamb-maestro" target="_blank"
+            rel="noopener">Repositório</a>
+          <a class="hidden sm:inline-block px-3 py-1.5 rounded text-slate-300 hover:text-white hover:bg-brand-surfaceAlt border border-transparent hover:border-brand-border transition-all"
+            id="release-link" href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1" target="_blank"
+            rel="noopener">Release</a>
+          <a class="max-[991px]:hidden px-3 sm:px-3.5 py-1 sm:py-1.5 rounded bg-brand-red/10 border border-brand-red/40 text-brand-red hover:bg-brand-red hover:text-white font-semibold transition-all active:scale-95"
+            id="download-link"
+            href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">Baixar
+            v1.0.1</a>
+        </nav>
       </div>
-      <nav class="top-links" aria-label="Links do projeto">
-        <a id="repository-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0">Repositório</a>
-        <a id="release-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0">Release</a>
-        <a class="button" id="download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-1.0.0-windows.zip">Baixar</a>
-        
-      </nav>
     </div>
   </header>
+  <!-- END: MainHeader -->
 
-  <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">· Orquestração · Múltiplas IAs · Automação · Confiabilidade · Controle </p>
-        <h1 id="hero-title">Um ecossistema para orquestrar modelos de inteligência artificial, bases de conhecimento, automações, rotinas e fluxos de trabalho complexos</h1>
-        <p class="hero-lead">O <strong><span style="color: #2563eb;">Ecossistema</span> Gamb-Maestro</strong>: reúne diferentes modelos de inteligência artificial, bases de conhecimento atualizadas, regras de segurança e histórico de ações em uma única estrutura organizada.</p>
-        <p class="hero-lead">O <strong><span style="color: #2563eb;">Painel</span> Gamb-Maestro</strong>: painel prático integrado direto ao seu editor de código (VS Code / Antigravity) para configurar, acompanhar execuções e gerenciar seus assistentes no dia a dia.
-        <div class="hero-actions">
-          <a class="button primary" href="#indice">Explorar o universo</a>
-          <a class="button" id="download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-1.0.0-windows.zip">Baixar versão&nbsp;<span data-bind="ecosystem-version">1.0.0</span></a>
-          <a class="button quiet" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/blob/main/INSTALL.md">Como instalar</a>
+  <!-- BEGIN: MainContent -->
+  <main class="relative z-10 flex-grow">
+    <!-- BEGIN: HeroSection -->
+    <section class="max-w-7xl mx-auto px-8 sm:px-0 pt-8 sm:pt-10 lg:pt-14 lg:pb-20 mb-12 sm:mb-16"
+      data-purpose="hero-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+        <!-- Coluna Esquerda: Apresentação & Títulos -->
+        <div class="lg:col-span-7 flex flex-col justify-center">
+          <div
+            class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
+            <span
+              class="px-2 py-0.5 rounded bg-brand-teal/20 text-[#5ca8ff] border border-brand-teal/40 font-semibold">ORQUESTRADOR</span>
+            <span
+              class="px-2 py-0.5 rounded bg-[#ff4089]/15 text-[#ff70a6] border border-[#ff4089]/40 font-semibold">MULTI-AGENTE</span>
+            <span
+              class="px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-400 border border-emerald-500/40 font-semibold">PLANO
+              DE CONTROLE</span>
+            <span class="text-slate-500 hidden sm:inline">· CONFIABILIDADE &amp; QUALIDADE</span>
+          </div>
+
+          <h1
+            class="font-oxanium text-2xl sm:text-4xl lg:text-[44px] font-extrabold text-white leading-[1.15] tracking-tight mb-5">
+            Um ecossistema que orquestra <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400">modelos de
+              inteligência artificial</span>, bases de conhecimento, automações e fluxos de trabalho complexos
+          </h1>
+
+          <div
+            class="space-y-3 text-slate-300 text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl mb-7">
+            <p>
+              O <strong
+                class="text-white font-semibold underline decoration-brand-cyan decoration-2 underline-offset-4">Ecossistema
+                Gamb-Maestro</strong> reúne múltiplos modelos de inteligência artificial, bases vivas de conhecimento,
+              guard rails estritos e histórico auditável de execução em uma única arquitetura coordenada.
+            </p>
+            <p>
+              O <strong
+                class="text-white font-semibold underline decoration-brand-red decoration-2 underline-offset-4">Painel
+                Gamb-Maestro</strong> é a interface de console integrada direto ao seu ambiente de código (<span
+                class="font-mono text-sm text-cyan-300">VS Code / Antigravity</span>) para monitorar custos, sucessão de
+              agentes, cotas e tarefas no dia a dia.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 mb-4">
+            <a class="w-full sm:w-auto px-5 sm:px-6 py-3 sm:py-3.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-oxanium font-bold text-xs sm:text-sm tracking-wider uppercase transition-all shadow-glow-red flex items-center justify-center gap-2 group active:scale-95"
+              href="#apresentacao">
+              <span>Explorar o universo</span>
+              <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+                </path>
+              </svg>
+            </a>
+            <a class="w-full sm:w-auto px-8 sm:px-5 py-3 sm:py-3.5 rounded-lg bg-[#0b1620] hover:bg-[#122232] text-white border border-brand-border hover:border-slate-400 font-mono text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 active:scale-95"
+              href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round"
+                  stroke-linejoin="round" stroke-width="2"></path>
+              </svg>
+              <span>Baixar versão 1.0.1</span>
+            </a>
+            <a class="px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 font-mono text-xs tracking-wider transition-colors inline-block"
+              href="https://gitlab.com/gamberine/gamb-maestro/-/blob/main/INSTALL.md" target="_blank"
+              rel="noopener">
+              Como instalar →
+            </a>
+          </div>
+
+          <div class="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] text-slate-400">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0"></span>
+            <span>Sem telemetria própria · sem fallback pago automático · confirmação antes de instalar
+              atualizações</span>
+          </div>
         </div>
-        <p class="hero-note">Sem telemetria própria · sem fallback pago automático · confirmação antes de instalar atualizações</p>
+
+        <!-- Coluna Direita: Console Radar Interativo / Control Plane Hub -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div
+            class="w-full max-w-md rounded-2xl border border-brand-border bg-[#071017]/95 shadow-2xl p-4 sm:p-5 relative overflow-hidden radar-grid group">
+            <div
+              class="flex items-center justify-between border-b border-[#162e3d] pb-2.5 sm:pb-3 mb-3 sm:mb-4 font-mono text-xs">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="text-emerald-400 font-semibold tracking-wide uppercase text-[10px] sm:text-[11px]">canal
+                  stable</span>
+              </div>
+              <span class="text-slate-400 font-mono text-[10px] sm:text-[11px]">v1.0.1</span>
+            </div>
+
+            <div class="relative w-48 h-48 sm:w-60 sm:h-60 mx-auto my-3 flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border border-dashed border-[#1f4157]/60 animate-spin-reverse">
+              </div>
+              <div class="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-[#1b5866]/80 animate-spin-slow">
+                <div
+                  class="absolute -top-1.5 sm:-top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#071017] border border-[#5ca8ff] flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 bg-[#5ca8ff] rounded-full"></div>
+                </div>
+                <div
+                  class="absolute top-1/2 -right-1.5 sm:-right-2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#071017] border border-[#10b981] flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 bg-[#10b981] rounded-full"></div>
+                </div>
+              </div>
+              <div
+                class="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-brand-red/30 shadow-radar radar-pulse">
+              </div>
+              <span
+                class="absolute top-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-wider text-slate-400">skills</span>
+              <span
+                class="absolute bottom-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-wider text-slate-400">painel</span>
+              <span
+                class="absolute left-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-wider text-slate-400">quality</span>
+              <span
+                class="absolute right-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-wider text-slate-400">guards</span>
+              <div
+                class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-[#0b1620] to-[#162e3d] border-2 border-brand-red flex flex-col items-center justify-center shadow-glow-red">
+                <span class="font-oxanium font-extrabold text-lg sm:text-xl text-white tracking-widest">GM</span>
+                <span class="text-[7px] sm:text-[8px] font-mono text-emerald-400 uppercase -mt-0.5">ACTIVE</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-3 border-t border-[#162e3d] font-mono text-xs">
+              <div class="flex items-center justify-between text-slate-300">
+                <span class="text-slate-400">Skills registradas</span>
+                <span class="font-bold text-white bg-[#0b1620] px-2 py-0.5 rounded border border-[#1b5866]"
+                  data-bind="skills-total">17</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-300">
+                <span class="text-slate-400">Painel Gamb Maestro</span>
+                <span class="font-bold text-brand-cyan" data-bind="panel-version">v1.0.1</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-300">
+                <span class="text-slate-400">Pipeline</span>
+                <span class="text-emerald-400 font-bold flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path clip-rule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      fill-rule="evenodd"></path>
+                  </svg>
+                  <span id="hero-pipeline">success</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: HeroSection -->
+
+    <!-- BEGIN: LiveGitlabTelemetry -->
+    <section class="max-w-7xl mx-auto px-8 sm:px-0 mb-16 sm:mb-20" data-purpose="gitlab-telemetry-strip">
+      <div class="rounded-xl border border-brand-border bg-[#071017]/90 p-4 sm:p-6 shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+          <div class="border-l-2 border-brand-red pl-3">
+            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-brand-cyan block">CONTROLE
+              GERAL</span>
+            <h2 class="font-oxanium font-bold text-lg sm:text-2xl text-white">Estado real do GitLab</h2>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-8 flex-1 lg:max-w-3xl">
+            <div class="space-y-1">
+              <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">VERSÃO PUBLICADA</span>
+              <span class="font-mono text-sm sm:text-base font-bold text-white" id="live-release">1.0.1</span>
+            </div>
+            <div class="space-y-1">
+              <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">BRANCH</span>
+              <span class="font-mono text-sm sm:text-base font-bold text-emerald-400" id="live-branch">main</span>
+            </div>
+            <div class="space-y-1">
+              <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">ÚLTIMO COMMIT</span>
+              <span
+                class="font-mono text-sm sm:text-base font-bold text-brand-blue bg-[#0b1620] px-2 py-0.5 rounded border border-[#162e3d] inline-block"
+                id="live-commit">ba68ab1f</span>
+            </div>
+            <div class="space-y-1">
+              <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">PIPELINE</span>
+              <span class="font-mono text-sm sm:text-base font-bold text-emerald-400 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span id="live-pipeline">success</span>
+              </span>
+            </div>
+            <div class="space-y-1 col-span-2 sm:col-span-1">
+              <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">ATUALIZADO</span>
+              <span class="font-mono text-xs sm:text-sm text-slate-300" id="live-updated">05/10/2026 12:45</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: LiveGitlabTelemetry -->
+
+    <!-- BEGIN: PresentationCarousel (9 CAPÍTULOS COMPLETOS) -->
+    <section class="max-w-7xl mx-auto px-8 sm:px-0 mb-20 sm:mb-24" data-purpose="interactive-presentation"
+      id="apresentacao">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-6">
+        <div>
+          <span class="font-mono text-xs font-semibold text-brand-red uppercase tracking-wider block mb-1">ÍNDICE DA
+            APRESENTAÇÃO</span>
+          <h2 class="font-oxanium font-extrabold text-2xl sm:text-4xl text-white tracking-tight">Do propósito à evolução
+          </h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span
+            class="font-mono text-xs sm:text-sm text-slate-400 bg-[#071017] px-3 py-1.5 rounded border border-brand-border">
+            <strong class="text-white font-bold" id="current-slide-num">01</strong> / 09
+          </span>
+          <div class="flex items-center gap-1.5">
+            <button aria-label="Slide anterior"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded bg-[#0b1620] border border-brand-border hover:border-brand-red text-slate-300 hover:text-white flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed active:scale-95"
+              id="carousel-prev">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              </svg>
+            </button>
+            <button aria-label="Próximo slide"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded bg-[#0b1620] border border-brand-border hover:border-brand-red text-slate-300 hover:text-white flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed active:scale-95"
+              id="carousel-next">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <aside class="universe-card" aria-label="Mapa do Universo Gamb Maestro">
-        <div class="universe-card-head">
-          <span class="status-pill"><i></i> canal stable</span>
-          <span>v<span data-bind="ecosystem-version">1.0.0</span></span>
-        </div>
-        <div class="orbit" aria-hidden="true">
-          <div class="orbit-ring ring-one"></div>
-          <div class="orbit-ring ring-two"></div>
-          <div class="orbit-core">GM</div>
-          <span class="orbit-node node-skills">skills</span>
-          <span class="orbit-node node-guards">guards</span>
-          <span class="orbit-node node-panel">painel</span>
-          <span class="orbit-node node-quality">quality</span>
-        </div>
-        <dl class="quick-metrics">
-          <div><dt>Skills registradas</dt><dd data-bind="skills-total">17</dd></div>
-          <div><dt>Painel Gamb Maestro</dt><dd>v<span data-bind="panel-version">1.0.0</span></dd></div>
-          <div><dt>Pipeline</dt><dd id="hero-pipeline">consultando</dd></div>
-        </dl>
-      </aside>
-    </section>
-
-    <section class="live-console" aria-labelledby="live-title">
-      <div><p class="eyebrow">Controle geral</p><h2 id="live-title">Estado real do GitLab</h2></div>
-      <dl class="live-grid">
-        <div><dt>Versão publicada</dt><dd data-bind="ecosystem-version">1.0.0</dd></div>
-        <div><dt>Branch</dt><dd id="live-branch">main</dd></div>
-        <div><dt>Último commit</dt><dd id="live-commit">carregando</dd></div>
-        <div><dt>Pipeline</dt><dd id="live-pipeline">carregando</dd></div>
-        <div><dt>Release</dt><dd id="live-release">v1.0.0</dd></div>
-        <div><dt>Atualizado</dt><dd><time id="live-updated">dados empacotados</time></dd></div>
-      </dl>
-    </section>
-
-    <section class="presentation" id="indice" aria-labelledby="index-title">
-      <div class="presentation-head">
-        <div><p class="eyebrow">Índice da apresentação</p><h2 id="index-title">Do propósito à evolução</h2></div>
-        <div class="deck-controls" aria-label="Controles da apresentação">
-          <button class="round-button" id="chapter-prev" type="button" aria-label="Capítulo anterior">←</button>
-          <span id="chapter-position" aria-live="polite">01 / 09</span>
-          <button class="round-button" id="chapter-next" type="button" aria-label="Próximo capítulo">→</button>
-        </div>
+      <!-- Pílulas Horizontais de Capítulos -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-5 sm:mb-6 no-scrollbar" data-purpose="chapter-pills"
+        id="chapter-pills-bar">
+        <button
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-brand-red border-brand-red text-white shadow-sm transition-all flex-shrink-0"
+          data-slide="0">01 Por quê</button>
+        <button
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          data-slide="1">02 Fluxo</button>
+        <button
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          data-slide="2">03 Universo e Painel</button>
+        <button
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          data-slide="3">04 Arquitetura</button>
+        <button
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          data-slide="4">05 Capacidades</button>
+        <button
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          data-slide="5">06 Controle</button>
+        <button
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          data-slide="6">07 Aplicações</button>
+        <button
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          data-slide="7">08 Cronologia</button>
+        <button
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          data-slide="8">09 Começar</button>
       </div>
 
-      <nav class="chapter-nav" aria-label="Índice dos capítulos">
-        <a href="#porque" data-chapter="0" aria-current="true"><span>01</span>Por quê</a>
-        <a href="#fluxo" data-chapter="1"><span>02</span>Fluxo</a>
-        <a href="#universo-painel" data-chapter="2"><span>03</span>Universo e Painel</a>
-        <a href="#arquitetura" data-chapter="3"><span>04</span>Arquitetura</a>
-        <a href="#capacidades" data-chapter="4"><span>05</span>Capacidades</a>
-        <a href="#controle" data-chapter="5"><span>06</span>Controle</a>
-        <a href="#aplicacoes" data-chapter="6"><span>07</span>Aplicações</a>
-        <a href="#cronologia" data-chapter="7"><span>08</span>Cronologia</a>
-        <a href="#comecar" data-chapter="8"><span>09</span>Começar</a>
-      </nav>
+      <!-- Container do Carrossel de Slides com Suporte a Swipe Touch -->
+      <div
+        class="relative rounded-2xl border border-brand-border bg-[#071017] p-5 sm:p-8 overflow-hidden shadow-2xl min-h-[440px]"
+        id="presentation-deck">
 
-      <div class="deck" id="story-deck" tabindex="0" aria-label="Apresentação horizontal. Use as setas para navegar.">
-        <div class="deck-track" id="story-track">
-          <article class="chapter" id="porque" data-title="Por quê">
-            <div class="chapter-heading"><span>01 · Por quê</span><h3>Complexidade coordenada, não improvisada.</h3><p>Projetos com vários agentes ficam frágeis quando cada executor interpreta a tarefa de um jeito, recria componentes, perde alterações locais ou termina sem evidência.</p></div>
-            <div class="card-grid three">
-              <div class="feature-card"><b>Contexto</b><h4>Menos repetição</h4><p>Blueprints, disclosure progressivo e handoff evitam prompts gigantes e recomeços.</p></div>
-              <div class="feature-card"><b>Segurança</b><h4>Menos perda</h4><p>Releitura, hashes, locks e fila de mudanças protegem o trabalho existente.</p></div>
-              <div class="feature-card"><b>Qualidade</b><h4>Aceite com evidência</h4><p>Testes, segurança, acessibilidade, diff e revisão entram antes do encerramento.</p></div>
-              <div class="feature-card"><b>Custo</b><h4>Quota preservada</h4><p>Continuity Guard registra o estado e roteia antes do esgotamento.</p></div>
-              <div class="feature-card"><b>Reuso</b><h4>Construir menos, aproveitar melhor</h4><p>Design System, framework e componentes existentes vêm antes de novas abstrações.</p></div>
-              <div class="feature-card"><b>Operação</b><h4>Controle central</h4><p>O Painel Gamb Maestro mostra providers, sucessão, tarefas, connectors e perfis remotos.</p></div>
+        <!-- SLIDE 01: Complexidade Coordenada -->
+        <div class="slide-pane block transition-opacity duration-300" id="porque">
+          <div class="max-w-3xl mb-6 sm:mb-8">
+            <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">01 · POR QUÊ</span>
+            <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Complexidade
+              coordenada, não improvisada.</h3>
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+              Projetos com múltiplos agentes tornam-se frágeis quando cada executor interpreta a tarefa de um jeito
+              isolado, recria componentes já existentes, perde alterações locais em cascata ou finaliza sem evidência
+              verificável de sucesso.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+            <div
+              class="rounded-xl border border-[#162e3d] bg-[#0b1620]/90 p-4 sm:p-5 hover:border-brand-blue/50 transition-all group">
+              <span
+                class="font-mono text-[10px] uppercase font-bold tracking-wider text-[#5ca8ff] block mb-1.5 sm:mb-2">CONTEXTO</span>
+              <h4
+                class="font-oxanium font-bold text-sm sm:text-base text-white mb-1.5 sm:mb-2 group-hover:text-[#5ca8ff] transition-colors">
+                Menos repetição</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Blueprints organizados, progressive disclosure e handoff
+                evitam prompts gigantes e recomeços desnecessários em cada prompt.</p>
             </div>
-          </article>
-
-          <article class="chapter" id="fluxo" data-title="Fluxo">
-            <div class="chapter-heading"><span>02 · Fluxo</span><h3>Um pedido simples vira execução controlada.</h3><p>O Maestro descobre o projeto, compõe o contrato, protege o workspace, escolhe capacidades e fecha cada unidade com evidência.</p></div>
-            <ol class="flow-list">
-              <li><b>01</b><span>Pedido</span><small>objetivo e intenção</small></li><li><b>02</b><span>Discovery</span><small>projeto e contexto</small></li><li><b>03</b><span>Contrato</span><small>escopo e aceite</small></li><li><b>04</b><span>Guards</span><small>risco e workspace</small></li><li><b>05</b><span>Routing</span><small>capacidade e provider</small></li><li><b>06</b><span>Execução</span><small>unidade verificável</small></li><li><b>07</b><span>Quality</span><small>gates aplicáveis</small></li><li><b>08</b><span>Evidência</span><small>resultado e próximo passo</small></li>
-            </ol>
-            <blockquote>A sessão pode mudar. A missão, o estado e o próximo passo continuam.</blockquote>
-          </article>
-
-          <article class="chapter" id="universo-painel" data-title="Universo e Painel">
-            <div class="chapter-heading"><span>03 · Identidade</span><h3>O Painel controla. O Universo realiza.</h3><p>Os nomes são relacionados, mas representam camadas diferentes do mesmo produto.</p></div>
-            <div class="identity-grid">
-              <section class="identity-card universe-identity"><div class="identity-number">U</div><p class="label">Ecossistema</p><h4>Universo Gamb Maestro</h4><p>Master, skills, runtime, providers, guards, automações, contratos, quality gates, distribuição e evolução do projeto.</p><ul><li>Orquestra intenção e execução</li><li>Preserva continuidade</li><li>Aplica regras e qualidade</li><li>Funciona além de uma interface específica</li></ul></section>
-              <section class="identity-card panel-identity"><div class="identity-number">P</div><p class="label">Instalação dashboard</p><h4>Painel Gamb Maestro</h4><p>Aplicação instalada no VS Code para visualizar, controlar e configurar o Universo Gamb Maestro.</p><ul><li>Providers e disponibilidade</li><li>Ordem de condutores</li><li>Tarefas e checkpoints</li><li>Connectors, SSH e configurações</li></ul></section>
+            <div
+              class="rounded-xl border border-[#162e3d] bg-[#0b1620]/90 p-4 sm:p-5 hover:border-emerald-500/50 transition-all group">
+              <span
+                class="font-mono text-[10px] uppercase font-bold tracking-wider text-emerald-400 block mb-1.5 sm:mb-2">SEGURANÇA</span>
+              <h4
+                class="font-oxanium font-bold text-sm sm:text-base text-white mb-1.5 sm:mb-2 group-hover:text-emerald-400 transition-colors">
+                Menos perda</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Releitura forçada, hashes criptográficos de arquivo,
+                locks de concorrência e fila de mudanças protegem o trabalho existente.</p>
             </div>
-          </article>
-
-          <article class="chapter" id="arquitetura" data-title="Arquitetura">
-            <div class="chapter-heading"><span>04 · Arquitetura</span><h3>Modular por contrato.</h3><p>O master coordena. Registry, adapters e manifests permitem ampliar o sistema sem transformar a orquestração em hardcode.</p></div>
-            <div class="architecture-map">
-              <div class="architecture-node primary-node"><small>Coordenação</small><strong>gamb-maestro</strong><span>intenção · discovery · routing · aceite</span></div><div class="architecture-node"><small>Capacidades</small><strong>Registry</strong><span>skills · tools · connectors · workflows</span></div><div class="architecture-node"><small>Proteção</small><strong>Guards</strong><span>workspace · critical · reuse · continuity</span></div><div class="architecture-node"><small>Execução</small><strong>Runtime</strong><span>adapters · providers · staging · SSH</span></div><div class="architecture-node"><small>Interface</small><strong>Painel</strong><span>controle · configuração · observação</span></div><div class="architecture-node"><small>Aceite</small><strong>Quality + Evidence</strong><span>tests · security · a11y · handoff</span></div>
+            <div
+              class="rounded-xl border border-[#162e3d] bg-[#0b1620]/90 p-4 sm:p-5 hover:border-brand-cyan/50 transition-all group">
+              <span
+                class="font-mono text-[10px] uppercase font-bold tracking-wider text-brand-cyan block mb-1.5 sm:mb-2">QUALIDADE</span>
+              <h4
+                class="font-oxanium font-bold text-sm sm:text-base text-white mb-1.5 sm:mb-2 group-hover:text-brand-cyan transition-colors">
+                Aceite com evidência</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Testes automatizados, validação de acessibilidade, diff
+                seguro e revisão pré-merge entram antes do encerramento da tarefa.</p>
             </div>
-          </article>
-
-          <article class="chapter" id="capacidades" data-title="Capacidades">
-            <div class="chapter-heading"><span>05 · Capacidades</span><h3>Especialização rastreável.</h3><p>As skills oficiais usam o prefixo <code>gamb-</code>. A lista abaixo é preenchida pelo registry publicado a cada pipeline.</p></div>
-            <div class="capability-summary"><span><b data-bind="skills-total">17</b> registradas</span><span><b id="skills-active">5</b> active</span><span><b id="skills-experimental">12</b> experimental</span><span>Registry <b data-bind="registry-revision">PUBLIC-1.0</b></span></div>
-            <div class="skill-grid" id="skill-grid" aria-live="polite"><p>Carregando registry de capacidades...</p></div>
-          </article>
-
-          <article class="chapter" id="controle" data-title="Controle">
-            <div class="chapter-heading"><span>06 · Controle</span><h3>Onde o Maestro intervém.</h3><p>Cada ponto de atuação reduz uma classe de risco antes que ela vire retrabalho, custo ou perda de estado.</p></div>
-            <div class="control-matrix">
-              <div><b>Antes</b><h4>Discovery e contrato</h4><p>Descobre projeto, instruções, estado, impacto e critérios de aceite.</p></div><div><b>Durante</b><h4>Guards e routing</h4><p>Protege arquivos, controla mudanças críticas e escolhe capacidades adequadas.</p></div><div><b>Na execução</b><h4>Staging e providers</h4><p>Isola alterações, limita custo e não ativa fallback pago silencioso.</p></div><div><b>No aceite</b><h4>Quality gates</h4><p>Verifica testes, segurança, acessibilidade e evidência proporcional ao risco.</p></div><div><b>Na continuidade</b><h4>Checkpoint e handoff</h4><p>Preserva o que foi feito, o que falta e como retomar com segurança.</p></div><div><b>Na interface</b><h4>Painel Gamb Maestro</h4><p>Centraliza observação, configuração e controles operacionais do universo.</p></div>
+            <div
+              class="rounded-xl border border-[#162e3d] bg-[#0b1620]/90 p-4 sm:p-5 hover:border-[#ff4089]/50 transition-all group">
+              <span
+                class="font-mono text-[10px] uppercase font-bold tracking-wider text-[#ff70a6] block mb-1.5 sm:mb-2">CUSTO</span>
+              <h4
+                class="font-oxanium font-bold text-sm sm:text-base text-white mb-1.5 sm:mb-2 group-hover:text-[#ff70a6] transition-colors">
+                Quota preservada</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Continuity Guard monitora o consumo de tokens e salva o
+                estado da tarefa em disco antes do encerramento involuntário.</p>
             </div>
-          </article>
-
-          <article class="chapter" id="aplicacoes" data-title="Aplicações">
-            <div class="chapter-heading"><span>07 · Aplicações</span><h3>Um mesmo controle para contextos diferentes.</h3><p>O Maestro se aplica quando execução assistida precisa de continuidade, regras, especialização e evidência.</p></div>
-            <div class="application-grid">
-              <div><span>01</span><h4>Desenvolvimento</h4><p>Implementação, correção, revisão, testes, refatoração e manutenção de repositórios.</p></div><div><span>02</span><h4>Design e front-end</h4><p>Figma, Design System, tokens, responsividade, acessibilidade e fidelidade visual.</p></div><div><span>03</span><h4>CMS e backoffice</h4><p>WordPress, conteúdo, cadastros e operações AUTO, GUIDED ou PREPARE.</p></div><div><span>04</span><h4>Infraestrutura</h4><p>Perfis SSH/SFTP, staging, promoção controlada e validação de integridade.</p></div><div><span>05</span><h4>Automação</h4><p>Triggers, estado, retries, checkpoints, observabilidade e recuperação.</p></div><div><span>06</span><h4>Equipes de agentes</h4><p>Condutor, workers, providers, handoff e responsabilidade verificável.</p></div>
+            <div
+              class="rounded-xl border border-[#162e3d] bg-[#0b1620]/90 p-4 sm:p-5 hover:border-amber-400/50 transition-all group">
+              <span
+                class="font-mono text-[10px] uppercase font-bold tracking-wider text-amber-400 block mb-1.5 sm:mb-2">REUSO</span>
+              <h4
+                class="font-oxanium font-bold text-sm sm:text-base text-white mb-1.5 sm:mb-2 group-hover:text-amber-400 transition-colors">
+                Construir menos, aproveitar melhor</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Tokens de Design System, framework interno e componentes
+                existentes têm prioridade sobre abstrações duplicadas.</p>
             </div>
-          </article>
-
-          <article class="chapter" id="cronologia" data-title="Cronologia">
-            <div class="chapter-heading"><span>08 · Cronologia</span><h3>O que entrou, mudou ou saiu.</h3><p>A cronologia é mantida no repositório e publicada com a mesma pipeline do site.</p></div>
-            <div class="timeline" id="timeline" aria-live="polite"><p>Carregando cronologia...</p></div>
-          </article>
-
-          <article class="chapter" id="comecar" data-title="Começar">
-            <div class="chapter-heading"><span>09 · Começar</span><h3>Instale o Painel. Use o Universo.</h3><p>O pacote Windows instala a interface de controle, as skills e os componentes disponíveis, sem ativar modelos pagos ou credenciais.</p></div>
-            <div class="start-grid">
-              <div><b>01</b><h4>Baixe</h4><p>Use a Release stable e confira o manifesto SHA-256.</p><a id="windows-download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-1.0.0-windows.zip">Pacote Windows</a></div>
-              <div><b>02</b><h4>Instale</h4><pre><code>.\install.ps1</code></pre><p>O instalador preserva backup e registra somente metadados operacionais.</p></div>
-              <div><b>03</b><h4>Abra o Painel</h4><p>No VS Code, execute <code>Gamb Maestro: Abrir painel</code> para controlar o universo.</p><a id="manual-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/blob/main/INSTALL.md">Manual completo</a></div>
+            <div
+              class="rounded-xl border border-[#162e3d] bg-[#0b1620]/90 p-4 sm:p-5 hover:border-brand-red/50 transition-all group">
+              <span
+                class="font-mono text-[10px] uppercase font-bold tracking-wider text-brand-red block mb-1.5 sm:mb-2">OPERAÇÃO</span>
+              <h4
+                class="font-oxanium font-bold text-sm sm:text-base text-white mb-1.5 sm:mb-2 group-hover:text-brand-red transition-colors">
+                Controle central</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">O Painel Gamb Maestro consolida providers remotos, fila
+                de sucessão, sub-agentes, conectores e perfis com total transparência.</p>
             </div>
-            <div class="chapter-actions"><a class="button primary" id="skills-download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-skills-1.0.0.zip">Baixar skills</a><a class="button" id="vsix-download-link" href="https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases/v1.0.0/downloads/gamb-maestro-vscode-1.0.0.vsix">Baixar Painel VSIX</a></div>
-          </article>
+          </div>
+        </div>
+
+        <!-- SLIDE 02: Fluxo -->
+        <div class="slide-pane hidden transition-opacity duration-300" id="fluxo">
+          <div class="max-w-3xl mb-6 sm:mb-8">
+            <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">02 · FLUXO</span>
+            <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Um pedido simples
+              vira execução controlada.</h3>
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+              O Maestro descobre o projeto, compõe o contrato, protege o workspace, escolhe capacidades e fecha cada
+              unidade com evidência auditável.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
+            <div class="rounded-lg border border-[#162e3d] bg-[#0b1620] p-3 sm:p-3.5 relative">
+              <span class="font-mono text-[9px] sm:text-[10px] font-bold text-brand-red">01 · PEDIDO</span>
+              <h4 class="font-oxanium font-bold text-white text-xs sm:text-sm mt-0.5 sm:mt-1">Objetivo &amp; Intenção
+              </h4>
+              <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">Interpretação e delimitação rigorosa de escopo.
+              </p>
+            </div>
+            <div class="rounded-lg border border-[#162e3d] bg-[#0b1620] p-3 sm:p-3.5 relative">
+              <span class="font-mono text-[9px] sm:text-[10px] font-bold text-brand-blue">02 · DISCOVERY</span>
+              <h4 class="font-oxanium font-bold text-white text-xs sm:text-sm mt-0.5 sm:mt-1">Stack &amp; Contexto</h4>
+              <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">Varredura de stack, arquivos e convenções
+                ativas.</p>
+            </div>
+            <div class="rounded-lg border border-[#162e3d] bg-[#0b1620] p-3 sm:p-3.5 relative">
+              <span class="font-mono text-[9px] sm:text-[10px] font-bold text-brand-cyan">03 · CONTRATO</span>
+              <h4 class="font-oxanium font-bold text-white text-xs sm:text-sm mt-0.5 sm:mt-1">Task Blueprint</h4>
+              <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">Composição com critérios de aceite explícitos.
+              </p>
+            </div>
+            <div class="rounded-lg border border-[#162e3d] bg-[#0b1620] p-3 sm:p-3.5 relative">
+              <span class="font-mono text-[9px] sm:text-[10px] font-bold text-emerald-400">04 · GUARDS</span>
+              <h4 class="font-oxanium font-bold text-white text-xs sm:text-sm mt-0.5 sm:mt-1">Workspace &amp; Hashes
+              </h4>
+              <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">Hashes criptográficos, locks e proteção crítica.
+              </p>
+            </div>
+            <div class="rounded-lg border border-[#162e3d] bg-[#0b1620] p-3 sm:p-3.5 relative">
+              <span class="font-mono text-[9px] sm:text-[10px] font-bold text-[#ff70a6]">05 · ROUTING</span>
+              <h4 class="font-oxanium font-bold text-white text-xs sm:text-sm mt-0.5 sm:mt-1">Sub-skills certas</h4>
+              <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">Seleção cirúrgica de capacidade e provider
+                ideal.</p>
+            </div>
+            <div class="rounded-lg border border-[#162e3d] bg-[#0b1620] p-3 sm:p-3.5 relative">
+              <span class="font-mono text-[9px] sm:text-[10px] font-bold text-amber-400">06 · EXECUÇÃO</span>
+              <h4 class="font-oxanium font-bold text-white text-xs sm:text-sm mt-0.5 sm:mt-1">Unidade Cirúrgica</h4>
+              <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">Implementação verificável com re-read prévio.
+              </p>
+            </div>
+            <div class="rounded-lg border border-[#162e3d] bg-[#0b1620] p-3 sm:p-3.5 relative">
+              <span class="font-mono text-[9px] sm:text-[10px] font-bold text-purple-400">07 · QUALITY</span>
+              <h4 class="font-oxanium font-bold text-white text-xs sm:text-sm mt-0.5 sm:mt-1">Portões de Aceite</h4>
+              <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">Gates de testes, AppSec, WCAG e diff review.</p>
+            </div>
+            <div class="rounded-lg border border-[#162e3d] bg-[#0b1620] p-3 sm:p-3.5 relative">
+              <span class="font-mono text-[9px] sm:text-[10px] font-bold text-emerald-400">08 · EVIDÊNCIA</span>
+              <h4 class="font-oxanium font-bold text-white text-xs sm:text-sm mt-0.5 sm:mt-1">Resultado Final</h4>
+              <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">Handoff limpo, checkpoint e próximo passo único.
+              </p>
+            </div>
+          </div>
+          <div
+            class="rounded-xl border border-brand-teal/50 bg-[#0b1620]/60 p-3 sm:p-4 font-mono text-xs text-brand-cyan flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse flex-shrink-0"></span>
+            <span>Princípio Operacional: &ldquo;A sessão pode mudar. A missão, o estado e o próximo passo
+              continuam.&rdquo;</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 03: Universo e Painel -->
+        <div class="slide-pane hidden transition-opacity duration-300" id="universo-painel">
+          <div class="max-w-3xl mb-6 sm:mb-8">
+            <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">03 · IDENTIDADE</span>
+            <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">O Painel controla.
+              O Universo realiza.</h3>
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+              Os nomes são relacionados, mas representam camadas diferentes e complementares do mesmo ecossistema.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <div
+              class="rounded-xl border border-brand-border bg-[#0b1620]/90 p-5 sm:p-6 flex flex-col justify-between hover:border-brand-cyan/60 transition-all">
+              <div>
+                <div class="flex items-center justify-between mb-3 sm:mb-4">
+                  <span class="font-oxanium font-extrabold text-2xl text-brand-cyan">U</span>
+                  <span
+                    class="font-mono text-[10px] uppercase font-bold tracking-wider text-brand-cyan bg-brand-cyan/10 border border-brand-cyan/30 px-2.5 py-0.5 rounded">ECOSSISTEMA
+                    &amp; RUNTIME</span>
+                </div>
+                <h4 class="font-oxanium font-bold text-lg sm:text-xl text-white mb-2">Universo Gamb Maestro</h4>
+                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Master, skills especializadas, runtime,
+                  providers, guards de proteção, automações, contratos rígidos e quality gates.</p>
+                <ul class="space-y-2 font-mono text-xs text-slate-400">
+                  <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Orquestra
+                    intenção e execução ponta a ponta</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Preserva
+                    continuidade e estado entre sessões</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Aplica regras e
+                    auditoria contínua de qualidade</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Funciona além de
+                    uma interface ou IDE específica</li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="rounded-xl border border-brand-border bg-[#0b1620]/90 p-5 sm:p-6 flex flex-col justify-between hover:border-brand-red/60 transition-all">
+              <div>
+                <div class="flex items-center justify-between mb-3 sm:mb-4">
+                  <span class="font-oxanium font-extrabold text-2xl text-brand-red">P</span>
+                  <span
+                    class="font-mono text-[10px] uppercase font-bold tracking-wider text-brand-red bg-brand-red/10 border border-brand-red/30 px-2.5 py-0.5 rounded">CONTROLE
+                    NO VS CODE</span>
+                </div>
+                <h4 class="font-oxanium font-bold text-lg sm:text-xl text-white mb-2">Painel Gamb Maestro</h4>
+                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Aplicação instalada no seu editor de código (VS
+                  Code / Antigravity) para visualizar, parametrizar e acompanhar o Universo.</p>
+                <ul class="space-y-2 font-mono text-xs text-slate-400">
+                  <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Monitoramento de
+                    providers e cotas em tempo real</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Ordem de
+                    condutores e fila de sucessão</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Histórico de
+                    tarefas, checkpoints e rollbacks</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Connectors,
+                    perfis remotos (SSH/SFTP) e credenciais</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 04: Arquitetura -->
+        <div class="slide-pane hidden transition-opacity duration-300" id="arquitetura">
+          <div class="max-w-3xl mb-6 sm:mb-8">
+            <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">04 · ARQUITETURA</span>
+            <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Modular por
+              contrato.</h3>
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+              O master coordena. Registry, adapters e manifests permitem ampliar o sistema sem transformar a
+              orquestração em código rígido ou acoplado.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+            <div class="rounded-xl border border-brand-red/40 bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-brand-red uppercase font-semibold">COORDENAÇÃO</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">gamb-maestro</h4>
+              <p class="font-mono text-xs text-brand-cyan mt-1">intenção · discovery · routing · aceite</p>
+              <p class="text-xs text-slate-400 mt-2">Ponto de entrada obrigatório que orquestra as sub-skills e avalia o
+                risco.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-brand-blue uppercase font-semibold">CAPACIDADES</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Registry Oficial</h4>
+              <p class="font-mono text-xs text-brand-cyan mt-1">skills · tools · connectors · workflows</p>
+              <p class="text-xs text-slate-400 mt-2">Manifestos declarativos com descoberta dinâmica de novas extensões.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-emerald-400 uppercase font-semibold">PROTEÇÃO</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Guards do Sistema</h4>
+              <p class="font-mono text-xs text-brand-cyan mt-1">workspace · critical · reuse · continuity</p>
+              <p class="text-xs text-slate-400 mt-2">Garante proteção contra perda de dados, concorrência e queima
+                indevida de cota.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-amber-400 uppercase font-semibold">EXECUÇÃO</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Runtime &amp; Adapters</h4>
+              <p class="font-mono text-xs text-brand-cyan mt-1">adapters · providers · staging · SSH</p>
+              <p class="text-xs text-slate-400 mt-2">Isolamento seguro de execução com suporte a múltiplos modelos.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-[#ff70a6] uppercase font-semibold">INTERFACE</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Painel Maestro</h4>
+              <p class="font-mono text-xs text-brand-cyan mt-1">controle · configuração · observação</p>
+              <p class="text-xs text-slate-400 mt-2">Dashboard local no VS Code com telemetria e controles operacionais.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-purple-400 uppercase font-semibold">ACEITE</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Quality + Evidence</h4>
+              <p class="font-mono text-xs text-brand-cyan mt-1">tests · security · a11y · handoff</p>
+              <p class="text-xs text-slate-400 mt-2">Critérios técnicos obrigatórios antes da conclusão de qualquer
+                tarefa.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 05: Capacidades -->
+        <div class="slide-pane hidden transition-opacity duration-300" id="capacidades">
+          <div class="max-w-3xl mb-5 sm:mb-6">
+            <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">05 · CAPACIDADES</span>
+            <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2">Especialização rastreável.
+            </h3>
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+              As skills oficiais usam o prefixo <code
+                class="font-mono text-brand-cyan bg-[#0b1620] px-1.5 py-0.5 rounded border border-[#162e3d]">gamb-*</code>.
+              Cada capacidade possui manifesto próprio e contrato estrito.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 font-mono text-xs mb-5 sm:mb-6">
+            <span class="bg-[#0b1620] border border-[#162e3d] px-2.5 sm:px-3 py-1 rounded text-white"><b
+                class="text-brand-blue" data-bind="skills-total">17</b> registradas</span>
+            <span class="bg-[#0b1620] border border-[#162e3d] px-2.5 sm:px-3 py-1 rounded text-white"><b
+                class="text-emerald-400" id="skills-active">5</b> active</span>
+            <span class="bg-[#0b1620] border border-[#162e3d] px-2.5 sm:px-3 py-1 rounded text-white"><b
+                class="text-amber-400" id="skills-experimental">12</b> experimental</span>
+            <span class="bg-[#0b1620] border border-[#162e3d] px-2.5 sm:px-3 py-1 rounded text-slate-300">Registry <b
+                class="text-brand-cyan" data-bind="registry-revision">PUBLIC-1.0</b></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[320px] overflow-y-auto pr-1"
+            id="skill-grid">
+            <div class="p-3.5 rounded-lg border border-brand-teal/40 bg-[#0b1620]">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="font-oxanium font-bold text-white text-sm">gamb-maestro</strong>
+                <span class="text-[10px] font-mono text-emerald-400 font-semibold">Active · 1.0.1</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Orquestrador master: discovery, intenção, routing e handoff.</p>
+            </div>
+            <div class="p-3.5 rounded-lg border border-brand-teal/40 bg-[#0b1620]">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="font-oxanium font-bold text-white text-sm">gamb-workspace-guard</strong>
+                <span class="text-[10px] font-mono text-emerald-400 font-semibold">Active · 1.0.1</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Protege alterações com SHA-256, locks de concorrência e recovery.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg border border-brand-teal/40 bg-[#0b1620]">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="font-oxanium font-bold text-white text-sm">gamb-continuity-guard</strong>
+                <span class="text-[10px] font-mono text-emerald-400 font-semibold">Active · 1.0.1</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Monitora cotas de tokens e realiza checkpoints automáticos em disco.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg border border-brand-teal/40 bg-[#0b1620]">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="font-oxanium font-bold text-white text-sm">gamb-critical-change</strong>
+                <span class="text-[10px] font-mono text-emerald-400 font-semibold">Active · 1.0.1</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Bloqueia mudanças sensíveis em banco, autenticação e arquivos
+                globais.</p>
+            </div>
+            <div class="p-3.5 rounded-lg border border-brand-teal/40 bg-[#0b1620]">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="font-oxanium font-bold text-white text-sm">gamb-reuse</strong>
+                <span class="text-[10px] font-mono text-emerald-400 font-semibold">Active · 1.0.1</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Prioriza componentes, classes e tokens existentes antes de novas
+                criações.</p>
+            </div>
+            <div class="p-3.5 rounded-lg border border-[#162e3d] bg-[#0b1620]">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="font-oxanium font-bold text-white text-sm">gamb-security</strong>
+                <span class="text-[10px] font-mono text-amber-400 font-semibold">Exp · 1.0.0</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Quality Gate AppSec por stack nos modos FAST, STANDARD e DEEP.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 06: Controle -->
+        <div class="slide-pane hidden transition-opacity duration-300" id="controle">
+          <div class="max-w-3xl mb-6 sm:mb-8">
+            <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">06 · CONTROLE</span>
+            <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Onde o Maestro
+              intervém.</h3>
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+              Cada ponto de atuação reduz uma classe de risco antes que ela vire retrabalho, custo excessivo ou
+              corrupção de estado.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-brand-blue uppercase font-bold">ANTES</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Discovery e Contrato</h4>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">Descobre stack, diretrizes ativas, estado anterior,
+                impacto de mudanças e critérios de aceite.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-emerald-400 uppercase font-bold">DURANTE</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Guards e Routing</h4>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">Protege arquivos com releitura obrigatória, trava
+                arquivos críticos e delega às skills exatas.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-amber-400 uppercase font-bold">NA EXECUÇÃO</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Staging e Providers</h4>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">Isola alterações, limita custos operacionais e
+                proíbe fallback pago não aprovado.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-purple-400 uppercase font-bold">NO ACEITE</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Quality Gates</h4>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">Verifica testes automatizados, conformidade AppSec,
+                acessibilidade e evidências proporcionais.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-cyan-400 uppercase font-bold">NA CONTINUIDADE</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Checkpoint e Handoff</h4>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">Preserva o que foi feito, o saldo restante e
+                orientações para retomada transparente.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-[10px] text-brand-red uppercase font-bold">NA INTERFACE</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Painel Gamb Maestro</h4>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">Centraliza observação, fila de tarefas e
+                configurações no editor de código.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 07: Aplicações -->
+        <div class="slide-pane hidden transition-opacity duration-300" id="aplicacoes">
+          <div class="max-w-3xl mb-6 sm:mb-8">
+            <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">07 · APLICAÇÕES</span>
+            <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Um mesmo controle
+              para contextos diferentes.</h3>
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+              O Maestro se aplica onde a execução assistida por inteligência artificial necessita de continuidade,
+              regras rígidas, especialização e comprovação de entrega.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-xs text-[#5ca8ff] font-bold">01</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Desenvolvimento</h4>
+              <p class="text-xs text-slate-400 mt-1">Implementação de features, resolução de bugs, revisão de pull
+                requests e refatorações complexas.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-xs text-brand-cyan font-bold">02</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Design &amp; Front-end</h4>
+              <p class="text-xs text-slate-400 mt-1">Figma, tokens de Design System, acessibilidade (WCAG), layout
+                responsivo e fidelidade estética.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-xs text-emerald-400 font-bold">03</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">CMS &amp; Backoffice</h4>
+              <p class="text-xs text-slate-400 mt-1">WordPress, templates, ACF, migrações de conteúdo e rotinas
+                administrativas AUTO, GUIDED e PREPARE.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-xs text-amber-400 font-bold">04</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Infraestrutura</h4>
+              <p class="text-xs text-slate-400 mt-1">Perfis remotos SSH/SFTP, staging isolado, promoção controlada e
+                verificação de integridade.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-xs text-purple-400 font-bold">05</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Automação</h4>
+              <p class="text-xs text-slate-400 mt-1">Triggers, transformações, filas assíncronas, retries com tolerância
+                a falhas e observabilidade.</p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <span class="font-mono text-xs text-[#ff70a6] font-bold">06</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Equipes de Agentes</h4>
+              <p class="text-xs text-slate-400 mt-1">Condutor principal (Codex), workers delegados, handoff entre
+                provedores e auditoria de ações.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 08: Cronologia -->
+        <div class="slide-pane hidden transition-opacity duration-300" id="cronologia">
+          <div class="max-w-3xl mb-6 sm:mb-8">
+            <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">08 · CRONOLOGIA</span>
+            <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">O que entrou, mudou
+              ou evoluiu.</h3>
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+              A cronologia é mantida no repositório oficial do GitLab e publicada com a mesma pipeline do site.
+            </p>
+          </div>
+          <div class="space-y-4" id="timeline">
+            <div class="rounded-xl border border-brand-red/40 bg-[#0b1620] p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs font-bold text-brand-red">v1.0.1 · 05/10/2026</span>
+                <span
+                  class="font-mono text-[10px] text-emerald-400 border border-emerald-500/40 bg-emerald-950/40 px-2 py-0.5 rounded">STABLE
+                  ATUAL</span>
+              </div>
+              <h4 class="font-oxanium font-bold text-white text-base">Intelligent Continuity &amp; Registry Sync</h4>
+              <p class="text-xs text-slate-300 mt-1">Adicionado Continuity Guard com checkpoint antes de exaustão de
+                quota, padronização de 17 skills no registry oficial e integração de telemetria ao vivo via GitLab API.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs font-bold text-slate-400">v1.0.0 · 01/10/2026</span>
+                <span class="font-mono text-[10px] text-slate-400 border border-slate-700 px-2 py-0.5 rounded">RELEASE
+                  BASE</span>
+              </div>
+              <h4 class="font-oxanium font-bold text-white text-base">Universo e Painel Integrados</h4>
+              <p class="text-xs text-slate-400 mt-1">Lançamento do instalador Windows, extensão do VS Code/Antigravity
+                com dashboard e validações de integridade por manifesto SHA-256.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 09: Começar -->
+        <div class="slide-pane hidden transition-opacity duration-300" id="comecar">
+          <div class="max-w-3xl mb-6 sm:mb-8">
+            <span class="font-mono text-xs uppercase tracking-wider text-brand-red font-bold">09 · COMEÇAR</span>
+            <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Instale o Painel.
+              Use o Universo.</h3>
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+              O pacote Windows instala a interface de controle, as skills e os componentes disponíveis, sem ativar
+              modelos pagos ou credenciais não autorizadas.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4 sm:p-5">
+              <span class="font-mono text-xs font-bold text-brand-cyan">01</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Baixe</h4>
+              <p class="text-xs text-slate-400 mt-2 mb-4 leading-relaxed">Use a release estável e confira o manifesto de
+                integridade SHA-256.</p>
+              <a class="inline-flex items-center gap-1.5 text-xs font-mono text-brand-blue hover:underline"
+                id="windows-download-link"
+                href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">
+                Pacote Windows v1.0.1 →
+              </a>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4 sm:p-5">
+              <span class="font-mono text-xs font-bold text-emerald-400">02</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Instale</h4>
+              <p class="text-xs text-slate-400 mt-2 mb-3 leading-relaxed">Execute o script seguro no PowerShell:</p>
+              <pre
+                class="bg-[#071017] p-2.5 rounded border border-[#162e3d] text-emerald-400 font-mono text-xs"><code>.\install.ps1</code></pre>
+            </div>
+            <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4 sm:p-5">
+              <span class="font-mono text-xs font-bold text-brand-red">03</span>
+              <h4 class="font-oxanium font-bold text-white text-base mt-1">Abra o Painel</h4>
+              <p class="text-xs text-slate-400 mt-2 mb-3 leading-relaxed">No VS Code ou Antigravity, execute:</p>
+              <pre
+                class="bg-[#071017] p-2.5 rounded border border-[#162e3d] text-cyan-300 font-mono text-[11px]"><code>Gamb Maestro: Abrir painel</code></pre>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a class="px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-oxanium font-bold text-xs tracking-wider uppercase transition-all shadow-glow-red active:scale-95"
+              href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">Baixar
+              pacote Windows</a>
+            <a class="px-8 py-2.5 rounded-lg bg-[#0b1620] border border-brand-border text-slate-300 hover:text-white font-mono text-xs active:scale-95"
+              id="skills-download-link"
+              href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-skills-1.0.1.zip">Baixar
+              skills</a>
+            <a class="px-8 py-2.5 rounded-lg bg-[#0b1620] border border-brand-border text-slate-300 hover:text-white font-mono text-xs active:scale-95"
+              id="vsix-download-link"
+              href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-vscode-1.0.1.vsix">Baixar
+              Painel VSIX</a>
+          </div>
+        </div>
+
+        <!-- Micro-hint inferior de navegação móvel e desktop -->
+        <div
+          class="mt-6 sm:mt-8 pt-4 border-t border-[#162e3d] text-center font-mono text-[10px] sm:text-[11px] text-slate-400">
+          Navegue pelas setas do teclado (← / →), deslize na tela (swipe) ou clique nos tópicos do índice.
         </div>
       </div>
-      <p class="deck-help">Role sobre a apresentação, use as setas ou selecione um item do índice. Em telas menores, os capítulos seguem verticalmente.</p>
     </section>
+    <!-- END: PresentationCarousel -->
 
-    <section class="activity" aria-labelledby="activity-title">
-      <div class="section-heading"><div><p class="eyebrow">Atividade recente</p><h2 id="activity-title">O que está acontecendo agora</h2></div><p>Commits e estado da pipeline são consultados diretamente na API pública do GitLab. Se a API estiver indisponível, a apresentação continua usando o snapshot produzido pela pipeline.</p></div>
-      <ol class="commit-list" id="commit-list"><li>Consultando atividade do repositório...</li></ol>
+    <!-- BEGIN: RecentActivityFeed -->
+    <section class="max-w-7xl mx-auto px-8 sm:px-0 mb-20 sm:mb-24" data-purpose="activity-feed">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 sm:mb-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald-400 font-bold block mb-1">ATIVIDADE
+            RECENTE</span>
+          <h2 class="font-oxanium font-bold text-2xl sm:text-3xl text-white">O que está acontecendo agora</h2>
+        </div>
+        <p class="text-slate-400 text-xs font-mono max-w-md">
+          Commits e estado da pipeline consultados diretamente no repositório do GitLab.
+        </p>
+      </div>
+
+      <div
+        class="rounded-xl border border-brand-border bg-[#071017] overflow-hidden divide-y divide-[#162e3d] shadow-lg"
+        id="commit-list">
+        <div
+          class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
+          <div class="flex items-center gap-3">
+            <span
+              class="font-mono text-xs text-[#5ca8ff] bg-[#0b1620] border border-[#162e3d] px-2.5 py-1 rounded">ba68ab1f</span>
+            <span class="font-mono text-xs sm:text-sm text-slate-200">inclusão skills perdidas para analise</span>
+          </div>
+          <span class="font-mono text-[10px] sm:text-[11px] text-slate-400">04/10/2026, 14:55</span>
+        </div>
+        <div
+          class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
+          <div class="flex items-center gap-3">
+            <span
+              class="font-mono text-xs text-[#5ca8ff] bg-[#0b1620] border border-[#162e3d] px-2.5 py-1 rounded">2dfe459c</span>
+            <span class="font-mono text-xs sm:text-sm text-slate-200">modif tema dashboradr</span>
+          </div>
+          <span class="font-mono text-[10px] sm:text-[11px] text-slate-400">02/10/2026, 10:55</span>
+        </div>
+        <div
+          class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
+          <div class="flex items-center gap-3">
+            <span
+              class="font-mono text-xs text-[#5ca8ff] bg-[#0b1620] border border-[#162e3d] px-2.5 py-1 rounded">6f6c3f29</span>
+            <span class="font-mono text-xs sm:text-sm text-slate-200">Editar styles.css</span>
+          </div>
+          <span class="font-mono text-[10px] sm:text-[11px] text-slate-400">02/10/2026, 01:14</span>
+        </div>
+        <div
+          class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
+          <div class="flex items-center gap-3">
+            <span
+              class="font-mono text-xs text-[#5ca8ff] bg-[#0b1620] border border-[#162e3d] px-2.5 py-1 rounded">9d9d633f</span>
+            <span class="font-mono text-xs sm:text-sm text-slate-200">feat: publish live Gamb Maestro universe
+              presentation</span>
+          </div>
+          <span class="font-mono text-[10px] sm:text-[11px] text-slate-400">01/10/2026, 13:02</span>
+        </div>
+        <div
+          class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
+          <div class="flex items-center gap-3">
+            <span
+              class="font-mono text-xs text-[#5ca8ff] bg-[#0b1620] border border-[#162e3d] px-2.5 py-1 rounded">e5f34e42</span>
+            <span class="font-mono text-xs sm:text-sm text-slate-200">Editar GUIA.md - renomear painel</span>
+          </div>
+          <span class="font-mono text-[10px] sm:text-[11px] text-slate-400">30/09/2026, 18:19</span>
+        </div>
+      </div>
     </section>
+    <!-- END: RecentActivityFeed -->
   </main>
+  <!-- END: MainContent -->
 
-  <footer class="footer">
-    <div><b>Universo Gamb Maestro</b><span>v<span data-bind="ecosystem-version">1.0.0</span></span></div>
-    <p>Painel Gamb Maestro v<span data-bind="panel-version">1.0.0</span> · Windows primeiro · sem telemetria própria</p>
-    <p>Dados atualizados pela pipeline e pela API pública do GitLab.</p>
+  <!-- BEGIN: MainFooter -->
+  <footer class="border-t border-brand-border bg-[#071017] px-8 sm:px-0 text-center py-8 sm:py-10"
+    data-purpose="technical-footer">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <div class="font-oxanium text-sm font-bold tracking-wider text-slate-300">
+        UNIVERSO GAMB MAESTRO <span class="text-brand-red">v1.0.1</span>
+      </div>
+      <p class="font-mono text-xs text-slate-400">
+        Painel Gamb Maestro v1.0.1 · Runtime VS Code / Antigravity · Sem telemetria própria
+      </p>
+      <p class="font-mono text-[10px] sm:text-[11px] text-slate-400">
+        Dados atualizados pela pipeline automatizada e pela API pública do GitLab.
+      </p>
+    </div>
   </footer>
+  <!-- END: MainFooter -->
+
+  <!-- BEGIN: InteractiveScripts -->
+  <script data-purpose="carousel-controller">
+    document.addEventListener('DOMContentLoaded', () => {
+      const slideNum = document.getElementById('current-slide-num');
+      const buttons = document.querySelectorAll('.chapter-btn');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+      const slidePanes = document.querySelectorAll('.slide-pane');
+      const presentationDeck = document.getElementById('presentation-deck');
+      let currentIdx = 0;
+      const totalSlides = slidePanes.length;
+
+      function updateActiveSlide(index) {
+        currentIdx = Math.max(0, Math.min(index, totalSlides - 1));
+        slideNum.textContent = String(currentIdx + 1).padStart(2, '0');
+
+        slidePanes.forEach((pane, i) => {
+          if (i === currentIdx) {
+            pane.classList.remove('hidden');
+            pane.classList.add('block');
+          } else {
+            pane.classList.add('hidden');
+            pane.classList.remove('block');
+          }
+        });
+
+        buttons.forEach((btn, i) => {
+          if (i === currentIdx) {
+            btn.className = 'chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-brand-red border-brand-red text-white shadow-sm flex-shrink-0 transition-all';
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          } else {
+            btn.className = 'chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0';
+          }
+        });
+
+        prevBtn.disabled = currentIdx === 0;
+        nextBtn.disabled = currentIdx === totalSlides - 1;
+      }
+
+      buttons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => updateActiveSlide(idx));
+      });
+
+      prevBtn.addEventListener('click', () => updateActiveSlide(currentIdx - 1));
+      nextBtn.addEventListener('click', () => updateActiveSlide(currentIdx + 1));
+
+      // Navegação por teclado (Setas Esquerda e Direita)
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          updateActiveSlide(currentIdx - 1);
+        } else if (e.key === 'ArrowRight') {
+          updateActiveSlide(currentIdx + 1);
+        }
+      });
+
+      // Suporte a Swipe Touch para Mobile
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      presentationDeck.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      presentationDeck.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diffX = touchEndX - touchStartX;
+        if (Math.abs(diffX) > 40) {
+          if (diffX < 0) {
+            updateActiveSlide(currentIdx + 1); // Swipe esquerda -> próximo
+          } else {
+            updateActiveSlide(currentIdx - 1); // Swipe direita -> anterior
+          }
+        }
+      }, { passive: true });
+
+      // Hidratação opcional com dados do snapshot local se existirem
+      async function tryHydrateSnapshot() {
+        try {
+          const res = await fetch('./data/project.json?t=' + Date.now());
+          if (!res.ok) return;
+          const data = await res.json();
+          const version = data.channel?.version || data.definitions?.universe?.version || '1.0.1';
+          const panelVer = data.definitions?.panel?.version || version;
+          document.querySelectorAll('[data-bind="ecosystem-version"]').forEach(el => el.textContent = version);
+          document.querySelectorAll('[data-bind="panel-version"]').forEach(el => el.textContent = 'v' + panelVer);
+          document.querySelectorAll('[data-bind="skills-total"]').forEach(el => el.textContent = String(data.registry?.total || 17));
+          if (data.generatedAt) {
+            const dt = new Date(data.generatedAt);
+            const formatted = dt.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+            const upd = document.getElementById('live-updated');
+            if (upd) upd.textContent = formatted;
+          }
+        } catch (e) {
+          // Mantém valores estáveis pré-renderizados
+        }
+      }
+      tryHydrateSnapshot();
+    });
+  </script>
+  <!-- END: InteractiveScripts -->
 </body>
+
 </html>

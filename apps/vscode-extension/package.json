@@ -3,11 +3,11 @@
   "publisher": "gamberine",
   "displayName": "Painel Gamb Maestro",
   "description": "Dashboard de controle e configuração do Universo Gamb Maestro.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0.git"
+    "url": "https://gitlab.com/gamberine/gamb-maestro.git"
   },
   "type": "module",
   "main": "./dist/extension.cjs",
@@ -51,11 +51,11 @@
         "gambMaestro.allowPaidFallback": {
           "type": "boolean",
           "default": false,
-          "description": "Compatibilidade legada. A versão 1.0.0 exige consentimento explícito por tarefa e não faz fallback pago."
+          "description": "Compatibilidade legada. A versão 1.0.1 exige autorização única por contrato de execução e não faz fallback pago."
         },
         "gambMaestro.releaseUrl": {
           "type": "string",
-          "default": "https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0/-/releases",
+          "default": "https://gitlab.com/gamberine/gamb-maestro/-/releases",
           "description": "Página oficial de releases do Gamb Maestro."
         },
         "gambMaestro.projectId": {
@@ -70,15 +70,15 @@
   "scripts": {
     "check": "tsc --noEmit -p tsconfig.json",
     "build": "node esbuild.mjs",
-    "package": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Force ../../outputs | Out-Null; npx @vscode/vsce package --no-git-tag-version --no-dependencies --out ../../outputs/gamb-maestro-vscode-1.0.0.vsix\"",
+    "package": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Force ../../outputs | Out-Null; npx @vscode/vsce package --no-git-tag-version --no-dependencies --out ../../outputs/gamb-maestro-vscode-$($env:npm_package_version).vsix\"",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@gamb-maestro/core": "1.0.0"
+    "@gamb-maestro/core": "1.0.1"
   },
   "files": [
     "dist/extension.cjs",
-    "GUIA-1.0.0.md",
+    "GUIA-1.0.1.md",
     "LICENSE.md",
     "resources/maestro.svg"
   ]
