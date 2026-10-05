@@ -2,7 +2,7 @@ document.documentElement.classList.add('js');
 
 const PROJECT_ID = 87031464;
 const API_BASE = `https://gitlab.com/api/v4/projects/${PROJECT_ID}`;
-const FALLBACK_REPOSITORY = 'https://gitlab.com/gamberine/gamb-maestro-gitlab-1.0.0';
+const FALLBACK_REPOSITORY = 'https://gitlab.com/gamberine/gamb-maestro';
 const formatter = new Intl.DateTimeFormat('pt-BR', {dateStyle: 'short', timeStyle: 'short'});
 const shortDate = new Intl.DateTimeFormat('pt-BR', {dateStyle: 'medium'});
 const $ = (selector, context = document) => context.querySelector(selector);
