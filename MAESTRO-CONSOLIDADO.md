@@ -25,11 +25,11 @@ Codex conduz, sem workers, chamadas pagas, troca de contas ou recorrência. O ch
 | CSS e FTP/autosave | Regra explícita de cascata, prova visual e ausência de upload implícito | Workspace Guard revisado | Não foi inventado gate global de escrita/FTP |
 | Observabilidade mínima | Skill e proveniência incorporadas do worktree 3fb6 | Auditoria dos 11 repositórios preservada | Sem credenciais, prompts, endpoints internos ou rotação de identidade |
 | Núcleo e painel | Fundação de continuidade e controles existentes preservados | Checks, 68 testes aprovados e um opt-in ignorado | Painel não inicia sozinho ciclo externo de modelos |
-| Lançamento automatizado | Comando/tag, CI bloqueante, build único, upload verificável e release | Publicador testado contra servidor local, dry-run e conteúdo adulterado | Pipeline remoto e tags protegidas dependem de configuração comprovada |
+| Lançamento automatizado | Comando/tag, CI bloqueante, build único, upload verificável e release | Publicador testado localmente; validação e build aprovados no pipeline 15 | Pipeline remoto 15 aprovado; release permanente depende de tag protegida |
 | GitLab oficial | Base alinhada a 52579c6, sem diferenças de árvore contra a base inicial | ls-remote e comparação de árvores | Só v1.0.0 pública na verificação atual |
 | Marketplace | Job opcional usa o VSIX já construído e exige configuração | Script e documentação oficial | Posse do publisher e autenticação não comprovadas |
 | Antigravity: loja | Compatibilidade do VSIX comprovada em perfil isolado | Instalação CLI oficial e host | Canal oficial de loja não confirmado; não presumir Open VSX |
-| Drive complementar | Pasta #Gamb-Maestro localizada sob projetos-drive | Metadados do conector | Sem alterar permissões; readback de uploads é gate separado |
+| Drive complementar | Pasta #Gamb-Maestro localizada sob projetos-drive | Metadados do conector | Quatro arquivos enviados e metadados conferidos; permissões preservadas |
 | Meta 2 | Arquitetura preservada em documento específico | docs/META-2-EXECUCAO-REMOTA-ENTRE-DISPOSITIVOS.md | Fora da implementação até arquitetura, identidade, infraestrutura e piloto aprovados |
 
 ## Fontes e preservação
@@ -43,3 +43,5 @@ Trabalho pendente do worktree 3fb6 foi incorporado seletivamente: observabilidad
 Pacotes: outputs/gamb-maestro-1.1.0-windows.zip, outputs/gamb-maestro-skills-1.1.0.zip, outputs/gamb-maestro-vscode-1.1.0.vsix e outputs/MANIFEST-SHA256.txt. Publicação: docs/PUBLICACAO.md. Provas e limites: docs/VALIDACAO-1.1.0.md.
 
 A autorização de código e entrega não aceita acordos legais nem configura novas identidades em nome do titular. Não declarar release ou loja concluída pelo resultado de testes locais. Não publicar a cada salvamento. Não foi criada automação recorrente do Codex.
+
+Resultado externo final: [registro de entrega](docs/ENTREGA-MARCO-01.11.2026.md). Pacotes são snapshots do build validado; o registro de entrega acrescenta os resultados externos posteriores.
