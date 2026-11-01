@@ -44,3 +44,5 @@ assert(html.includes('dois cliques'), 'Simplified installation instructions are 
 assert(html.includes('data.downloads?.primary?.url'), 'The active inline controller must hydrate the primary download.');
 
 console.log(`Pages checks passed for Gamb Maestro ${channel.version}.`);
+
+assert(html.match(/data-download="primary" download/g)?.length >= 4, "Same-origin installers must download instead of opening as text.");
