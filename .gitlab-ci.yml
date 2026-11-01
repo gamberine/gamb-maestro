@@ -20,6 +20,7 @@ build:
     - npm run build
     - node scripts/package-vsix.mjs
     - node scripts/package-distribution.mjs
+    - node scripts/package-one-click.mjs
     - node scripts/check-release.mjs --artifacts
     - node scripts/publish-release.mjs --dry-run
   artifacts:

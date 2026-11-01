@@ -17,3 +17,9 @@
 Documento canônico: [MAESTRO-CONSOLIDADO.md](../MAESTRO-CONSOLIDADO.md).
 
 Entrega externa: [registro](ENTREGA-MARCO-01.11.2026.md).
+
+## Unidade: instalador unico, revisao 2
+
+Pedido autorizado: arquivo de entrada unico para instalar e limpar versoes anteriores do Maestro, skills e extensao, nos dois editores. Escopo global do usuario atual, sem outros usuarios, projetos ou providers. Implementacao: scripts/install-global.ps1 e scripts/package-one-click.mjs. Testes em perfis isolados, sem modificar perfis reais. Estados externos da release e Marketplace permanecem separados.
+
+Aceite do instalador unico: PowerShell 5.1, atualizacao real dos dois CLIs em perfis isolados, perfil nomeado, preservacao de terceiros, limpeza, reinstalacao e rollback aprovados. Bootstrap do CMD com hash e extracao testados; perfis reais nao foram alterados. Ver docs/INSTALADOR-UNICO.md.
