@@ -1,3 +1,4 @@
+import {registerEditorInspection} from './editor-inspection.js';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import * as fs from 'node:fs';
@@ -95,7 +96,7 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
     this.feedback = undefined;
     try {
       if (type === 'refresh') return void await this.render();
-      if (type === 'open-docs') return void await vscode.commands.executeCommand('vscode.open', vscode.Uri.joinPath(this.context.extensionUri, 'GUIA-1.0.1.md'));
+      if (type === 'open-docs') return void await vscode.commands.executeCommand('vscode.open', vscode.Uri.joinPath(this.context.extensionUri, 'GUIA-1.1.0.md'));
       if (type === 'open-releases') return void await vscode.env.openExternal(vscode.Uri.parse(vscode.workspace.getConfiguration('gambMaestro').get('releaseUrl', 'https://gitlab.com/gamberine/gamb-maestro/-/releases')));
       if (type === 'open-settings') return void await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:gamberine.gamb-maestro-vscode');
       if (type === 'open-command-palette') return void await vscode.commands.executeCommand('workbench.action.showCommands');
@@ -127,7 +128,7 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
         await this.contextStore.saveCapsule({schemaVersion: '1.0.1', capsuleId, taskId, projectId: this.projectId, sequence: 1, objective, acceptanceCriteria: [], activeConstraints: ['Sem gasto pago sem autorização', 'Sem alteração fora do escopo aprovado'], decisions: [], completedSteps: [], pendingSteps: ['Revisar escopo, orçamento e sucessão antes do ciclo delegado'], nextAction: 'Revisar o contrato de execução no Painel Gamb Maestro.', files: [], validations: [], blockers: [], errorKnowledgeRefs: [], providerLineage: [officialConductor], estimatedTokens: 0, invalidationKeys: [], createdAt: now});
         await this.store.saveTask({schemaVersion: '1.0.1', id: taskId, projectId: this.projectId, objective, conductor: officialConductor, officialConductor, activeConductor: officialConductor, conductorEpoch: 0, conductorPolicyRevision: policyRevision, continuityRequired: true, contextCapsuleId: capsuleId, conductorOrder: order, approvedConductors: [...order], authorizedProviders: provider === 'none' ? [] : [provider], allowPaidProviders: false, provider: provider === 'none' ? undefined : provider, status: 'ready', startedAt: now, updatedAt: now, completedSteps: [], pendingSteps: ['Revisar escopo, orçamento e sucessão antes do ciclo delegado'], filesModified: [], resumeInstruction: 'Revisar a tarefa no Painel Gamb Maestro.'});
         await this.taskSync.reconcile();
-        this.feedback = {kind: 'success', message: 'Ponto de continuidade 1.0.1 criado. Nenhum provedor foi executado.'};
+        this.feedback = {kind: 'success', message: 'Ponto de continuidade 1.1.0 criado. Nenhum provedor foi executado.'};
       } else if (type === 'pause-task' || type === 'resume-task') {
         const id = safeString(payload.taskId, 100); if (!id) throw new Error('Tarefa inválida.'); const task = await this.store.getTask(id); if (!task) throw new Error('Tarefa não encontrada.');
         const next: TaskOperationalStatus = type === 'pause-task' ? 'paused' : 'ready'; await this.store.saveTask({...task, status: next, updatedAt: new Date().toISOString()});
@@ -145,6 +146,7 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
 }
 
 export function activate(context: vscode.ExtensionContext): void {
+  registerEditorInspection(context);
   const store = new FileCheckpointStore(path.join(context.globalStorageUri.fsPath, 'checkpoints'));
   const contextStore = new FileContextStateStore(path.join(context.globalStorageUri.fsPath, 'context-state'));
   const projectId = vscode.workspace.getConfiguration('gambMaestro').get<string>('projectId')?.trim()
@@ -153,7 +155,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const taskSync = new TaskSyncService(context.globalState, store, projectId);
   taskSync.register();
   const controller = new MaestroDashboardController(context, store, contextStore, taskSync, projectId);
-  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 10); status.text = '$(server-process) Painel Maestro 1.0'; status.tooltip = 'Abrir o Painel Gamb Maestro para controlar e configurar o Universo Gamb Maestro.'; status.command = 'gambMaestro.openDashboard'; status.show();
+  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 10); status.text = '$(server-process) Painel Maestro 1.1'; status.tooltip = 'Abrir o Painel Gamb Maestro para controlar e configurar o Universo Gamb Maestro.'; status.command = 'gambMaestro.openDashboard'; status.show();
   context.subscriptions.push(status, vscode.window.registerWebviewViewProvider('gambMaestro.dashboardView', controller), vscode.window.onDidChangeWindowState(({focused}) => { if (focused) void taskSync.reconcile(); }), vscode.commands.registerCommand('gambMaestro.openDashboard', () => controller.openPanel()), vscode.commands.registerCommand('gambMaestro.configureProvider', async () => { const selected = await vscode.window.showQuickPick(INITIAL_PROVIDER_CATALOG.filter((p) => p.requirements?.some((r) => /chave/i.test(r))).map((p) => ({label: p.label, id: p.id}))); if (!selected) return; const value = await vscode.window.showInputBox({title: `Configurar ${selected.label}`, password: true, ignoreFocusOut: true}); if (value) await context.secrets.store(secretKey(selected.id), value.trim()); }));
 }
 export function deactivate(): void {}

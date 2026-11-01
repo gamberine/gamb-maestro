@@ -14,33 +14,55 @@ $version = [string]$registry.version
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Versao invalida no registry: $version" }
 $destination = Join-Path $TargetCodexHome "skills"
 New-Item -ItemType Directory -Force -Path $destination | Out-Null
-$stamp = Get-Date -Format "yyyyMMddHHmmss"
-$installed = @()
+# Validate every source and destination before changing the profile.
 foreach ($skill in $registry.skills) {
-  $source = Join-Path $skillsSource $skill.name
-  if (!(Test-Path -LiteralPath $source)) { continue }
+  $folder = if ($skill.PSObject.Properties['path']) { [string]$skill.path } else { [string]$skill.name }
+  if ([string]$skill.name -notmatch '^gamb-[a-z0-9-]+$' -or $folder -notmatch '^\.?gamb-[a-z0-9-]+$') { throw 'Nome de skill invalido.' }
+  if (!(Test-Path -LiteralPath (Join-Path $skillsSource "$folder/SKILL.md"))) { throw "Skill ausente: $folder" }
+}
+Import-Module (Join-Path $PSScriptRoot 'GambMaestro.Update.psm1') -Force
+$stateFile = Join-Path $StateRoot 'install.json'
+$priorState = if (Test-Path -LiteralPath $stateFile) { Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json } else { [pscustomobject]@{} }
+if ($priorState.PSObject.Properties['version'] -and [version]$priorState.version -gt [version]$version) { throw 'Rebaixamento bloqueado. Use rollback explicito.' }
+$backupRoot = Join-Path $StateRoot "backups/$((Get-Date).ToString('yyyyMMddHHmmssfff'))"
+$entries = @(Backup-GambPath -Target $stateFile -BackupRoot $backupRoot -Name 'state/install.json')
+$installed = @()
+try {
+foreach ($skill in $registry.skills) {
+  $folder = if ($skill.PSObject.Properties['path']) { [string]$skill.path } else { [string]$skill.name }
+  $source = Join-Path $skillsSource $folder
   $target = Join-Path $destination $skill.name
-  if (Test-Path -LiteralPath $target) {
-    Copy-Item -LiteralPath $target -Destination "$target.backup-$stamp" -Recurse -Force
-    Remove-Item -LiteralPath $target -Recurse -Force
-  }
-  New-Item -ItemType Directory -Force -Path $target | Out-Null
-  Copy-Item -Path (Join-Path $source "*") -Destination $target -Recurse -Force
+  if (![IO.Path]::GetFullPath($target).StartsWith([IO.Path]::GetFullPath($destination) + [IO.Path]::DirectorySeparatorChar)) { throw 'Destino fora do perfil.' }
+  $entries += Backup-GambPath -Target $target -BackupRoot $backupRoot -Name "skills/$($skill.name)"
+  if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
+  Copy-Item -LiteralPath $source -Destination $target -Recurse -Force
   $installed += $skill.name
 }
 $vsixInstalled = $false
 if (!$SkipVsix) {
   $vsix = Get-ChildItem -LiteralPath $PackageRoot -Filter "gamb-maestro-vscode-$version.vsix" -File | Select-Object -First 1
   $code = Get-Command code -ErrorAction SilentlyContinue
+  if (!$vsix -or !$code) { throw "VSIX ou comando code indisponivel. Use -SkipVsix para instalar somente skills." }
   if ($vsix -and $code) { & $code.Source --install-extension $vsix.FullName --force; if ($LASTEXITCODE -ne 0) { throw "Falha ao instalar VSIX." }; $vsixInstalled = $true }
 }
 $stateDir = $StateRoot
 New-Item -ItemType Directory -Force -Path $stateDir | Out-Null
+foreach ($managed in @('check-update.ps1','update.ps1','GambMaestro.Update.psm1')) {
+  $entries += Backup-GambPath -Target (Join-Path $StateRoot $managed) -BackupRoot $backupRoot -Name "state/$managed"
+}
 $checker = Join-Path $PackageRoot "scripts\check-gamb-maestro-update.ps1"
 if (Test-Path -LiteralPath $checker) { Copy-Item -LiteralPath $checker -Destination (Join-Path $stateDir "check-update.ps1") -Force }
 $updater = Join-Path $PackageRoot "scripts\update-gamb-maestro.ps1"
 $module = Join-Path $PackageRoot "scripts\GambMaestro.Update.psm1"
 if (Test-Path -LiteralPath $updater) { Copy-Item -LiteralPath $updater -Destination (Join-Path $stateDir "update.ps1") -Force }
 if (Test-Path -LiteralPath $module) { Copy-Item -LiteralPath $module -Destination (Join-Path $stateDir "GambMaestro.Update.psm1") -Force }
-[ordered]@{ecosystem="gamb-maestro";version=$version;components=[ordered]@{windows=$version;skills=$version;vsix=$(if ($vsixInstalled) { $version } else { "not-installed" })};installedAt=(Get-Date).ToString("o");releasePage="https://gitlab.com/gamberine/gamb-maestro/-/releases";codexHome=$TargetCodexHome;skills=$installed;vsixInstalled=$vsixInstalled} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $stateDir "install.json") -Encoding UTF8
+$values = [ordered]@{ecosystem='gamb-maestro';version=$version;components=[ordered]@{windows=$version;skills=$version;vsix=$(if ($vsixInstalled) { $version } elseif ($priorState.PSObject.Properties['components'] -and $priorState.components.PSObject.Properties['vsix']) { $priorState.components.vsix } else { 'not-installed' })};installedAt=(Get-Date).ToString('o');releasePage='https://gitlab.com/gamberine/gamb-maestro/-/releases';codexHome=$TargetCodexHome;skills=$installed;vsixInstalled=$vsixInstalled}
+foreach ($key in $values.Keys) { $priorState | Add-Member -NotePropertyName $key -NotePropertyValue $values[$key] -Force }
+Save-GambJsonAtomic -Path $stateFile -Value $priorState
+Save-GambJsonAtomic -Path (Join-Path $backupRoot 'rollback.json') -Value ([ordered]@{entries=$entries})
+} catch {
+  Save-GambJsonAtomic -Path (Join-Path $backupRoot 'rollback.json') -Value ([ordered]@{entries=$entries})
+  Restore-GambBackup -BackupRoot $backupRoot
+  throw
+}
 Write-Host "[GAMB-MAESTRO] Instalacao $version concluida. Skills: $($installed.Count). VSIX: $vsixInstalled"

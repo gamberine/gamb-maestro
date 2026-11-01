@@ -86,7 +86,7 @@
     {
       "version": "1.0.1",
       "date": "2026-10-04",
-      "status": "current",
+      "status": "historical",
       "title": "Continuidade inteligente e contexto controlado",
       "summary": "O Universo Gamb Maestro ganhou uma base local verificável para retomar tarefas com contexto reduzido, transferir a condução com autoridade cercada e evitar aprovações repetidas dentro do contrato autorizado.",
       "added": [
@@ -101,6 +101,22 @@
         "Releitura integral da conversa como padrão de retomada",
         "Aprovação repetida para cada transferência já autorizada",
         "Rótulos de interface sem tradução técnica"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-01",
+      "title": "Marco 01.11.2026",
+      "summary": "Distribuição integrada em validação local.",
+      "status": "current",
+      "added": [
+        "Distribuição integrada com 22 skills",
+        "Inspeção de buffer no host",
+        "Release por tag protegida"
+      ],
+      "removed": [
+        "Versão fixa no lançamento",
+        "Pesquisa duplicada no pacote instalável"
       ]
     }
   ]

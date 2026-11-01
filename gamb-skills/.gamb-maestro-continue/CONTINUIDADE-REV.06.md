@@ -1,3 +1,5 @@
+> Plano histórico preservado por proveniência, fora da distribuição ativa. Não execute sua fila automaticamente. Use SKILL.md e o estado atual do projeto.
+
 # Gamb Maestro: plano de continuidade REV.06
 
 Preparado em 2026-09-05. Esta entrega prepara o processo; não implementa o executor nem conecta providers.

@@ -50,7 +50,7 @@ Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute
 
 ## Continuity
 
-Se consumo confiável >5%, siga.
+Se reserva restante confiável >5%, siga.
 Se <=5% e >2%, gere checkpoint + plano restante e decida CONTINUE ou ROUTE.
 Se <=2%, RESERVE MODE: apenas checkpoint, relatório, handoff e routing.
 
@@ -62,3 +62,7 @@ Prefixe atualizações pelo módulo responsável, por exemplo:
 `[GAMB-MAESTRO]`, `[GAMB-WORKSPACE-GUARD]`, `[GAMB-ADMIN-OPS]`.
 
 Feche com: resultado, evidência, arquivos/artefatos, bloqueios e próximo passo único.
+
+Cota do provider e contexto da sessão são medições distintas. Os limites de 5% e 2% se referem à reserva restante da respectiva fonte. Sem medição disponível, declare desconhecido, reduza a unidade e não prometa garantia.
+
+Hierarquia e checkpoint: [contrato operacional compartilhado](references/operational-contract.md).

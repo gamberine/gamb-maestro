@@ -1,0 +1,13 @@
+import {execFileSync} from 'node:child_process';
+import {readFile} from 'node:fs/promises';
+const {version} = JSON.parse(await readFile('package.json', 'utf8'));
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Versão inválida.');
+const git = (...args) => execFileSync('git', args, {encoding: 'utf8'}).trim();
+const status = git('status', '--porcelain', '--untracked-files=normal', '--', '.', ':!outputs');
+if (status) throw new Error('Commit necessário antes de criar tag. Nenhuma alteração foi enviada.');
+execFileSync(process.execPath, ['scripts/check-release.mjs'], {stdio: 'inherit'});
+const tag = `v${version}`;
+if (git('tag', '--list', tag)) throw new Error('Tag já existe; não será sobrescrita.');
+git('tag', '-a', tag, '-m', `Gamb Maestro ${version}`);
+if (process.argv.includes('--push')) git('push', 'origin', tag);
+console.log(`${tag} criada${process.argv.includes('--push') ? ' e enviada' : ' localmente'}. CI publica apenas tags protegidas; confira o pipeline.`);

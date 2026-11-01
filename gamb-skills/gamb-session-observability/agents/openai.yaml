@@ -1,0 +1,6 @@
+interface:
+  display_name: "Gamb Observabilidade de Sessões"
+  short_description: "Sessões e limites com dados mínimos"
+  default_prompt: "Use $gamb-session-observability para verificar sessões e limites por evidência mínima e segura."
+policy:
+  allow_implicit_invocation: true

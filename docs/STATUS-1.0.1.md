@@ -1,3 +1,5 @@
+> Registro histórico da versão 1.0.1. Estado atual: [STATUS.md](STATUS.md) e [consolidação](../MAESTRO-CONSOLIDADO.md).
+
 # Status do Gamb Maestro 1.0.1
 
 **Data:** 2026-10-04

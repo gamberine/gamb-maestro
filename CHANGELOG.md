@@ -1,3 +1,7 @@
+# 1.1.0 | Marco 01.11.2026
+
+Skills reconciliadas, observabilidade preservada, distribuição única e lançamento por tag protegida. Inspeção de buffer no host. Ver docs/RELEASE-1.1.0.md.
+
 # Changelog
 
 ## 1.0.1 - 2026-10-04

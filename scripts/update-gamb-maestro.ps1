@@ -2,7 +2,7 @@
 param(
   [ValidateSet('vsix','skills','windows')][string[]]$Component = @('vsix','skills','windows'),
   [string]$StateFile = (Join-Path $env:USERPROFILE '.gamb-maestro\install.json'),
-  [string]$ChannelUrl = 'https://gitlab.com/gamberine/gamb-maestro/-/raw/main/distribution/channel-stable.json',
+  [string]$ChannelUrl = 'https://gitlab.com/gamberine/gamb-maestro/-/releases/permalink/latest/downloads/channel-stable.json',
   [string]$ChannelFile,
   [string]$CodeCommand = 'code',
   [switch]$Approve,
@@ -33,6 +33,7 @@ if (-not $channel.manifest.url) { throw 'Canal sem URL do manifesto SHA-256.' }
 
 $state = Get-Content -LiteralPath $StateFile -Raw | ConvertFrom-Json
 if (-not $state.PSObject.Properties['components']) { $state | Add-Member -NotePropertyName components -NotePropertyValue ([pscustomobject]@{}) }
+if ([version]$channel.version -lt [version]$state.version) { throw 'Rebaixamento bloqueado. Use -RollbackLatest.' }
 $temporary = Join-Path ([IO.Path]::GetTempPath()) "gamb-maestro-update-$([Guid]::NewGuid().ToString('N'))"
 $backupRoot = Join-Path $backupBase (Get-Date -Format 'yyyyMMddHHmmssfff')
 New-Item -ItemType Directory -Force -Path $temporary,$backupRoot | Out-Null
@@ -59,6 +60,7 @@ try {
       $codexHome = if ($state.codexHome) { [string]$state.codexHome } elseif ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' }
       $skillsTarget = Join-Path $codexHome 'skills'
       foreach ($skill in $registry.skills) {
+        if ([string]$skill.name -notmatch '^gamb-[a-z0-9-]+$') { throw 'Nome de skill invalido no pacote.' }
         $source = Join-Path $expanded ([string]$skill.name)
         if (!(Test-Path -LiteralPath $source)) { throw "Skill ausente no pacote: $($skill.name)" }
         $target = Join-Path $skillsTarget ([string]$skill.name)
@@ -95,6 +97,9 @@ try {
       foreach ($item in @('scripts','distribution','INSTALL.md','README.md','SECURITY.md')) {
         $source = Join-Path $expanded $item
         if (Test-Path -LiteralPath $source) { Copy-Item -LiteralPath $source -Destination $runtimeTarget -Recurse -Force }
+      }
+      foreach ($managed in @('check-update.ps1','update.ps1','GambMaestro.Update.psm1')) {
+        $rollbackEntries += Backup-GambPath -Target (Join-Path $stateDir $managed) -BackupRoot $backupRoot -Name "state/$managed"
       }
       Copy-Item -LiteralPath (Join-Path $runtimeTarget 'scripts\check-gamb-maestro-update.ps1') -Destination (Join-Path $stateDir 'check-update.ps1') -Force
       Copy-Item -LiteralPath (Join-Path $runtimeTarget 'scripts\update-gamb-maestro.ps1') -Destination (Join-Path $stateDir 'update.ps1') -Force

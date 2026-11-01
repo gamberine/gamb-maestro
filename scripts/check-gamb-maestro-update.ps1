@@ -1,6 +1,6 @@
 param(
   [string]$StateFile = (Join-Path $env:USERPROFILE ".gamb-maestro\install.json"),
-  [string]$ChannelUrl = "https://gitlab.com/gamberine/gamb-maestro/-/raw/main/distribution/channel-stable.json",
+  [string]$ChannelUrl = "https://gitlab.com/gamberine/gamb-maestro/-/releases/permalink/latest/downloads/channel-stable.json",
   [string]$ChannelFile,
   [switch]$Quiet
 )

@@ -1,8 +1,8 @@
 {
   "ecosystem": "gamb-maestro",
-  "version": "1.0.1",
-  "revision": "PUBLIC-1.0.1",
-  "updated": "2026-10-04",
+  "version": "1.1.0",
+  "revision": "MARCO-01.11.2026",
+  "updated": "2026-11-01",
   "skills": [
     {
       "name": "gamb-maestro",
@@ -305,6 +305,69 @@
         "incremental-resume",
         "error-knowledge",
         "strategy-deduplication"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-session-observability",
+      "displayNamePtBr": "Gamb Observabilidade de Sessões",
+      "descriptionPtBr": "Observa sessões, limites e bloqueios por evidência local mínima, sem coletar credenciais ou conteúdo.",
+      "status": "experimental",
+      "version": "1.0.1",
+      "capabilities": [
+        "session-state",
+        "usage-evidence",
+        "bounded-watchers",
+        "fail-closed",
+        "data-minimization"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "external-pattern-audit"
+      }
+    },
+    {
+      "name": "gamb-maestro-entry",
+      "path": "gamb-maestro-entry",
+      "displayNamePtBr": "gamb-maestro-entry",
+      "descriptionPtBr": "Entrada e hierarquia do Maestro",
+      "status": "active",
+      "version": "1.1.0",
+      "capabilities": [
+        "orchestration"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-maestro-pilot",
+      "path": "gamb-maestro-pilot",
+      "displayNamePtBr": "gamb-maestro-pilot",
+      "descriptionPtBr": "Administração da unidade de trabalho",
+      "status": "active",
+      "version": "1.1.0",
+      "capabilities": [
+        "orchestration"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-maestro-continue",
+      "path": ".gamb-maestro-continue",
+      "displayNamePtBr": "gamb-maestro-continue",
+      "descriptionPtBr": "Continuidade do próprio Maestro",
+      "status": "active",
+      "version": "1.1.0",
+      "capabilities": [
+        "orchestration"
       ],
       "source": {
         "type": "maestro",

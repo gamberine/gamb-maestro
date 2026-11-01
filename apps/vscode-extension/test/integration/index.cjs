@@ -16,7 +16,22 @@ exports.run = async function run() {
     'Dashboard command was not registered by the extension',
   );
   assert.ok(commands.includes('gambMaestro.configureProvider'));
-  assert.equal(extension.packageJSON.version, '1.0.1');
+  assert.equal(extension.packageJSON.version, '1.1.0');
+  assert.ok(commands.includes('gambMaestro.inspectEditor'));
+  const document = await vscode.workspace.openTextDocument({content: 'conteudo preservado', language: 'plaintext'});
+  const edit = new vscode.WorkspaceEdit();
+  edit.insert(document.uri, new vscode.Position(0, 0), 'alteracao local ');
+  await vscode.workspace.applyEdit(edit);
+  const before = document.getText();
+  const inspection = await vscode.commands.executeCommand('gambMaestro.inspectEditor', document.uri.toString());
+  assert.equal(inspection.uri, document.uri.toString());
+  assert.equal(inspection.version, document.version);
+  assert.equal(inspection.isDirty, true);
+  assert.equal(inspection.state, 'blocked');
+  assert.equal(document.getText(), before);
+  assert.equal(document.isDirty, true);
+  const unknown = await vscode.commands.executeCommand('gambMaestro.inspectEditor', 'file:///not-open-in-this-host.txt');
+  assert.equal(unknown.state, 'unknown');
 
   const config = vscode.workspace.getConfiguration('gambMaestro');
   assert.equal(config.get('antigravityPriority'), true);

@@ -44,3 +44,8 @@ tokens*.json
 !.agents/memory/tech-decisions.md
 !.agents/memory/user-preferences.md
 !.agents/memory/feedback-history.md
+
+# Local agent toolkit never belongs to the distribution
+.agents/
+
+apps/vscode-extension/bundle/

@@ -1,6 +1,6 @@
 {
   "name": "gamb-maestro",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -15,14 +15,20 @@
     "check": "npm run check --workspaces --if-present && npm run check:pages",
     "check:pages": "node --check public/app.js && node --check scripts/build-pages-data.mjs && node scripts/check-pages.mjs",
     "test": "npm run test --workspaces --if-present",
-    "test:vscode-integration": "npm run build && node apps/vscode-extension/test/run-integration.cjs"
+    "test:vscode-integration": "npm run build && node apps/vscode-extension/test/run-integration.cjs",
+    "check:release": "node scripts/check-release.mjs",
+    "package:release": "npm run check && npm test && npm run check:release && npm run build && node scripts/package-vsix.mjs && node scripts/package-distribution.mjs && node scripts/check-release.mjs --artifacts",
+    "release:tag": "node scripts/release-tag.mjs",
+    "test:release": "node --test scripts/test-release-publisher.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.100.0",
     "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.0",
     "esbuild": "^0.28.2",
     "typescript": "^5.8.0",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.5",
+    "yazl": "^2.5.1"
   }
 }

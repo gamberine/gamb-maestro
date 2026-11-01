@@ -1,10 +1,10 @@
-# Instalação do Painel e do Universo Gamb Maestro 1.0.1
+# Instalação do Painel e do Universo Gamb Maestro 1.1.0
 
 O **Universo Gamb Maestro** é o ecossistema completo de skills, runtime, providers, guards, automações e qualidade. O **Painel Gamb Maestro** é a instalação dashboard no VS Code usada para controlar e configurar esse universo.
 
 ## Pacote inicial
 
-Baixe `gamb-maestro-1.0.1-windows.zip`, valide o arquivo `MANIFEST-SHA256.txt`, extraia e execute:
+Baixe `gamb-maestro-1.1.0-windows.zip`, valide o arquivo `MANIFEST-SHA256.txt`, extraia e execute:
 
 ```powershell
 .\install.ps1
@@ -45,3 +45,7 @@ Para restaurar manualmente o backup mais recente:
 ```powershell
 & "$env:USERPROFILE\.gamb-maestro\update.ps1" -RollbackLatest -Approve
 ```
+
+## Marco 01.11.2026
+
+O ZIP integrado contém painel e 22 skills. O VSIX contém skills passivas e não as instala globalmente. Publicação e automação: docs/PUBLICACAO.md. Instalação preserva propriedades locais do estado; rebaixamento exige rollback explícito.

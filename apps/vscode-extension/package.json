@@ -3,7 +3,7 @@
   "publisher": "gamberine",
   "displayName": "Painel Gamb Maestro",
   "description": "Dashboard de controle e configuração do Universo Gamb Maestro.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "repository": {
     "type": "git",
@@ -28,16 +28,28 @@
       {
         "command": "gambMaestro.configureProvider",
         "title": "Gamb Maestro: Configurar credencial de provider"
+      },
+      {
+        "command": "gambMaestro.inspectEditor",
+        "title": "Gamb Maestro: Inspecionar buffer antes de editar"
       }
     ],
     "viewsContainers": {
       "activitybar": [
-        {"id": "gambMaestro", "title": "Gamb Maestro", "icon": "resources/maestro.svg"}
+        {
+          "id": "gambMaestro",
+          "title": "Gamb Maestro",
+          "icon": "resources/maestro.svg"
+        }
       ]
     },
     "views": {
       "gambMaestro": [
-        {"type": "webview", "id": "gambMaestro.dashboardView", "name": "Painel Gamb Maestro"}
+        {
+          "type": "webview",
+          "id": "gambMaestro.dashboardView",
+          "name": "Painel Gamb Maestro"
+        }
       ]
     },
     "configuration": {
@@ -70,16 +82,18 @@
   "scripts": {
     "check": "tsc --noEmit -p tsconfig.json",
     "build": "node esbuild.mjs",
-    "package": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Force ../../outputs | Out-Null; npx @vscode/vsce package --no-git-tag-version --no-dependencies --out ../../outputs/gamb-maestro-vscode-$($env:npm_package_version).vsix\"",
+    "package": "node ../../scripts/package-vsix.mjs",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@gamb-maestro/core": "1.0.1"
+    "@gamb-maestro/core": "1.1.0"
   },
   "files": [
     "dist/extension.cjs",
-    "GUIA-1.0.1.md",
+    "GUIA-1.1.0.md",
     "LICENSE.md",
-    "resources/maestro.svg"
+    "resources/maestro.svg",
+    "bundle/**",
+    "README.md"
   ]
 }

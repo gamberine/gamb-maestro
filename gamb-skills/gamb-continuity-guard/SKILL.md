@@ -13,3 +13,5 @@ Nunca pare a missão por simples consumo; preserve a execução via checkpoint e
 Use a menor quota confiável entre janelas aplicáveis. Contexto de sessão é eixo separado. Se a quota não for verificável, marque `unknown` e não invente percentuais.
 
 O relatório deve registrar objetivo, estado, concluído, em andamento, pendente, arquivos, diffs, locks, validações, decisões, provider, fonte da medição, próxima ação e prompt de continuidade.
+
+Use o [contrato operacional compartilhado](../gamb-maestro/references/operational-contract.md) para hierarquia e checkpoint, sem duplicar o planejamento.
