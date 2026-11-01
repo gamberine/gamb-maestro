@@ -97,10 +97,14 @@ function applySnapshot(data) {
   $('#skills-experimental').textContent = String(data.registry?.byStatus?.experimental ?? 0);
   setLink('repository-link', data.project?.repository ?? FALLBACK_REPOSITORY);
   setLink('release-link', data.channel?.release_page);
-  setLink('download-link', data.channel?.components?.windows?.url);
-  setLink('windows-download-link', data.channel?.components?.windows?.url);
-  setLink('skills-download-link', data.channel?.components?.skills?.url);
-  setLink('vsix-download-link', data.channel?.components?.vsix?.url);
+  const primaryDownload = data.downloads?.primary?.url;
+  for (const element of $$('[data-download="primary"]')) {
+    if (typeof primaryDownload === 'string' && /^https:\/\//.test(primaryDownload)) element.href = primaryDownload;
+  }
+  setLink('setup-zip-link', data.downloads?.alternative?.url);
+  setLink('setup-manifest-link', data.downloads?.manifest?.url);
+  setLink('skills-download-link', data.downloads?.skills?.url ?? data.channel?.components?.skills?.url);
+  setLink('vsix-download-link', data.downloads?.vsix?.url ?? data.channel?.components?.vsix?.url);
   setLink('manual-link', `${data.project?.repository ?? FALLBACK_REPOSITORY}/-/blob/main/INSTALL.md`);
   renderSkills(data.registry);
   renderTimeline(data.timeline);

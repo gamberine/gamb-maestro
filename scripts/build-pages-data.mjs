@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {copyFileSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -11,6 +11,22 @@ const registry = readJson('gamb-skills/registry.json');
 const timeline = readJson('distribution/timeline.json');
 const packageManifest = readJson('package.json');
 const panelManifest = readJson('apps/vscode-extension/package.json');
+const downloadCatalog = readJson('distribution/downloads.json');
+const version = packageManifest.version;
+const pagesUrl = 'https://gamb-maestro-a99c98.gitlab.io/';
+const downloads = downloadCatalog.version === version ? downloadCatalog : {
+  version,
+  default_method: 'standalone-windows',
+  primary: {artifact: `Instalar-Gamb-Maestro-${version}.cmd`, url: `${pagesUrl}downloads/Instalar-Gamb-Maestro-${version}.cmd`},
+  alternative: {artifact: `gamb-maestro-${version}-instalacao-unica.zip`, url: `${pagesUrl}downloads/gamb-maestro-${version}-instalacao-unica.zip`},
+  manifest: {artifact: 'MANIFEST-INSTALADOR-SHA256.txt', url: `${pagesUrl}downloads/MANIFEST-INSTALADOR-SHA256.txt`},
+};
+if (process.argv.includes('--with-downloads')) {
+  mkdirSync(join(root, 'public/downloads'), {recursive: true});
+  for (const artifact of [`Instalar-Gamb-Maestro-${version}.cmd`, `gamb-maestro-${version}-instalacao-unica.zip`, 'MANIFEST-INSTALADOR-SHA256.txt']) {
+    copyFileSync(join(root, 'outputs', artifact), join(root, 'public/downloads', artifact));
+  }
+}
 
 let commit = process.env.CI_COMMIT_SHA ?? '';
 if (!commit) {
@@ -51,6 +67,7 @@ const data = {
     }
   },
   channel,
+  downloads,
   registry: {
     version: registry.version,
     revision: registry.revision,

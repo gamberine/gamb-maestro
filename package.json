@@ -17,11 +17,12 @@
     "test": "npm run test --workspaces --if-present",
     "test:vscode-integration": "npm run build && node apps/vscode-extension/test/run-integration.cjs",
     "check:release": "node scripts/check-release.mjs",
-    "package:release": "npm run check && npm test && npm run check:release && npm run build && node scripts/package-vsix.mjs && node scripts/package-distribution.mjs && node scripts/check-release.mjs --artifacts",
+    "package:release": "npm run check && npm test && npm run check:release && npm run build && node scripts/package-vsix.mjs && node scripts/package-distribution.mjs && node scripts/package-one-click.mjs && node scripts/check-release.mjs --artifacts",
     "release:tag": "node scripts/release-tag.mjs",
     "test:release": "node --test scripts/test-release-publisher.mjs",
     "package:setup": "node scripts/package-one-click.mjs",
-    "test:setup": "powershell.exe -NoProfile -File scripts/test-global-install.ps1"
+    "test:setup": "powershell.exe -NoProfile -File scripts/test-global-install.ps1",
+    "test:pages": "node --test scripts/test-pages-downloads.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

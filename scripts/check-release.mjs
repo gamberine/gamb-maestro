@@ -20,7 +20,7 @@ for (const skill of registry.skills) {
   if (!content.includes(`name: ${skill.name}`)) throw new Error(`Nome divergente: ${skill.name}`);
 }
 if (process.argv.includes('--artifacts')) {
-  for (const name of [`gamb-maestro-${version}-windows.zip`, `gamb-maestro-skills-${version}.zip`, `gamb-maestro-vscode-${version}.vsix`, 'MANIFEST-SHA256.txt']) {
+  for (const name of [`gamb-maestro-${version}-windows.zip`, `gamb-maestro-skills-${version}.zip`, `gamb-maestro-vscode-${version}.vsix`, 'MANIFEST-SHA256.txt', `Instalar-Gamb-Maestro-${version}.cmd`, `gamb-maestro-${version}-instalacao-unica.zip`, 'MANIFEST-INSTALADOR-SHA256.txt']) {
     if (!(await stat(path.join('outputs', name))).size) throw new Error(`Artefato vazio: ${name}`);
   }
 }

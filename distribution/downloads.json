@@ -1,0 +1,18 @@
+{
+  "version": "1.1.0",
+  "default_method": "standalone-windows",
+  "primary": {
+    "artifact": "Instalar-Gamb-Maestro-1.1.0.cmd",
+    "url": "https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view"
+  },
+  "alternative": {
+    "artifact": "gamb-maestro-1.1.0-instalacao-unica.zip",
+    "url": "https://drive.google.com/file/d/1MkOdmwgxuqROWEQkoCSLQe0eMX74anyh/view"
+  },
+  "manifest": {
+    "artifact": "MANIFEST-INSTALADOR-SHA256.txt",
+    "url": "https://drive.google.com/file/d/1_xE-VgXTGNVq5EGvFA0qdV6YRJtG-s9J/view"
+  },
+  "skills": {"url": "https://drive.google.com/file/d/1ByvuNIsKNGslc_Vhw69-zObJVy-Q9iug/view"},
+  "vsix": {"url": "https://drive.google.com/file/d/1p0Y9ZghtYt5sFYZQdSQhPie2kzms74V0/view"}
+}

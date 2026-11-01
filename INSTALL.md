@@ -2,7 +2,15 @@
 
 O **Universo Gamb Maestro** é o ecossistema completo de skills, runtime, providers, guards, automações e qualidade. O **Painel Gamb Maestro** é a instalação dashboard no VS Code usada para controlar e configurar esse universo.
 
-## Pacote inicial
+## Método principal: instalador único
+
+**[Baixar instalação completa](https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view)**
+
+Feche VS Code e Antigravity, baixe o CMD e execute com dois cliques. Ele instala extensão e 22 skills nos perfis globais do usuário atual, com limpeza das versões antigas gerenciadas. Não precisa extrair nem abrir o PowerShell manualmente. [Detalhes e limites](docs/INSTALADOR-UNICO.md).
+
+O arquivo único completo é o padrão das novas versões. As instruções abaixo descrevem alternativas avançadas e compatibilidade.
+
+## Pacote inicial alternativo
 
 Baixe `gamb-maestro-1.1.0-windows.zip`, valide o arquivo `MANIFEST-SHA256.txt`, extraia e execute:
 

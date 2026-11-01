@@ -1,8 +1,16 @@
+# Gamb Maestro: instalação completa simplificada
+
+**[Baixar o instalador único para Windows](https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view)**
+
+Feche VS Code e Antigravity, baixe o arquivo e abra com dois cliques. O instalador reúne extensão e skills, atualiza os perfis existentes do usuário atual e limpa versões antigas gerenciadas. Configurações e outros componentes são preservados.
+
+Este é o método principal de distribuição. Novas versões devem gerar o CMD completo, o ZIP alternativo e o manifesto próprio. O Pages e as releases priorizam esse formato. [Detalhes](docs/INSTALADOR-UNICO.md).
+
 ## Marco 01.11.2026, versão 1.1.0
 
 [Consolidação canônica](MAESTRO-CONSOLIDADO.md), [publicação por tag](docs/PUBLICACAO.md) e [notas da versão](docs/RELEASE-1.1.0.md).
 
-# Gamb Maestro 1.1.0
+## Gamb Maestro 1.1.0
 
 Este repositório público contém o runtime, a extensão VS Code, as skills Gamb distribuíveis e a documentação operacional. Ferramentas internas de desenvolvimento e materiais históricos não fazem parte da distribuição pública.
 
@@ -19,15 +27,12 @@ A apresentação viva do projeto reúne arquitetura, aplicações, vantagens, es
 
 ## Instalação no Windows
 
-1. Baixe `gamb-maestro-1.1.0-windows.zip` na página de Releases.
-2. Confira o SHA-256 publicado.
-3. Extraia o ZIP.
-4. Execute `install.ps1` no PowerShell.
-5. Abra o **Painel Gamb Maestro** no VS Code para controlar e configurar o Universo Gamb Maestro.
+1. Baixe o instalador único pelo botão principal da apresentação.
+2. Feche VS Code e Antigravity.
+3. Abra o arquivo CMD com dois cliques e aguarde a confirmação.
+4. Abra novamente seu editor e uma nova sessão do Codex/Antigravity.
 
-O pacote inicial instala as skills e, quando presente no pacote, a extensão VSIX. Nenhum modelo, provider, CLI ou API paga é instalado ou ativado automaticamente.
-
-Depois da instalação inicial, `~/.gamb-maestro/update.ps1` atualiza separadamente VSIX, skills ou runtime Windows diretamente de uma GitLab Release. O fluxo exige `-Approve`, valida SHA-256, mantém backup local e restaura automaticamente em caso de falha. Ele não depende de Git nem de uma pasta `.git`.
+O instalador completo reúne extensão e skills e limpa versões anteriores gerenciadas. ZIP, skills e VSIX avulsos são alternativas para uso específico. Não instala providers, modelos ou credenciais. Para atualizações completas, prefira sempre o instalador único da nova versão; o atualizador por componentes continua disponível para fluxos avançados compatíveis.
 
 ## Componentes
 
@@ -46,8 +51,6 @@ Requisitos: Node.js 22 ou superior, npm, Python 3 e PowerShell 7 recomendado.
 npm ci --ignore-scripts
 npm run check
 npm test
-npm run check:agents
-npm run test:antigravity
 npm run build
 ```
 

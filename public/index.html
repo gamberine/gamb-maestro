@@ -33,8 +33,8 @@
               pink: '#ff4089',
               blue: '#5ca8ff',
               green: '#10b981',
-              darkBg: '#050a0f',
-              surface: '#071017',
+              darkBg: '#2f455b',
+              surface: '#142335',
               surfaceAlt: '#0b1620',
               border: '#162e3d',
               borderLight: '#1f4157'
@@ -67,7 +67,7 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: #071017;
+      background: #142335;
     }
 
     ::-webkit-scrollbar-thumb {
@@ -141,7 +141,7 @@
 </head>
 
 <body
-  class="bg-[#050a0f] text-slate-200 font-saira selection:bg-brand-red selection:text-white antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+  class="bg-[#2f455b] text-slate-200 font-saira selection:bg-brand-red selection:text-white antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden">
 
   <!-- Retículo de Fundo Tático -->
   <div class="fixed inset-0 pointer-events-none z-0 opacity-20"
@@ -149,12 +149,12 @@
 
   <!-- BEGIN: MainHeader -->
   <header
-    class="sticky top-0 z-50 border-b border-brand-border bg-[#071017]/90 backdrop-blur-md px-8 sm:px-0 py-2.5 sm:py-3 transition-all duration-200">
+    class="sticky top-0 z-50 border-b border-brand-border bg-[#142335]/90 backdrop-blur-md px-8 sm:px-0 py-2.5 sm:py-3 transition-all duration-200">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
       <!-- Brand & Emblema GM -->
       <a class="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none" href="#">
         <div
-          class="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#071017] border border-brand-border flex items-center justify-center p-1.5 shadow-sm group-hover:border-brand-red/60 transition-colors flex-shrink-0">
+          class="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#142335] border border-brand-border flex items-center justify-center p-1.5 shadow-sm group-hover:border-brand-red/60 transition-colors flex-shrink-0">
           <svg class="w-full h-full" fill="none" viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="42" stroke="#162e3d" stroke-dasharray="4 4" stroke-width="2"></circle>
             <path
@@ -194,7 +194,7 @@
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
           <span class="text-[11px] sm:text-xs font-mono text-slate-300">GitLab <span class="hidden sm:inline">ao
-              vivo</span> <span class="text-emerald-400 font-semibold" data-bind="ecosystem-version">1.0.1</span></span>
+              vivo</span> <span class="text-emerald-400 font-semibold" data-bind="ecosystem-version">1.1.0</span></span>
         </div>
 
         <nav class="flex items-center gap-1.5 sm:gap-2 text-xs font-mono" data-purpose="header-navigation">
@@ -202,12 +202,11 @@
             id="repository-link" href="https://gitlab.com/gamberine/gamb-maestro" target="_blank"
             rel="noopener">Repositório</a>
           <a class="hidden sm:inline-block px-3 py-1.5 rounded text-slate-300 hover:text-white hover:bg-brand-surfaceAlt border border-transparent hover:border-brand-border transition-all"
-            id="release-link" href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1" target="_blank"
+            id="release-link" href="https://gitlab.com/gamberine/gamb-maestro/-/releases" target="_blank"
             rel="noopener">Release</a>
           <a class="max-[991px]:hidden px-3 sm:px-3.5 py-1 sm:py-1.5 rounded bg-brand-red/10 border border-brand-red/40 text-brand-red hover:bg-brand-red hover:text-white font-semibold transition-all active:scale-95"
             id="download-link"
-            href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">Baixar
-            v1.0.1</a>
+            data-download="primary" href="https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view">Instalação completa</a>
         </nav>
       </div>
     </div>
@@ -269,16 +268,15 @@
               </svg>
             </a>
             <a class="w-full sm:w-auto px-8 sm:px-5 py-3 sm:py-3.5 rounded-lg bg-[#0b1620] hover:bg-[#122232] text-white border border-brand-border hover:border-slate-400 font-mono text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 active:scale-95"
-              href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">
+              data-download="primary" href="https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view">
               <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round"
                   stroke-linejoin="round" stroke-width="2"></path>
               </svg>
-              <span>Baixar versão 1.0.1</span>
+              <span>Baixar instalador completo</span>
             </a>
             <a class="px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 font-mono text-xs tracking-wider transition-colors inline-block"
-              href="https://gitlab.com/gamberine/gamb-maestro/-/blob/main/INSTALL.md" target="_blank"
-              rel="noopener">
+              href="https://gitlab.com/gamberine/gamb-maestro/-/blob/main/INSTALL.md" target="_blank" rel="noopener">
               Como instalar →
             </a>
           </div>
@@ -293,7 +291,7 @@
         <!-- Coluna Direita: Console Radar Interativo / Control Plane Hub -->
         <div class="lg:col-span-5 flex justify-center">
           <div
-            class="w-full max-w-md rounded-2xl border border-brand-border bg-[#071017]/95 shadow-2xl p-4 sm:p-5 relative overflow-hidden radar-grid group">
+            class="w-full max-w-md rounded-2xl border border-brand-border bg-[#142335]/95 shadow-2xl p-4 sm:p-5 relative overflow-hidden radar-grid group">
             <div
               class="flex items-center justify-between border-b border-[#162e3d] pb-2.5 sm:pb-3 mb-3 sm:mb-4 font-mono text-xs">
               <div class="flex items-center gap-2">
@@ -309,11 +307,11 @@
               </div>
               <div class="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-[#1b5866]/80 animate-spin-slow">
                 <div
-                  class="absolute -top-1.5 sm:-top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#071017] border border-[#5ca8ff] flex items-center justify-center">
+                  class="absolute -top-1.5 sm:-top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#142335] border border-[#5ca8ff] flex items-center justify-center">
                   <div class="w-1.5 h-1.5 bg-[#5ca8ff] rounded-full"></div>
                 </div>
                 <div
-                  class="absolute top-1/2 -right-1.5 sm:-right-2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#071017] border border-[#10b981] flex items-center justify-center">
+                  class="absolute top-1/2 -right-1.5 sm:-right-2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#142335] border border-[#10b981] flex items-center justify-center">
                   <div class="w-1.5 h-1.5 bg-[#10b981] rounded-full"></div>
                 </div>
               </div>
@@ -343,7 +341,7 @@
               </div>
               <div class="flex items-center justify-between text-slate-300">
                 <span class="text-slate-400">Painel Gamb Maestro</span>
-                <span class="font-bold text-brand-cyan" data-bind="panel-version">v1.0.1</span>
+                <span class="font-bold text-brand-cyan" data-bind="panel-version">v1.1.0</span>
               </div>
               <div class="flex items-center justify-between text-slate-300">
                 <span class="text-slate-400">Pipeline</span>
@@ -365,7 +363,7 @@
 
     <!-- BEGIN: LiveGitlabTelemetry -->
     <section class="max-w-7xl mx-auto px-8 sm:px-0 mb-16 sm:mb-20" data-purpose="gitlab-telemetry-strip">
-      <div class="rounded-xl border border-brand-border bg-[#071017]/90 p-4 sm:p-6 shadow-lg">
+      <div class="rounded-xl border border-brand-border bg-[#142335]/90 p-4 sm:p-6 shadow-lg">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
           <div class="border-l-2 border-brand-red pl-3">
             <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-brand-cyan block">CONTROLE
@@ -376,7 +374,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-8 flex-1 lg:max-w-3xl">
             <div class="space-y-1">
               <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">VERSÃO PUBLICADA</span>
-              <span class="font-mono text-sm sm:text-base font-bold text-white" id="live-release">1.0.1</span>
+              <span class="font-mono text-sm sm:text-base font-bold text-white" id="live-release">consultando</span>
             </div>
             <div class="space-y-1">
               <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">BRANCH</span>
@@ -417,7 +415,7 @@
         </div>
         <div class="flex items-center gap-3">
           <span
-            class="font-mono text-xs sm:text-sm text-slate-400 bg-[#071017] px-3 py-1.5 rounded border border-brand-border">
+            class="font-mono text-xs sm:text-sm text-slate-400 bg-[#142335] px-3 py-1.5 rounded border border-brand-border">
             <strong class="text-white font-bold" id="current-slide-num">01</strong> / 09
           </span>
           <div class="flex items-center gap-1.5">
@@ -446,34 +444,34 @@
           class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-brand-red border-brand-red text-white shadow-sm transition-all flex-shrink-0"
           data-slide="0">01 Por quê</button>
         <button
-          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#142335] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
           data-slide="1">02 Fluxo</button>
         <button
-          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#142335] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
           data-slide="2">03 Universo e Painel</button>
         <button
-          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#142335] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
           data-slide="3">04 Arquitetura</button>
         <button
-          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#142335] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
           data-slide="4">05 Capacidades</button>
         <button
-          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#142335] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
           data-slide="5">06 Controle</button>
         <button
-          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#142335] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
           data-slide="6">07 Aplicações</button>
         <button
-          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#142335] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
           data-slide="7">08 Cronologia</button>
         <button
-          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
+          class="chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#142335] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0"
           data-slide="8">09 Começar</button>
       </div>
 
       <!-- Container do Carrossel de Slides com Suporte a Swipe Touch -->
       <div
-        class="relative rounded-2xl border border-brand-border bg-[#071017] p-5 sm:p-8 overflow-hidden shadow-2xl min-h-[440px]"
+        class="relative rounded-2xl border border-brand-border bg-[#142335] p-5 sm:p-8 overflow-hidden shadow-2xl min-h-[440px]"
         id="presentation-deck">
 
         <!-- SLIDE 01: Complexidade Coordenada -->
@@ -958,7 +956,7 @@
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">Instale o Painel.
               Use o Universo.</h3>
             <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
-              O pacote Windows instala a interface de controle, as skills e os componentes disponíveis, sem ativar
+              O instalador único instala a extensão e as skills globalmente para o usuário atual, limpa versões antigas gerenciadas e preserva configurações, sem ativar
               modelos pagos ou credenciais não autorizadas.
             </p>
           </div>
@@ -966,42 +964,41 @@
             <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4 sm:p-5">
               <span class="font-mono text-xs font-bold text-brand-cyan">01</span>
               <h4 class="font-oxanium font-bold text-white text-base mt-1">Baixe</h4>
-              <p class="text-xs text-slate-400 mt-2 mb-4 leading-relaxed">Use a release estável e confira o manifesto de
-                integridade SHA-256.</p>
+              <p class="text-xs text-slate-400 mt-2 mb-4 leading-relaxed">Baixe um único arquivo com a extensão e as 22 skills. Instalação completa para VS Code e Antigravity.</p>
               <a class="inline-flex items-center gap-1.5 text-xs font-mono text-brand-blue hover:underline"
                 id="windows-download-link"
-                href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">
-                Pacote Windows v1.0.1 →
+                data-download="primary" href="https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view">
+                Instalador único →
               </a>
             </div>
             <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4 sm:p-5">
               <span class="font-mono text-xs font-bold text-emerald-400">02</span>
               <h4 class="font-oxanium font-bold text-white text-base mt-1">Instale</h4>
-              <p class="text-xs text-slate-400 mt-2 mb-3 leading-relaxed">Execute o script seguro no PowerShell:</p>
+              <p class="text-xs text-slate-400 mt-2 mb-3 leading-relaxed">Feche VS Code e Antigravity e abra o arquivo baixado com dois cliques:</p>
               <pre
-                class="bg-[#071017] p-2.5 rounded border border-[#162e3d] text-emerald-400 font-mono text-xs"><code>.\install.ps1</code></pre>
+                class="bg-[#142335] p-2.5 rounded border border-[#162e3d] text-emerald-400 font-mono text-xs"><code data-bind="installer-file">Instalar-Gamb-Maestro-1.1.0.cmd</code></pre>
             </div>
             <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4 sm:p-5">
               <span class="font-mono text-xs font-bold text-brand-red">03</span>
               <h4 class="font-oxanium font-bold text-white text-base mt-1">Abra o Painel</h4>
               <p class="text-xs text-slate-400 mt-2 mb-3 leading-relaxed">No VS Code ou Antigravity, execute:</p>
               <pre
-                class="bg-[#071017] p-2.5 rounded border border-[#162e3d] text-cyan-300 font-mono text-[11px]"><code>Gamb Maestro: Abrir painel</code></pre>
+                class="bg-[#142335] p-2.5 rounded border border-[#162e3d] text-cyan-300 font-mono text-[11px]"><code>Gamb Maestro: Abrir painel</code></pre>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <a class="px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-oxanium font-bold text-xs tracking-wider uppercase transition-all shadow-glow-red active:scale-95"
-              href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-1.0.1-windows.zip">Baixar
-              pacote Windows</a>
+              data-download="primary" href="https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view">Baixar instalador completo</a>
             <a class="px-8 py-2.5 rounded-lg bg-[#0b1620] border border-brand-border text-slate-300 hover:text-white font-mono text-xs active:scale-95"
               id="skills-download-link"
-              href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-skills-1.0.1.zip">Baixar
+              href="https://drive.google.com/file/d/1ByvuNIsKNGslc_Vhw69-zObJVy-Q9iug/view">Baixar
               skills</a>
             <a class="px-8 py-2.5 rounded-lg bg-[#0b1620] border border-brand-border text-slate-300 hover:text-white font-mono text-xs active:scale-95"
               id="vsix-download-link"
-              href="https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.0.1/downloads/gamb-maestro-vscode-1.0.1.vsix">Baixar
+              href="https://drive.google.com/file/d/1p0Y9ZghtYt5sFYZQdSQhPie2kzms74V0/view">Baixar
               Painel VSIX</a>
           </div>
+          <p class="text-xs text-slate-400 mt-4">Alternativas: <a id="setup-zip-link" class="underline" href="https://drive.google.com/file/d/1MkOdmwgxuqROWEQkoCSLQe0eMX74anyh/view">ZIP da instalação completa</a> · <a id="setup-manifest-link" class="underline" href="https://drive.google.com/file/d/1_xE-VgXTGNVq5EGvFA0qdV6YRJtG-s9J/view">Manifesto SHA-256</a>. O download não executa programas automaticamente.</p>
         </div>
 
         <!-- Micro-hint inferior de navegação móvel e desktop -->
@@ -1027,7 +1024,7 @@
       </div>
 
       <div
-        class="rounded-xl border border-brand-border bg-[#071017] overflow-hidden divide-y divide-[#162e3d] shadow-lg"
+        class="rounded-xl border border-brand-border bg-[#142335] overflow-hidden divide-y divide-[#162e3d] shadow-lg"
         id="commit-list">
         <div
           class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
@@ -1082,14 +1079,14 @@
   <!-- END: MainContent -->
 
   <!-- BEGIN: MainFooter -->
-  <footer class="border-t border-brand-border bg-[#071017] px-8 sm:px-0 text-center py-8 sm:py-10"
+  <footer class="border-t border-brand-border bg-[#142335] px-8 sm:px-0 text-center py-8 sm:py-10"
     data-purpose="technical-footer">
     <div class="max-w-4xl mx-auto space-y-2">
       <div class="font-oxanium text-sm font-bold tracking-wider text-slate-300">
-        UNIVERSO GAMB MAESTRO <span class="text-brand-red">v1.0.1</span>
+        UNIVERSO GAMB MAESTRO <span class="text-brand-red" data-bind="ecosystem-version">1.1.0</span>
       </div>
       <p class="font-mono text-xs text-slate-400">
-        Painel Gamb Maestro v1.0.1 · Runtime VS Code / Antigravity · Sem telemetria própria
+        Painel Gamb Maestro <span data-bind="panel-version">v1.1.0</span> · Runtime VS Code / Antigravity · Sem telemetria própria
       </p>
       <p class="font-mono text-[10px] sm:text-[11px] text-slate-400">
         Dados atualizados pela pipeline automatizada e pela API pública do GitLab.
@@ -1129,7 +1126,7 @@
             btn.className = 'chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-brand-red border-brand-red text-white shadow-sm flex-shrink-0 transition-all';
             btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
           } else {
-            btn.className = 'chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#071017] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0';
+            btn.className = 'chapter-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border bg-[#142335] border-brand-border text-slate-400 hover:text-white hover:border-brand-teal transition-all flex-shrink-0';
           }
         });
 
@@ -1179,8 +1176,18 @@
           const res = await fetch('./data/project.json?t=' + Date.now());
           if (!res.ok) return;
           const data = await res.json();
-          const version = data.channel?.version || data.definitions?.universe?.version || '1.0.1';
+          const version = data.channel?.version || data.definitions?.universe?.version || '1.1.0';
           const panelVer = data.definitions?.panel?.version || version;
+          const primaryUrl = data.downloads?.primary?.url;
+          if (typeof primaryUrl === 'string' && /^https:\/\//.test(primaryUrl)) {
+            document.querySelectorAll('[data-download="primary"]').forEach(el => el.href = primaryUrl);
+          }
+          document.querySelectorAll('[data-bind="installer-file"]').forEach(el => el.textContent = data.downloads?.primary?.artifact || `Instalar-Gamb-Maestro-${version}.cmd`);
+          for (const [id, key] of [['setup-zip-link', 'alternative'], ['setup-manifest-link', 'manifest'], ['skills-download-link', 'skills'], ['vsix-download-link', 'vsix']]) {
+            const link = document.getElementById(id);
+            const url = data.downloads?.[key]?.url;
+            if (link && typeof url === 'string' && /^https:\/\//.test(url)) link.href = url;
+          }
           document.querySelectorAll('[data-bind="ecosystem-version"]').forEach(el => el.textContent = version);
           document.querySelectorAll('[data-bind="panel-version"]').forEach(el => el.textContent = 'v' + panelVer);
           document.querySelectorAll('[data-bind="skills-total"]').forEach(el => el.textContent = String(data.registry?.total || 17));
@@ -1195,6 +1202,10 @@
         }
       }
       tryHydrateSnapshot();
+      fetch('https://gitlab.com/api/v4/projects/87031464/releases/permalink/latest')
+        .then(res => res.ok ? res.json() : null)
+        .then(release => { if (release?.tag_name) document.getElementById('live-release').textContent = release.tag_name; })
+        .catch(() => { document.getElementById('live-release').textContent = 'indisponível'; });
     });
   </script>
   <!-- END: InteractiveScripts -->

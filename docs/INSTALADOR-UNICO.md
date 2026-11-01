@@ -25,3 +25,10 @@ Teste em Windows PowerShell 5.1 com os dois CLIs reais, isolados dos perfis do u
 `npm run package:setup` gera CMD, ZIP alternativo e manifesto separado. Requer o stage Windows produzido por package:release. A CI de build gera o atalho junto aos pacotes; o canal de loja e a release permanente continuam com seus gates proprios.
 
 Fontes: [CLI oficial do VS Code](https://code.visualstudio.com/docs/configure/command-line) e [skills globais do Antigravity](https://antigravity.google/docs/skills). Instalacao em outros computadores exige que cada usuario execute o arquivo e tenha pelo menos um dos editores instalado.
+
+
+## Padrão de distribuição aprovado
+
+A instalação completa por arquivo único é o download principal do Pages e das novas versões. O cadastro distribution/downloads.json mantém o link confirmado da versão atual. Ao mudar a versão sem novo cadastro de Drive, o Pages aponta automaticamente para o novo CMD gerado e servido pelo próprio Pages, evitando anunciar um instalador antigo como versão nova. Não há upload automático ao Drive nem alteração de permissões.
+
+package:release exige a geração do instalador. O check de artefatos e o publicador de releases exigem CMD, ZIP completo alternativo e manifesto do instalador, além dos componentes compatíveis. Skills e VSIX avulsos permanecem alternativas. A release permanente e o Marketplace mantêm seus gates de acesso separados.

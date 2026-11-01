@@ -13,6 +13,12 @@ const channel = JSON.parse(await readFile('distribution/channel-stable.json', 'u
 channel.publication_status = 'published';
 channel.manifest.url = `${packageBase}/MANIFEST-SHA256.txt`;
 for (const component of Object.values(channel.components)) component.url = `${packageBase}/${component.artifact}`;
+channel.installation = {
+  default_method: 'standalone-windows',
+  primary: {artifact: `Instalar-Gamb-Maestro-${version}.cmd`, url: `${packageBase}/Instalar-Gamb-Maestro-${version}.cmd`},
+  alternative: {artifact: `gamb-maestro-${version}-instalacao-unica.zip`, url: `${packageBase}/gamb-maestro-${version}-instalacao-unica.zip`},
+  manifest: {artifact: 'MANIFEST-INSTALADOR-SHA256.txt', url: `${packageBase}/MANIFEST-INSTALADOR-SHA256.txt`},
+};
 await writeFile('outputs/channel-stable.json', JSON.stringify(channel, null, 2));
 const manifest = await readFile('outputs/MANIFEST-SHA256.txt', 'utf8');
 const files = manifest.trim().split(/\r?\n/).map((line) => {
@@ -23,6 +29,15 @@ const files = manifest.trim().split(/\r?\n/).map((line) => {
 if (files.length !== 3) throw new Error('Distribuição deve ter três componentes.');
 const expected = [`gamb-maestro-${version}-windows.zip`, `gamb-maestro-skills-${version}.zip`, `gamb-maestro-vscode-${version}.vsix`];
 if (new Set(files.map((file) => file.name)).size !== 3 || !expected.every((name) => files.some((file) => file.name === name))) throw new Error('Manifesto não corresponde aos componentes da versão.');
+const setupManifest = await readFile('outputs/MANIFEST-INSTALADOR-SHA256.txt', 'utf8');
+const setupFiles = setupManifest.trim().split(/\r?\n/).map((line) => {
+  const match = /^([a-f0-9]{64})  ([a-zA-Z0-9.-]+)$/.exec(line);
+  if (!match) throw new Error('Manifesto do instalador inválido.');
+  return {hash: match[1], name: match[2]};
+});
+const expectedSetup = [channel.installation.primary.artifact, channel.installation.alternative.artifact];
+if (setupFiles.length !== 2 || !expectedSetup.every((name) => setupFiles.some((file) => file.name === name))) throw new Error('Instalador completo obrigatório ausente.');
+files.push(...setupFiles, {name: 'MANIFEST-INSTALADOR-SHA256.txt'});
 files.push({name: 'channel-stable.json'}, {name: 'MANIFEST-SHA256.txt'});
 const headers = {'JOB-TOKEN': token ?? ''};
 for (const file of files) {

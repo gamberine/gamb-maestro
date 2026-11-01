@@ -23,3 +23,8 @@ Entrega externa: [registro](ENTREGA-MARCO-01.11.2026.md).
 Pedido autorizado: arquivo de entrada unico para instalar e limpar versoes anteriores do Maestro, skills e extensao, nos dois editores. Escopo global do usuario atual, sem outros usuarios, projetos ou providers. Implementacao: scripts/install-global.ps1 e scripts/package-one-click.mjs. Testes em perfis isolados, sem modificar perfis reais. Estados externos da release e Marketplace permanecem separados.
 
 Aceite do instalador unico: PowerShell 5.1, atualizacao real dos dois CLIs em perfis isolados, perfil nomeado, preservacao de terceiros, limpeza, reinstalacao e rollback aprovados. Bootstrap do CMD com hash e extracao testados; perfis reais nao foram alterados. Ver docs/INSTALADOR-UNICO.md.
+
+
+## Publicação Pages e padrão de download
+
+Pedido atual autoriza integrar as alterações de hoje à main e publicar a apresentação no Pages. O CMD completo passa a ser principal, com o link Drive confirmado pelo usuário. Geração e publicação de novas versões exigem esse formato. Alterações visuais preexistentes em public/index.html e public/styles.css preservadas; checkout oficial não será sobrescrito. Validação e prova do Pages são gates distintos do push.

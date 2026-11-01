@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {Script} from 'node:vm';
 
 const root = process.cwd();
 const read = (file) => readFileSync(join(root, file), 'utf8');
@@ -15,6 +16,10 @@ const channel = json('distribution/channel-stable.json');
 const registry = json('gamb-skills/registry.json');
 const timeline = json('distribution/timeline.json');
 const panel = json('apps/vscode-extension/package.json');
+const downloads = json('distribution/downloads.json');
+for (const [index, match] of [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].entries()) {
+  if (match[1].trim()) new Script(match[1], {filename: `presentation-inline-${index}.js`});
+}
 
 for (const id of ['porque', 'fluxo', 'universo-painel', 'arquitetura', 'capacidades', 'controle', 'aplicacoes', 'cronologia', 'comecar']) {
   assert(html.includes(`id="${id}"`), `Missing presentation chapter: ${id}`);
@@ -31,5 +36,11 @@ assert(channel.version === registry.version, 'Channel and registry ecosystem ver
 assert(channel.version === panel.version, 'Channel and Painel Gamb Maestro versions differ.');
 assert(timeline.entries.some((entry) => entry.status === 'current'), 'Timeline has no current entry.');
 assert(timeline.entries.every((entry) => Array.isArray(entry.added) && Array.isArray(entry.removed)), 'Timeline entries must declare added and removed lists.');
+assert(downloads.default_method === 'standalone-windows', 'Default download must be the complete standalone installer.');
+assert(downloads.primary.artifact.endsWith('.cmd'), 'Primary artifact must be the single-file installer.');
+assert(html.match(/data-download="primary"/g)?.length >= 4, 'Primary installation links are missing.');
+assert(app.includes('data.downloads?.primary?.url'), 'Presentation must use the primary download catalog.');
+assert(html.includes('dois cliques'), 'Simplified installation instructions are missing.');
+assert(html.includes('data.downloads?.primary?.url'), 'The active inline controller must hydrate the primary download.');
 
 console.log(`Pages checks passed for Gamb Maestro ${channel.version}.`);

@@ -11,6 +11,7 @@ validate:
     - npm run check
     - npm test
     - npm run test:release
+    - npm run test:pages
     - npm run check:release
     - npm audit --audit-level=high
 
@@ -29,8 +30,12 @@ build:
 
 pages:
   stage: pages
+  needs:
+    - job: validate
+    - job: build
+      artifacts: true
   script:
-    - npm run build:pages-data
+    - node scripts/build-pages-data.mjs --with-downloads
     - test -f public/data/project.json
   artifacts:
     paths: [public]

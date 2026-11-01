@@ -45,6 +45,13 @@ test('publisher: verified uploads, retry, immutable version, protected tag and d
       manifest.push(`${createHash('sha256').update(content).digest('hex')}  ${name}`);
     }
     await writeFile(path.join(fixture, 'outputs/MANIFEST-SHA256.txt'), manifest.join('\n') + '\n');
+    const setupManifest = [];
+    for (const name of ['Instalar-Gamb-Maestro-1.1.0.cmd', 'gamb-maestro-1.1.0-instalacao-unica.zip']) {
+      const content = Buffer.from(`fixture:${name}`);
+      await writeFile(path.join(fixture, 'outputs', name), content);
+      setupManifest.push(`${createHash('sha256').update(content).digest('hex')}  ${name}`);
+    }
+    await writeFile(path.join(fixture, 'outputs/MANIFEST-INSTALADOR-SHA256.txt'), setupManifest.join('\n') + '\n');
     const execute = (args = [], extra = {}) => new Promise((resolve) => {
       const child = spawn(process.execPath, [script, ...args], {cwd: fixture, windowsHide: true, env: {...process.env, CI_COMMIT_TAG: 'v1.1.0', CI_COMMIT_REF_PROTECTED: 'true', CI_JOB_TOKEN: 'fixture-only', CI_PROJECT_ID: 'fixture', CI_API_V4_URL: `http://127.0.0.1:${server.address().port}/api/v4`, ...extra}});
       let output = ''; child.stdout.on('data', (data) => {output += data;}); child.stderr.on('data', (data) => {output += data;});
@@ -55,8 +62,8 @@ test('publisher: verified uploads, retry, immutable version, protected tag and d
     assert.equal((await execute([], {CI_COMMIT_REF_PROTECTED: 'false'})).code, 1);
     assert.equal(requests, 0);
     const first = await execute(); assert.equal(first.code, 0, first.output);
-    assert.equal(uploads, 5); assert.equal(release.assets.links.length, 5);
-    const again = await execute(); assert.equal(again.code, 0, again.output); assert.equal(uploads, 5);
+    assert.equal(uploads, 8); assert.equal(release.assets.links.length, 8);
+    const again = await execute(); assert.equal(again.code, 0, again.output); assert.equal(uploads, 8);
     const artifactKey = [...files.keys()].find((key) => key.endsWith('.vsix'));
     files.set(artifactKey, Buffer.from('tampered'));
     const conflict = await execute(); assert.equal(conflict.code, 1); assert.match(conflict.output, /conteúdo diferente/);

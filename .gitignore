@@ -49,3 +49,4 @@ tokens*.json
 .agents/
 
 apps/vscode-extension/bundle/
+public/downloads/
