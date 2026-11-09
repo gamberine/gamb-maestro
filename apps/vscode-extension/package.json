@@ -22,6 +22,10 @@
   "contributes": {
     "commands": [
       {
+        "command": "gambMaestro.delegateCursor",
+        "title": "Gamb Maestro: Delegar análise ao Cursor"
+      },
+      {
         "command": "gambMaestro.openDashboard",
         "title": "Gamb Maestro: Abrir painel"
       },

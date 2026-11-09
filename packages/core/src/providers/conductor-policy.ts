@@ -16,7 +16,14 @@ export type ConductorDecision =
   | {status: 'selected'; providerId: string}
   | {status: 'paused'; reason: 'approval_required' | 'no_eligible_conductor'};
 
-export const DEFAULT_CONDUCTOR_ORDER = ['codex', 'google-antigravity', 'claude'] as const;
+export const DEFAULT_CONDUCTOR_ORDER = ['codex', 'google-antigravity', 'cursor', 'claude'] as const;
+
+export function includeCursorInConductorOrder(order: readonly string[]): string[] {
+  const result = order.filter((id) => id !== 'cursor');
+  const index = result.indexOf('google-antigravity');
+  result.splice(index < 0 ? result.length : index + 1, 0, 'cursor');
+  return result;
+}
 
 export function selectConductor(
   policy: ConductorPolicy,

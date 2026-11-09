@@ -3,6 +3,7 @@ export * from './execution/task-record.js';
 export * from './execution/file-checkpoint-store.js';
 export * from './execution/execution-guard.js';
 export * from './execution/antigravity-adapter.js';
+export * from './execution/cursor-adapter.js';
 export * from './execution/http-llm-adapter.js';
 export * from './execution/provider-adapter-registry.js';
 export * from './execution/types.js';

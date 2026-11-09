@@ -18,6 +18,7 @@ exports.run = async function run() {
   assert.ok(commands.includes('gambMaestro.configureProvider'));
   assert.equal(extension.packageJSON.version, '1.1.0');
   assert.ok(commands.includes('gambMaestro.inspectEditor'));
+  assert.ok(commands.includes('gambMaestro.delegateCursor'));
   const document = await vscode.workspace.openTextDocument({content: 'conteudo preservado', language: 'plaintext'});
   const edit = new vscode.WorkspaceEdit();
   edit.insert(document.uri, new vscode.Position(0, 0), 'alteracao local ');

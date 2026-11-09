@@ -54,7 +54,7 @@ function renderProvider(snapshot: DashboardSnapshot, provider: ProviderDescripto
     <p>${escapeHtml(provider.note)}</p>
     <dl><div><dt>Papéis</dt><dd>${escapeHtml(roles)}</dd></div><div><dt>Transporte</dt><dd>${escapeHtml(transport)}</dd></div><div><dt>Evidência</dt><dd>${escapeHtml(EVIDENCE_LABELS[runtime.evidence] ?? 'Sem medição disponível')}</dd></div></dl>
     <div class="provider-state"><span class="dot ${runtime.healthy ? 'ok' : runtime.available ? 'warn' : 'off'}"></span>${escapeHtml(runtime.detail)}</div>
-    <footer><button class="${runtime.enabled ? 'danger' : ''}" data-action="toggle-provider" data-provider-id="${escapeHtml(provider.id)}">${runtime.enabled ? 'Desativar' : 'Ativar'}</button>${provider.requirements?.some((item) => /chave/i.test(item)) ? `<button class="secondary" data-action="configure-provider" data-provider-id="${escapeHtml(provider.id)}">Credencial</button>` : ''}</footer>
+    <footer><button class="${runtime.enabled ? 'danger' : ''}" data-action="toggle-provider" data-provider-id="${escapeHtml(provider.id)}">${runtime.enabled ? 'Desativar' : 'Ativar'}</button>${provider.id === 'cursor' && runtime.enabled && runtime.available ? '<button class="secondary" data-action="delegate-cursor">Delegar análise</button>' : ''}${provider.requirements?.some((item) => /chave/i.test(item)) ? `<button class="secondary" data-action="configure-provider" data-provider-id="${escapeHtml(provider.id)}">Credencial</button>` : ''}</footer>
   </article>`;
 }
 

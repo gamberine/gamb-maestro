@@ -4,7 +4,7 @@ import {execFile} from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import {promisify} from 'node:util';
-import {CAPABILITY_REGISTRY, DEFAULT_CONDUCTOR_ORDER, FileCheckpointStore, FileContextStateStore, INITIAL_PROVIDER_CATALOG, type ProviderDescriptor, type TaskOperationalStatus} from '@gamb-maestro/core';
+import {CAPABILITY_REGISTRY, DEFAULT_CONDUCTOR_ORDER, includeCursorInConductorOrder, resolveCursorCli, CursorAdapter, FileCheckpointStore, FileContextStateStore, INITIAL_PROVIDER_CATALOG, type ProviderDescriptor, type TaskOperationalStatus} from '@gamb-maestro/core';
 import * as vscode from 'vscode';
 import {TaskSyncService} from './task-sync.js';
 import {renderDashboardHtml, type DashboardSnapshot, type ProviderRuntimeState, type RemoteProfileView} from './webview/dashboard.js';
@@ -32,8 +32,20 @@ async function collectRuntime(context: vscode.ExtensionContext): Promise<Provide
   const enabled = enabledMap(context);
   const userProfile = process.env.USERPROFILE ?? '';
   const antigravityAvailable = fs.existsSync(path.join(userProfile, '.gemini', 'bin', 'agy.exe')) || Boolean(vscode.extensions.getExtension('google.google-antigravity'));
+  const cursorCli = resolveCursorCli();
+  let cursorAuthenticated = false;
+  if (cursorCli) {
+    try {
+      const env = {...process.env}; delete env.ELECTRON_RUN_AS_NODE; delete env.CURSOR_API_KEY;
+      delete env.CURSOR_API_ENDPOINT;
+      const status = await execFileAsync(cursorCli.executable, [cursorCli.entry, 'about', '--format', 'json'], {env, windowsHide: true, timeout: 15000});
+      const account = JSON.parse(status.stdout) as {subscriptionTier?: string};
+      cursorAuthenticated = account.subscriptionTier?.toLowerCase() === 'free';
+    } catch { /* Login or network unavailable. */ }
+  }
   const availability: Record<string, boolean> = {
     codex: true,
+    cursor: cursorAuthenticated,
     'google-antigravity': antigravityAvailable,
     claude: await commandExists('claude'),
     ollama: await localHealth('http://127.0.0.1:11434/api/version'),
@@ -43,6 +55,10 @@ async function collectRuntime(context: vscode.ExtensionContext): Promise<Provide
   };
   const result: ProviderRuntimeState[] = [];
   for (const provider of INITIAL_PROVIDER_CATALOG) {
+    if (provider.id === 'cursor') {
+      result.push({id: 'cursor', registered: true, configured: Boolean(cursorCli), available: availability.cursor ?? false, enabled: enabled.cursor ?? true, authorized: false, healthy: availability.cursor ?? false, transport: 'cli', evidence: 'measured', detail: !cursorCli ? 'CLI Cursor não encontrada.' : !cursorAuthenticated ? 'Login/plano Free não comprovado.' : 'Plano Free confirmado; após Antigravity, sujeito à cota da conta.'});
+      continue;
+    }
     const configured = ['codex', 'google-antigravity', 'ollama', 'llamafile', 'hermes', 'copilot'].includes(provider.id)
       ? Boolean(availability[provider.id])
       : Boolean(await context.secrets.get(secretKey(provider.id)));
@@ -96,6 +112,7 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
     this.feedback = undefined;
     try {
       if (type === 'refresh') return void await this.render();
+      if (type === 'delegate-cursor') return void await vscode.commands.executeCommand('gambMaestro.delegateCursor');
       if (type === 'open-docs') return void await vscode.commands.executeCommand('vscode.open', vscode.Uri.joinPath(this.context.extensionUri, 'GUIA-1.1.0.md'));
       if (type === 'open-releases') return void await vscode.env.openExternal(vscode.Uri.parse(vscode.workspace.getConfiguration('gambMaestro').get('releaseUrl', 'https://gitlab.com/gamberine/gamb-maestro/-/releases')));
       if (type === 'open-settings') return void await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:gamberine.gamb-maestro-vscode');
@@ -145,7 +162,22 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
   }
 }
 
-export function activate(context: vscode.ExtensionContext): void {
+export async function activate(context: vscode.ExtensionContext): Promise<void> {
+  if (!context.globalState.get<boolean>('gambMaestro.cursor.orderMigrated', false)) {
+    const order = context.globalState.get<string[]>(CONDUCTOR_ORDER_KEY, [...DEFAULT_CONDUCTOR_ORDER]);
+    await context.globalState.update(CONDUCTOR_ORDER_KEY, includeCursorInConductorOrder(order));
+    await context.globalState.update('gambMaestro.cursor.orderMigrated', true);
+  }
+  context.subscriptions.push(vscode.commands.registerCommand('gambMaestro.delegateCursor', async (task?: {prompt: string}) => {
+    if (!enabledMap(context).cursor) throw new Error('Cursor desativado no painel.');
+    const workspace = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+    if (!workspace) throw new Error('Abra o workspace da tarefa.');
+    const prompt = task?.prompt ?? await vscode.window.showInputBox({title: 'Cursor: tarefa de análise ou planejamento', prompt: 'O resultado será revisado pelo condutor; este comando usa modo plan.'});
+    if (!prompt) return;
+    const freeUsageVerified = true; // Adapter checks the actual account tier before each request.
+    const result = await new CursorAdapter().execute({prompt, workspace, freeUsageVerified});
+    await vscode.window.showTextDocument(await vscode.workspace.openTextDocument({content: result.text, language: 'markdown'}));
+  }));
   registerEditorInspection(context);
   const store = new FileCheckpointStore(path.join(context.globalStorageUri.fsPath, 'checkpoints'));
   const contextStore = new FileContextStateStore(path.join(context.globalStorageUri.fsPath, 'context-state'));

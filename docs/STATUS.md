@@ -1,5 +1,20 @@
 # Estado operacional
 
+Regra de entrega: qualquer alteração deve ser validada e integrada à base oficial do GitLab antes de instalar, distribuir ou atualizar pacotes. A instalação local antecipada da unidade Cursor foi uma falha de sequência; a correção desta unidade integra primeiro o código à main e confere a CI.
+
+## Unidade Cursor, 09.11.2026
+
+- objetivo: integrar Cursor após Antigravity para tarefas delimitadas com cota gratuita.
+- estado: done para implementação, autenticação e prova CLI; login concluído e about confirmou subscriptionTier Free, modelo Auto.
+- escopo: worktree 54ec, catálogo, sucessão, adapter CLI, painel e testes; ativação local autorizada pelo usuário.
+- exclusões: gasto pago, fallback pago, publicação, recorrência e edição do checkout oficial.
+- condutor: Codex; nenhum worker para implementar esta unidade; orçamento de quota indisponível.
+- aceite: ordem Codex, Antigravity, Cursor, Claude; preservar ordem existente; executar somente com autenticação e cota gratuita comprovadas; checks/testes/build.
+- checkpoint: alterações locais anteriores em outputs/MANIFEST-SHA256.txt preservadas; 73 testes aprovados, um opt-in ignorado; check e build aprovados. Prova pelo adapter real retornou CURSOR_MAESTRO_OK. VSIX local instalado por CLI nos dois editores, sem fechar janelas ou salvar buffers.
+- limite: tarefas Cursor em modo plan geram proposta para revisão; cota numérica indisponível; nenhuma execução recorrente. Janelas já abertas precisam carregar a nova extensão para refletir o painel atualizado.
+- evidência final local: checks, 73 testes, build e VSIX finais aprovados; host VS Code isolado ativou automaticamente e registrou delegateCursor, preservando o teste de buffer sujo. Prova externa CLI CURSOR_MAESTRO_OK. Integração à main e CI são os gates externos desta correção.
+- próximo passo: carregar a extensão atualizada nas janelas existentes e usar Delegar análise no cartão Cursor ou Gamb Maestro: Delegar análise ao Cursor.
+
 - id: marco-2026-11-01
 - objetivo: distribuição integrada 1.1.0, Marco 01.11.2026, com lançamento por tag
 - estado: verification; entrega local/Drive/CI concluída; release permanente e Marketplace bloqueados por acesso/configuração

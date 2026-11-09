@@ -69,6 +69,14 @@ export const INITIAL_PROVIDER_CATALOG: readonly ProviderDescriptor[] = [
     note: 'Segundo condutor padrão; promoção depende da sucessão aprovada para a tarefa.',
   },
   {
+    id: 'cursor', label: 'Cursor',
+    roles: ['conductor', 'worker', 'reviewer'],
+    capabilities: ['planning', 'coding', 'review', 'long_context'],
+    costClass: 'free_tier', trust: 'documented', priority: 85, defaultEnabled: true,
+    transports: ['cli'], requirements: ['Cursor CLI autenticada', 'Cota gratuita comprovada'], origin: 'Cursor', risk: 'medium',
+    note: 'Após Antigravity; somente cota gratuita confirmada, sem API paga ou fallback automático.',
+  },
+  {
     id: 'claude', label: 'Claude',
     roles: ['conductor', 'planner', 'worker', 'reviewer'],
     capabilities: ['planning', 'coding', 'review', 'long_context', 'background'],
