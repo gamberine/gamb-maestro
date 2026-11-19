@@ -14,10 +14,11 @@ const panelManifest = readJson('apps/vscode-extension/package.json');
 const downloadCatalog = readJson('distribution/downloads.json');
 const version = packageManifest.version;
 const pagesUrl = 'https://gamb-maestro-a99c98.gitlab.io/';
-const downloads = downloadCatalog.version === version ? downloadCatalog : {
+const downloads = {
+  ...(downloadCatalog.version === version ? downloadCatalog : {}),
   version,
   default_method: 'standalone-windows',
-  primary: {artifact: `Instalar-Gamb-Maestro-${version}.cmd`, url: `${pagesUrl}downloads/Instalar-Gamb-Maestro-${version}.cmd`},
+  primary: {artifact: 'Instalar-Gamb-Maestro.cmd', url: `${pagesUrl}downloads/Instalar-Gamb-Maestro.cmd`},
   alternative: {artifact: `gamb-maestro-${version}-instalacao-unica.zip`, url: `${pagesUrl}downloads/gamb-maestro-${version}-instalacao-unica.zip`},
   manifest: {artifact: 'MANIFEST-INSTALADOR-SHA256.txt', url: `${pagesUrl}downloads/MANIFEST-INSTALADOR-SHA256.txt`},
 };
@@ -26,6 +27,7 @@ if (process.argv.includes('--with-downloads')) {
   for (const artifact of [`Instalar-Gamb-Maestro-${version}.cmd`, `gamb-maestro-${version}-instalacao-unica.zip`, 'MANIFEST-INSTALADOR-SHA256.txt']) {
     copyFileSync(join(root, 'outputs', artifact), join(root, 'public/downloads', artifact));
   }
+  copyFileSync(join(root, 'outputs', `Instalar-Gamb-Maestro-${version}.cmd`), join(root, 'public/downloads/Instalar-Gamb-Maestro.cmd'));
 }
 
 let commit = process.env.CI_COMMIT_SHA ?? '';

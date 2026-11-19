@@ -1,5 +1,14 @@
 # Estado operacional
 
+## Unidade link fixo, 19.11.2026
+
+- objetivo: endereço único para baixar o instalador completo mais recente da main, extensão e skills nos dois editores.
+- estado: running; instalador existente confirmado HTTP 200; catálogo apontava para cópia antiga no Drive.
+- escopo: alias sem versão no Pages, catálogo, links, teste de atualização do alias e documentação; integrar na main antes da distribuição pela CI.
+- condutor: Codex; nenhum worker, gasto pago, recorrência ou alteração dos perfis locais.
+- aceite: URL fixa responde com os mesmos bytes do instalador versionado gerado pela CI; testes, pipeline e consulta pública.
+- próximo passo: validar, integrar e verificar publicação.
+
 Regra de entrega: qualquer alteração deve ser validada e integrada à base oficial do GitLab antes de instalar, distribuir ou atualizar pacotes. A instalação local antecipada da unidade Cursor foi uma falha de sequência; a correção desta unidade integra primeiro o código à main e confere a CI.
 
 ## Unidade Cursor, 09.11.2026

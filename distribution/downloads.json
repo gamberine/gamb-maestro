@@ -2,8 +2,8 @@
   "version": "1.1.0",
   "default_method": "standalone-windows",
   "primary": {
-    "artifact": "Instalar-Gamb-Maestro-1.1.0.cmd",
-    "url": "https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view"
+    "artifact": "Instalar-Gamb-Maestro.cmd",
+    "url": "https://gamb-maestro-a99c98.gitlab.io/downloads/Instalar-Gamb-Maestro.cmd"
   },
   "alternative": {
     "artifact": "gamb-maestro-1.1.0-instalacao-unica.zip",

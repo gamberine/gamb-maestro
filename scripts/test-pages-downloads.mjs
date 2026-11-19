@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 const execute = promisify(execFile);
 
-test('Pages keeps the approved installer and switches future versions to their own complete artifact', async () => {
+test('Pages keeps a fixed URL and publishes the current complete installer there', async () => {
   const fixture = await mkdtemp(path.join(tmpdir(), 'gamb-pages-downloads-'));
   try {
     for (const file of ['scripts/build-pages-data.mjs', 'distribution/downloads.json', 'distribution/channel-stable.json', 'distribution/timeline.json', 'gamb-skills/registry.json', 'package.json', 'apps/vscode-extension/package.json']) {
@@ -17,14 +17,15 @@ test('Pages keeps the approved installer and switches future versions to their o
     const generate = (...args) => execute(process.execPath, ['scripts/build-pages-data.mjs', ...args], {cwd: fixture, env: {...process.env, CI_COMMIT_SHA: 'fixture-only'}, windowsHide: true});
     await generate();
     const current = JSON.parse(await readFile(path.join(fixture, 'public/data/project.json'), 'utf8'));
-    assert.equal(current.downloads.primary.url, 'https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view');
+    assert.equal(current.downloads.primary.url, 'https://gamb-maestro-a99c98.gitlab.io/downloads/Instalar-Gamb-Maestro.cmd');
     const manifest = JSON.parse(await readFile(path.join(fixture, 'package.json'), 'utf8'));
     manifest.version = '9.9.9'; await writeFile(path.join(fixture, 'package.json'), JSON.stringify(manifest));
     await generate();
     const next = JSON.parse(await readFile(path.join(fixture, 'public/data/project.json'), 'utf8'));
     assert.equal(next.downloads.default_method, 'standalone-windows');
-    assert.equal(next.downloads.primary.artifact, 'Instalar-Gamb-Maestro-9.9.9.cmd');
-    assert.match(next.downloads.primary.url, /\/downloads\/Instalar-Gamb-Maestro-9\.9\.9\.cmd$/);
+    assert.equal(next.downloads.primary.artifact, 'Instalar-Gamb-Maestro.cmd');
+    assert.equal(next.downloads.primary.url, current.downloads.primary.url);
+    assert.equal(next.downloads.version, '9.9.9');
     await assert.rejects(generate('--with-downloads'));
     await mkdir(path.join(fixture, 'outputs'));
     for (const name of ['Instalar-Gamb-Maestro-9.9.9.cmd', 'gamb-maestro-9.9.9-instalacao-unica.zip', 'MANIFEST-INSTALADOR-SHA256.txt']) {
@@ -32,6 +33,10 @@ test('Pages keeps the approved installer and switches future versions to their o
     }
     await generate('--with-downloads');
     assert.equal(await readFile(path.join(fixture, 'public/downloads/Instalar-Gamb-Maestro-9.9.9.cmd'), 'utf8'), 'fixture');
+    assert.equal(await readFile(path.join(fixture, 'public/downloads/Instalar-Gamb-Maestro.cmd'), 'utf8'), 'fixture');
+    await writeFile(path.join(fixture, 'outputs/Instalar-Gamb-Maestro-9.9.9.cmd'), 'updated-current-build');
+    await generate('--with-downloads');
+    assert.equal(await readFile(path.join(fixture, 'public/downloads/Instalar-Gamb-Maestro.cmd'), 'utf8'), 'updated-current-build');
   } finally {
     assert.ok(path.basename(fixture).startsWith('gamb-pages-downloads-'));
     await rm(fixture, {recursive: true, force: true});
