@@ -9,7 +9,9 @@ $stateRoot = Join-Path $testRoot 'state'
 & (Join-Path $package 'install.ps1') -TargetCodexHome $profile -StateRoot $stateRoot -SkipVsix
 $stateFile = Join-Path $stateRoot 'install.json'
 $state = Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json
-if ($state.skills.Count -ne 22 -or $state.version -ne $version) { throw 'Instalacao incompleta.' }
+$registry = Get-Content -LiteralPath (Join-Path $package 'gamb-skills/registry.json') -Raw | ConvertFrom-Json
+if ($state.skills.Count -ne $registry.skills.Count -or $state.version -ne $version) { throw 'Instalacao incompleta.' }
+if (!(Test-Path -LiteralPath (Join-Path $profile 'skills/gamb-computer-use/capability.json'))) { throw 'Computer Use ausente.' }
 if (!(Test-Path -LiteralPath (Join-Path $profile 'skills/gamb-maestro-continue/SKILL.md'))) { throw 'Continue ausente.' }
 if (Test-Path -LiteralPath (Join-Path $profile 'skills/.gamb-maestro-continue')) { throw 'Continue duplicada.' }
 $state | Add-Member -NotePropertyName customSetting -NotePropertyValue 'preservar'
@@ -37,4 +39,4 @@ if ($state.version -ne $version -or $state.customSetting -ne 'preservar') { thro
 & (Join-Path $package 'scripts/update-gamb-maestro.ps1') -StateFile $stateFile -RollbackLatest -Approve
 $restored = Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json
 if ($restored.version -ne '1.0.1' -or !(Test-Path -LiteralPath $marker)) { throw 'Rollback da atualizacao falhou.' }
-Write-Host '[OK] 22 skills, configuracao preservada, reinstalacao, update local e rollback verificados.'
+Write-Host "[OK] $($registry.skills.Count) skills, Computer Use, configuracao preservada, reinstalacao, update local e rollback verificados."

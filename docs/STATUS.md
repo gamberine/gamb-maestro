@@ -1,5 +1,19 @@
 # Estado operacional
 
+## Unidade computer-use, 24.11.2026
+
+- id: computer-use-1.1.1; estado: verification.
+- objetivo: incorporar ao GitLab a capacidade local de outubro, atualizada e opcional, e gerar a distribuicao 1.1.1.
+- escopo autorizado: adapter de instrucoes, manifesto, registry, validacao, notas, metadados de versao e publicacao; preservar capacidades existentes.
+- exclusoes: runtime de terceiros, credenciais, politicas do Windows, custo pago, Marketplace e automacao do envio antigo no Portal Sicom.
+- condutor: Codex; workers: nenhum; concorrencia 1; quota/contexto: unknown; sem gasto adicional autorizado.
+- checkpoint: snapshot oficial main a482be7d em pasta nova isolada; perfil instalado 1.1.0 tem 22 skills, adapter 0.1.0 separado; GitLab lista somente v1.0.0.
+- decisao: incorporar como experimental com dependencia Computer Use 26.1117.41037; descartar instalador paralelo e usar recuperacao transacional existente.
+- aceite: checks, testes, build, 23 skills nos pacotes, dependencia local conferida; commit integrado, pipeline e release confirmados separadamente.
+- evidencias locais: check, 73 testes existentes aprovados e um opt-in ignorado, quatro testes do adapter, publicador, Pages, build e empacotamento aprovados; 23 skills nos tres componentes, hashes conferidos e 22 entradas anteriores preservadas. Instalacao/reinstalacao/update/rollback isolados aprovados. Documentacao upstream local validada. Auditoria sem findings high/critical, duas moderadas preexistentes no empacotador.
+- publicacao: regra de protecao exata v1.1.1 preparada no GitLab, criacao limitada a Maintainers; sem permissao nova nem Marketplace habilitado.
+- proximo passo: integrar o diff revisado e verificar pipeline, tag, release e hashes remotos; instalacao local posterior depende da publicacao oficial.
+
 ## Unidade link fixo, 19.11.2026
 
 - objetivo: endereço único para baixar o instalador completo mais recente da main, extensão e skills nos dois editores.

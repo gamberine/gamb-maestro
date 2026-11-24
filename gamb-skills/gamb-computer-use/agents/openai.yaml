@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gamb Computer Use"
+  short_description: "Automacao Windows integrada ao Gamb Maestro"
+  default_prompt: "Use $gamb-computer-use para executar a tarefa autorizada no aplicativo Windows e verificar o resultado."

@@ -58,7 +58,7 @@ for (const file of files) {
     if (!verify.ok || createHash('sha256').update(Buffer.from(await verify.arrayBuffer())).digest('hex') !== hash) throw new Error(`Verificação remota falhou: ${file.name}`);
   }
 }
-const body = {tag_name: tag, name: `Gamb Maestro ${version} | Marco 01.11.2026`, description: await readFile(`docs/RELEASE-${version}.md`, 'utf8'), assets: {links: files.map(({name}) => ({name, url: `${packageBase}/${name}`, direct_asset_path: `/${name}`, link_type: name.endsWith('.json') || name.endsWith('.txt') ? 'other' : 'package'}))}};
+const body = {tag_name: tag, name: `Gamb Maestro ${version}`, description: await readFile(`docs/RELEASE-${version}.md`, 'utf8'), assets: {links: files.map(({name}) => ({name, url: `${packageBase}/${name}`, direct_asset_path: `/${name}`, link_type: name.endsWith('.json') || name.endsWith('.txt') ? 'other' : 'package'}))}};
 if (dryRun) {
   // The published channel exists only in outputs; source remains pending until remote proof.
   channel.publication_status = 'pending-validation';

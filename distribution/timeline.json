@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updated": "2026-10-04",
+  "updated": "2026-11-24",
   "entries": [
     {
       "version": "REV.07 / 0.7.0",
@@ -108,7 +108,7 @@
       "date": "2026-11-01",
       "title": "Marco 01.11.2026",
       "summary": "Distribuição integrada em validação local.",
-      "status": "current",
+      "status": "historical",
       "added": [
         "Distribuição integrada com 22 skills",
         "Inspeção de buffer no host",
@@ -117,6 +117,20 @@
       "removed": [
         "Versão fixa no lançamento",
         "Pesquisa duplicada no pacote instalável"
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-11-24",
+      "status": "current",
+      "title": "Computer Use opcional",
+      "summary": "Adapter Gamb experimental; runtime OpenAI fornecido separadamente pelo host.",
+      "added": [
+        "23a skill: Gamb Computer Use",
+        "Manifesto com dependencia revisada e validacao de integridade"
+      ],
+      "removed": [
+        "Necessidade de instalador paralelo para a integracao local"
       ]
     }
   ]

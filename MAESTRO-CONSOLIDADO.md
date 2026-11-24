@@ -1,3 +1,7 @@
+# Atualizacao 1.1.1, 24.11.2026
+
+Gamb Computer Use 0.2.0 incorporado como adapter opcional/experimental, sem runtime de terceiros no pacote. Catalogo com 23 skills; nucleo e capacidades anteriores preservados. [Notas](docs/RELEASE-1.1.1.md) e [validacao](docs/VALIDACAO-1.1.1.md). O marco abaixo permanece como historico da base 1.1.0.
+
 # Gamb Maestro 1.1.0 | Marco 01.11.2026
 
 Corte funcional aprovado: 1 de novembro de 2026. Código reconciliado no worktree isolado 54ec, branch codex/marco-01-11-2026. GitLab permanece fonte oficial. Entrega local validada; release pública, Marketplace e atualização dos perfis reais são gates separados.

@@ -1,8 +1,8 @@
 {
   "ecosystem": "gamb-maestro",
-  "version": "1.1.0",
-  "revision": "MARCO-01.11.2026",
-  "updated": "2026-11-01",
+  "version": "1.1.1",
+  "revision": "COMPUTER-USE-2026.11.24",
+  "updated": "2026-11-24",
   "skills": [
     {
       "name": "gamb-maestro",
@@ -372,6 +372,26 @@
       "source": {
         "type": "maestro",
         "origin": "user-rule"
+      }
+    },
+    {
+      "name": "gamb-computer-use",
+      "displayNamePtBr": "Gamb Computer Use",
+      "descriptionPtBr": "Orquestra interfaces Windows pelo plugin Computer Use da OpenAI, quando disponivel e autorizado.",
+      "type": "skill",
+      "status": "experimental",
+      "version": "0.2.0",
+      "manifest": "gamb-computer-use/capability.json",
+      "capabilities": [
+        "windows-ui-automation",
+        "window-discovery",
+        "accessibility",
+        "screenshots"
+      ],
+      "source": {
+        "type": "GIT_REPOSITORY",
+        "origin": "https://gitlab.com/gamberine/gamb-maestro",
+        "ref": "v1.1.1"
       }
     }
   ]
