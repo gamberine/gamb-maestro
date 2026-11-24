@@ -1,6 +1,6 @@
 {
   "name": "gamb-maestro",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -12,9 +12,9 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "build:pages-data": "node scripts/build-pages-data.mjs",
-    "check": "npm run check --workspaces --if-present && npm run check:pages",
+    "check": "npm run check --workspaces --if-present && npm run check:pages && npm run check:computer-use",
     "check:pages": "node --check public/app.js && node --check scripts/build-pages-data.mjs && node scripts/check-pages.mjs",
-    "test": "npm run test --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present && npm run test:computer-use",
     "test:vscode-integration": "npm run build && node apps/vscode-extension/test/run-integration.cjs",
     "check:release": "node scripts/check-release.mjs",
     "package:release": "npm run check && npm test && npm run check:release && npm run build && node scripts/package-vsix.mjs && node scripts/package-distribution.mjs && node scripts/package-one-click.mjs && node scripts/check-release.mjs --artifacts",
@@ -22,7 +22,9 @@
     "test:release": "node --test scripts/test-release-publisher.mjs",
     "package:setup": "node scripts/package-one-click.mjs",
     "test:setup": "powershell.exe -NoProfile -File scripts/test-global-install.ps1",
-    "test:pages": "node --test scripts/test-pages-downloads.mjs"
+    "test:pages": "node --test scripts/test-pages-downloads.mjs",
+    "check:computer-use": "node scripts/check-computer-use.mjs",
+    "test:computer-use": "node --test scripts/test-computer-use.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

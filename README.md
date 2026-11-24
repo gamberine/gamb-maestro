@@ -1,3 +1,7 @@
+## Atualizacao 24.11.2026, versao 1.1.1
+
+Inclui a capacidade opcional e experimental Gamb Computer Use, elevando o catalogo a 23 skills. O plugin OpenAI permanece dependencia externa do host. [Notas e limites](docs/RELEASE-1.1.1.md).
+
 # Gamb Maestro: instalação completa simplificada
 
 **[Baixar o instalador único para Windows](https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view)**
@@ -10,7 +14,7 @@ Este é o método principal de distribuição. Novas versões devem gerar o CMD 
 
 [Consolidação canônica](MAESTRO-CONSOLIDADO.md), [publicação por tag](docs/PUBLICACAO.md) e [notas da versão](docs/RELEASE-1.1.0.md).
 
-## Gamb Maestro 1.1.0
+## Gamb Maestro 1.1.1
 
 Este repositório público contém o runtime, a extensão VS Code, as skills Gamb distribuíveis e a documentação operacional. Ferramentas internas de desenvolvimento e materiais históricos não fazem parte da distribuição pública.
 
@@ -37,7 +41,7 @@ O instalador completo reúne extensão e skills e limpa versões anteriores gere
 ## Componentes
 
 - `packages/core`: registry, roteamento, execução delegada, cápsulas de contexto, checkpoints e adaptadores.
-- `apps/vscode-extension`: Painel Gamb Maestro 1.1.0, SecretStorage e controles por perfil.
+- `apps/vscode-extension`: Painel Gamb Maestro 1.1.1, SecretStorage e controles por perfil.
 - `gamb-skills`: skills oficiais do ecossistema.
 - `distribution`: canal estável, manifests e documentação de instalação.
 - `public`: apresentação viva do Universo Gamb Maestro para GitLab Pages.

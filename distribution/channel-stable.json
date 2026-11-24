@@ -1,35 +1,35 @@
 {
   "channel": "stable",
   "ecosystem": "gamb-maestro",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publication_status": "pending-validation",
   "platforms": [
     "windows-x64"
   ],
-  "release_page": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.0",
-  "release_tag": "v1.1.0",
-  "installer_artifact": "gamb-maestro-1.1.0-windows.zip",
-  "extension_artifact": "gamb-maestro-vscode-1.1.0.vsix",
-  "skills_artifact": "gamb-maestro-skills-1.1.0.zip",
+  "release_page": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1",
+  "release_tag": "v1.1.1",
+  "installer_artifact": "gamb-maestro-1.1.1-windows.zip",
+  "extension_artifact": "gamb-maestro-vscode-1.1.1.vsix",
+  "skills_artifact": "gamb-maestro-skills-1.1.1.zip",
   "manifest": {
     "artifact": "MANIFEST-SHA256.txt",
-    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.0/downloads/MANIFEST-SHA256.txt"
+    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1/downloads/MANIFEST-SHA256.txt"
   },
   "components": {
     "windows": {
-      "version": "1.1.0",
-      "artifact": "gamb-maestro-1.1.0-windows.zip",
-      "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.0/downloads/gamb-maestro-1.1.0-windows.zip"
+      "version": "1.1.1",
+      "artifact": "gamb-maestro-1.1.1-windows.zip",
+      "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1/downloads/gamb-maestro-1.1.1-windows.zip"
     },
     "vsix": {
-      "version": "1.1.0",
-      "artifact": "gamb-maestro-vscode-1.1.0.vsix",
-      "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.0/downloads/gamb-maestro-vscode-1.1.0.vsix"
+      "version": "1.1.1",
+      "artifact": "gamb-maestro-vscode-1.1.1.vsix",
+      "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1/downloads/gamb-maestro-vscode-1.1.1.vsix"
     },
     "skills": {
-      "version": "1.1.0",
-      "artifact": "gamb-maestro-skills-1.1.0.zip",
-      "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.0/downloads/gamb-maestro-skills-1.1.0.zip"
+      "version": "1.1.1",
+      "artifact": "gamb-maestro-skills-1.1.1.zip",
+      "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1/downloads/gamb-maestro-skills-1.1.1.zip"
     }
   },
   "update_policy": "notify-before-install",

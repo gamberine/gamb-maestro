@@ -1,4 +1,4 @@
-# Instalação do Painel e do Universo Gamb Maestro 1.1.0
+# Instalação do Painel e do Universo Gamb Maestro 1.1.1
 
 O **Universo Gamb Maestro** é o ecossistema completo de skills, runtime, providers, guards, automações e qualidade. O **Painel Gamb Maestro** é a instalação dashboard no VS Code usada para controlar e configurar esse universo.
 
@@ -6,13 +6,13 @@ O **Universo Gamb Maestro** é o ecossistema completo de skills, runtime, provid
 
 **[Baixar instalação completa](https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view)**
 
-Feche VS Code e Antigravity, baixe o CMD e execute com dois cliques. Ele instala extensão e 22 skills nos perfis globais do usuário atual, com limpeza das versões antigas gerenciadas. Não precisa extrair nem abrir o PowerShell manualmente. [Detalhes e limites](docs/INSTALADOR-UNICO.md).
+Feche VS Code e Antigravity, baixe o CMD e execute com dois cliques. Ele instala extensão e 23 skills nos perfis globais do usuário atual, com limpeza das versões antigas gerenciadas. Não precisa extrair nem abrir o PowerShell manualmente. [Detalhes e limites](docs/INSTALADOR-UNICO.md).
 
 O arquivo único completo é o padrão das novas versões. As instruções abaixo descrevem alternativas avançadas e compatibilidade.
 
 ## Pacote inicial alternativo
 
-Baixe `gamb-maestro-1.1.0-windows.zip`, valide o arquivo `MANIFEST-SHA256.txt`, extraia e execute:
+Baixe `gamb-maestro-1.1.1-windows.zip`, valide o arquivo `MANIFEST-SHA256.txt`, extraia e execute:
 
 ```powershell
 .\install.ps1
@@ -56,4 +56,4 @@ Para restaurar manualmente o backup mais recente:
 
 ## Marco 01.11.2026
 
-O ZIP integrado contém painel e 22 skills. O VSIX contém skills passivas e não as instala globalmente. Publicação e automação: docs/PUBLICACAO.md. Instalação preserva propriedades locais do estado; rebaixamento exige rollback explícito.
+O ZIP integrado contém painel e 23 skills. O VSIX contém skills passivas e não as instala globalmente. Publicação e automação: docs/PUBLICACAO.md. Instalação preserva propriedades locais do estado; rebaixamento exige rollback explícito.

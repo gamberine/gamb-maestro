@@ -1,3 +1,9 @@
+# 1.1.1 | 24.11.2026
+
+- Incorpora Gamb Computer Use 0.2.0 como capacidade opcional e experimental.
+- Catalogo com 23 skills, dependencia OpenAI explicita e testes de integridade.
+- Usa instalacao e rollback transacionais existentes. Ver docs/RELEASE-1.1.1.md.
+
 # 1.1.0 | Marco 01.11.2026
 
 Skills reconciliadas, observabilidade preservada, distribuição única e lançamento por tag protegida. Inspeção de buffer no host. Ver docs/RELEASE-1.1.0.md.

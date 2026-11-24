@@ -1,6 +1,6 @@
 # Lançamento e atualização
 
-GitLab é a fonte oficial. `npm run package:release` valida e gera núcleo empacotado no VSIX, 22 skills, ZIP Windows integrado e manifesto SHA-256. `node scripts/publish-release.mjs --dry-run` verifica os arquivos e simula o plano, sem rede nem criação de release.
+GitLab é a fonte oficial. `npm run package:release` valida e gera núcleo empacotado no VSIX, as skills cadastradas no registry, ZIP Windows integrado e manifesto SHA-256. `node scripts/publish-release.mjs --dry-run` verifica os arquivos e simula o plano, sem rede nem criação de release.
 
 Após revisão e commit, `npm run release:tag -- --push` cria uma tag nova correspondente ao manifest e a envia ao origin. O comando recusa árvore de trabalho pendente e tag existente. Não faz commit, merge, force push nem publica em cada salvamento.
 
