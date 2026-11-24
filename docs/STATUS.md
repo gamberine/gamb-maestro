@@ -2,7 +2,7 @@
 
 ## Unidade computer-use, 24.11.2026
 
-- id: computer-use-1.1.1; estado: verification.
+- id: computer-use-1.1.1; estado: done para incorporacao e publicacao.
 - objetivo: incorporar ao GitLab a capacidade local de outubro, atualizada e opcional, e gerar a distribuicao 1.1.1.
 - escopo autorizado: adapter de instrucoes, manifesto, registry, validacao, notas, metadados de versao e publicacao; preservar capacidades existentes.
 - exclusoes: runtime de terceiros, credenciais, politicas do Windows, custo pago, Marketplace e automacao do envio antigo no Portal Sicom.
@@ -11,8 +11,10 @@
 - decisao: incorporar como experimental com dependencia Computer Use 26.1117.41037; descartar instalador paralelo e usar recuperacao transacional existente.
 - aceite: checks, testes, build, 23 skills nos pacotes, dependencia local conferida; commit integrado, pipeline e release confirmados separadamente.
 - evidencias locais: check, 73 testes existentes aprovados e um opt-in ignorado, quatro testes do adapter, publicador, Pages, build e empacotamento aprovados; 23 skills nos tres componentes, hashes conferidos e 22 entradas anteriores preservadas. Instalacao/reinstalacao/update/rollback isolados aprovados. Documentacao upstream local validada. Auditoria sem findings high/critical, duas moderadas preexistentes no empacotador.
-- publicacao: regra de protecao exata v1.1.1 preparada no GitLab, criacao limitada a Maintainers; sem permissao nova nem Marketplace habilitado.
-- proximo passo: integrar o diff revisado e verificar pipeline, tag, release e hashes remotos; instalacao local posterior depende da publicacao oficial.
+- publicacao: MR !2 integrada no commit a4e52124a94c8f239de091e2456f7ab4c80cec02. Pipeline de revisao 3109148514, main 3109156587 e lancamento 3109158713 aprovados. Tag v1.1.1 protegida, criacao limitada a Maintainers; sem permissao nova nem Marketplace habilitado.
+- evidencia externa: https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1 ; oito assets baixados do Generic Package Registry, cinco payloads conferidos contra os dois manifestos SHA-256; canal da release com publication_status=published. Fonte do canal continua pending-validation por contrato.
+- instalacao em uso: permanece 1.1.0, sem mudanca de perfil real nesta unidade; o verificador reconheceu 1.1.1 disponivel. Captura/input por @oai/sky continuam nao verificados.
+- proximo passo: atualizar a instalacao local para a release oficial quando solicitado; testes operacionais de interface exigem uma tarefa permitida e dependencia disponivel.
 
 ## Unidade link fixo, 19.11.2026
 
