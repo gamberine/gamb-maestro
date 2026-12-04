@@ -27,7 +27,7 @@ Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute
 6. Aplique `gamb-reuse` antes de criar código/componente/CSS.
 7. Consulte `gamb-continuity-guard` antes e durante tarefas longas.
 8. Se a tarefa cria, importa ou altera uma capacidade do ecossistema, use `gamb-capability-admin`.
-9. Escolha sub-skill especializada pelo registry. Para preparar ou publicar uma versão, encaminhe à [gamb-maestro-release](../gamb-maestro-release/SKILL.md). Essa escolha não autoriza publicar.
+9. Escolha sub-skill especializada pelo registry. Para inventariar pendências de Git no preparo de uma entrega ou para publicar uma versão, encaminhe à [gamb-git-task](../gamb-git-task/SKILL.md). Essa escolha não autoriza publicar.
 10. Escolha provider por sensibilidade, capability, quota confiável, custo e complexidade.
 11. Execute uma unidade verificável.
 12. Rode validações e gates aplicáveis.

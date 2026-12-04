@@ -21,8 +21,8 @@
       }
     },
     {
-      "name": "gamb-maestro-release",
-      "displayNamePtBr": "Gamb Maestro Release",
+      "name": "gamb-git-task",
+      "displayNamePtBr": "Gamb GitTask",
       "descriptionPtBr": "Orquestra o fechamento de releases: inventário Git, documentação, CI, merge, tag, integridade e distribuição.",
       "status": "active",
       "version": "1.0.0",
