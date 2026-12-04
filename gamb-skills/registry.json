@@ -21,6 +21,25 @@
       }
     },
     {
+      "name": "gamb-maestro-release",
+      "displayNamePtBr": "Gamb Maestro Release",
+      "descriptionPtBr": "Orquestra o fechamento de releases: inventário Git, documentação, CI, merge, tag, integridade e distribuição.",
+      "status": "active",
+      "version": "1.0.0",
+      "capabilities": [
+        "release",
+        "git-inventory",
+        "merge-gate",
+        "release-docs",
+        "artifact-verification",
+        "distribution"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
+      }
+    },
+    {
       "name": "gamb-capability-admin",
       "displayNamePtBr": "Gamb Administração de Capacidades",
       "descriptionPtBr": "Administra inclusão, validação, atualização e reversão de capacidades.",
