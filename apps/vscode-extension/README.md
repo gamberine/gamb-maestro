@@ -13,3 +13,9 @@ Requer VS Code 1.100 ou superior. Compatibilidade com outros hosts deve ser test
 Configurações do painel e credenciais existentes permanecem no perfil do editor. Credenciais inseridas no painel usam SecretStorage. Não há telemetria externa adicionada por esta versão.
 
 Consulte o guia incluído para limites e a licença do titular para condições de uso.
+
+## Catálogo de skills
+
+Abra **Gamb Maestro → Catálogo de skills** na barra lateral. Cada linha descreve uma skill do pacote. Passe o mouse para ver seu estado em cada destino. Use Ctrl ou Cmd para selecionar várias e acione **Usar skills selecionadas**. No chat, cole a chamada copiada. No terminal, selecione primeiro a sessão do agente e complete a tarefa antes de pressionar Enter.
+
+A primeira ativação distribui o pacote incluído no VSIX. Arquivos divergentes são indicados no catálogo. **Buscar e instalar atualização** consulta a release publicada no GitLab, confere o SHA-256 do VSIX e solicita a instalação no editor atual. Recarregue a janela para sincronizar as skills.

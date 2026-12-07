@@ -34,6 +34,10 @@ Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute
 13. Produza evidência, status e próximo passo único.
 14. Use `gamb-handoff` em troca de janela/provider/agente.
 
+## Coordenação das sub-skills
+
+Ao receber uma chamada a @gamb-maestro, identifique as skills selecionadas e as dependências necessárias à tarefa. Resolva cada nome pelo catálogo de skills disponível no host, leia o SKILL.md correspondente e carregue recursos sob demanda. Ordene as etapas pelas dependências e passe o resultado verificável de cada etapa à próxima. Se uma skill obrigatória estiver ausente, informe o nome e o host e sinalize a etapa bloqueada. Use MCPs ou providers quando uma etapa exigir suas ferramentas. Ao concluir, indique quais skills foram aplicadas e a evidência de execução.
+
 ## Invariantes
 
 - RE-READ BEFORE EDIT.
