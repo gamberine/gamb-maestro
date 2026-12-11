@@ -114,7 +114,7 @@
       "displayNamePtBr": "Gamb Segurança",
       "descriptionPtBr": "Aplica verificações de segurança adaptadas à tecnologia e ao risco.",
       "status": "experimental",
-      "version": "0.9.0",
+      "version": "2.0.0",
       "capabilities": [
         "appsec",
         "security-gates",
