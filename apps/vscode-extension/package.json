@@ -73,6 +73,12 @@
     "configuration": {
       "title": "Gamb Maestro",
       "properties": {
+        "gambMaestro.syncTaskMetadata": {
+          "type": "boolean",
+          "scope": "application",
+          "default": false,
+          "description": "Opt-in para levar metadados de tarefas ao Settings Sync do editor. Habilite somente se a política do ambiente permitir. Requer recarregar o editor."
+        },
         "gambMaestro.antigravityPriority": {
           "type": "boolean",
           "default": true,

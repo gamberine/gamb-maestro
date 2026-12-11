@@ -26,9 +26,19 @@ function task(id: string, updatedAt: string, objective = 'Objetivo seguro'): Tas
 afterEach(async () => { await Promise.all(tempDirs.splice(0).map((directory) => rm(directory, {recursive: true, force: true}))); });
 
 describe('TaskSyncService', () => {
+  it('não sincroniza tarefas sem escolha explícita do usuário', async () => {
+    const state = new FakeMemento();
+    state.values.set(TASKS_SYNC_KEY, [task('remote', '2026-09-28T11:00:00.000Z')]);
+    const service = new TaskSyncService(state, await createStore(), 'maestro');
+    service.register();
+    expect(state.syncedKeys).toEqual([]);
+    expect(await service.reconcile()).toEqual([]);
+    expect((state.values.get(TASKS_SYNC_KEY) as TaskRecord[]).map(item => item.id)).toEqual(['remote']);
+  });
+
   it('registra somente a chave de metadados no Settings Sync', async () => {
     const state = new FakeMemento();
-    const service = new TaskSyncService(state, await createStore(), 'maestro');
+    const service = new TaskSyncService(state, await createStore(), 'maestro', true);
     service.register();
     expect(state.syncedKeys).toEqual([TASKS_SYNC_KEY]);
   });
@@ -40,7 +50,7 @@ describe('TaskSyncService', () => {
     const state = new FakeMemento();
     state.values.set(TASKS_SYNC_KEY, [task('shared', '2026-09-28T11:00:00.000Z', 'Remoto novo'), task('remote-only', '2026-09-28T09:00:00.000Z')]);
 
-    const merged = await new TaskSyncService(state, store, 'maestro').reconcile();
+    const merged = await new TaskSyncService(state, store, 'maestro', true).reconcile();
 
     expect(merged.map(({id}) => id).sort()).toEqual(['local-only', 'remote-only', 'shared']);
     expect((await store.getTask('shared'))?.objective).toBe('Remoto novo');
@@ -53,7 +63,7 @@ describe('TaskSyncService', () => {
     const state = new FakeMemento();
     state.values.set(TASKS_SYNC_KEY, [task('shared', '2026-09-28T11:00:00.000Z', 'Remoto antigo')]);
 
-    await new TaskSyncService(state, store, 'maestro').reconcile();
+    await new TaskSyncService(state, store, 'maestro', true).reconcile();
 
     const synchronized = state.values.get(TASKS_SYNC_KEY) as TaskRecord[];
     expect(synchronized[0]?.objective).toBe('Local vencedor');
@@ -74,7 +84,7 @@ describe('TaskSyncService', () => {
     const state = new FakeMemento();
     state.values.set(TASKS_SYNC_KEY, [other]);
 
-    const visible = await new TaskSyncService(state, store, 'maestro').reconcile();
+    const visible = await new TaskSyncService(state, store, 'maestro', true).reconcile();
 
     expect(visible.map(({id}) => id)).toEqual(['local']);
     expect((state.values.get(TASKS_SYNC_KEY) as TaskRecord[]).map(({id}) => id).sort()).toEqual(['local', 'other']);
