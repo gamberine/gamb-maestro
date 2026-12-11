@@ -1,6 +1,6 @@
 {
   "ecosystem": "gamb-maestro",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "revision": "COMPUTER-USE-2026.11.24",
   "updated": "2026-11-24",
   "skills": [
@@ -410,7 +410,7 @@
       "source": {
         "type": "GIT_REPOSITORY",
         "origin": "https://gitlab.com/gamberine/gamb-maestro",
-        "ref": "v1.1.1"
+        "ref": "v1.2.0"
       }
     }
   ]

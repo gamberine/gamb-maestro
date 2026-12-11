@@ -1,3 +1,9 @@
+## 1.2.0
+
+- Gamb Security 2.0 e referência de validação WordPress.
+- Catálogo de skills e atualização pelo editor.
+- Gamb GitTask para revisão e distribuição de releases.
+
 # 1.1.1 | 24.11.2026
 
 - Incorpora Gamb Computer Use 0.2.0 como capacidade opcional e experimental.

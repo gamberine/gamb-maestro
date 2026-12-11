@@ -3,7 +3,7 @@
   "publisher": "gamberine",
   "displayName": "Painel Gamb Maestro",
   "description": "Dashboard de controle e configuração do Universo Gamb Maestro.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "repository": {
     "type": "git",
@@ -118,7 +118,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@gamb-maestro/core": "1.1.1"
+    "@gamb-maestro/core": "1.2.0"
   },
   "files": [
     "dist/extension.cjs",
