@@ -25,3 +25,5 @@ export * from './context/context-state-store.js';
 export * from './context/context-envelope.js';
 export * from './state/atomic-json-file.js';
 export * from './authorization/execution-contract.js';
+export * from './remote/dispatch-worker.js';
+export * from './remote/https-dispatch-transport.js';
