@@ -1,0 +1,85 @@
+name: Maestro
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 8 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run package:release
+      - run: npm run test:release && npm run test:pages && node scripts/publish-release.mjs --dry-run
+      - run: npm audit --audit-level=high
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution
+          path: |
+            outputs/*.vsix
+            outputs/*.cmd
+            outputs/*.zip
+            outputs/*SHA256.txt
+            outputs/gamb-domain-*.json
+          retention-days: 7
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') && github.ref_protected
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: outputs
+      - run: node scripts/publish-release.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+  marketplace:
+    if: vars.GAMB_MARKETPLACE_ENABLED == 'true'
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: outputs
+      - run: npm ci --ignore-scripts && node scripts/publish-marketplace.mjs
+        env:
+          GAMB_MARKETPLACE_ENABLED: 'true'
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+  editorial-sources:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/review-editorial.mjs > editorial-source-review.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-source-review
+          path: editorial-source-review.json
