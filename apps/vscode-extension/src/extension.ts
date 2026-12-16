@@ -1,3 +1,4 @@
+import {registerSkills} from './skill-catalog.js';
 import {registerEditorInspection} from './editor-inspection.js';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {execFile} from 'node:child_process';
@@ -163,6 +164,7 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
 }
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
+  void registerSkills(context).catch(error => vscode.window.showErrorMessage('Catálogo Gamb: ' + String(error)));
   if (!context.globalState.get<boolean>('gambMaestro.cursor.orderMigrated', false)) {
     const order = context.globalState.get<string[]>(CONDUCTOR_ORDER_KEY, [...DEFAULT_CONDUCTOR_ORDER]);
     await context.globalState.update(CONDUCTOR_ORDER_KEY, includeCursorInConductorOrder(order));

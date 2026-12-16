@@ -1,24 +1,24 @@
 {
-  "version": "1.1.1",
+  "version": "1.2.0",
   "default_method": "standalone-windows",
   "primary": {
     "artifact": "Instalar-Gamb-Maestro.cmd",
     "url": "https://gamb-maestro-a99c98.gitlab.io/downloads/Instalar-Gamb-Maestro.cmd"
   },
   "alternative": {
-    "artifact": "gamb-maestro-1.1.1-instalacao-unica.zip",
-    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1/downloads/gamb-maestro-1.1.1-instalacao-unica.zip"
+    "artifact": "gamb-maestro-1.2.0-instalacao-unica.zip",
+    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.2.0/downloads/gamb-maestro-1.2.0-instalacao-unica.zip"
   },
   "manifest": {
     "artifact": "MANIFEST-INSTALADOR-SHA256.txt",
-    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1/downloads/MANIFEST-INSTALADOR-SHA256.txt"
+    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.2.0/downloads/MANIFEST-INSTALADOR-SHA256.txt"
   },
   "skills": {
-    "artifact": "gamb-maestro-skills-1.1.1.zip",
-    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1/downloads/gamb-maestro-skills-1.1.1.zip"
+    "artifact": "gamb-maestro-skills-1.2.0.zip",
+    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.2.0/downloads/gamb-maestro-skills-1.2.0.zip"
   },
   "vsix": {
-    "artifact": "gamb-maestro-vscode-1.1.1.vsix",
-    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1/downloads/gamb-maestro-vscode-1.1.1.vsix"
+    "artifact": "gamb-maestro-vscode-1.2.0.vsix",
+    "url": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.2.0/downloads/gamb-maestro-vscode-1.2.0.vsix"
   }
 }

@@ -3,7 +3,7 @@
   "publisher": "gamberine",
   "displayName": "Painel Gamb Maestro",
   "description": "Dashboard de controle e configuração do Universo Gamb Maestro.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "repository": {
     "type": "git",
@@ -36,6 +36,16 @@
       {
         "command": "gambMaestro.inspectEditor",
         "title": "Gamb Maestro: Inspecionar buffer antes de editar"
+      },
+      {
+        "command": "gambMaestro.useSkills",
+        "title": "Usar skills selecionadas",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "gambMaestro.updateSkills",
+        "title": "Buscar e instalar atualização",
+        "icon": "$(cloud-download)"
       }
     ],
     "viewsContainers": {
@@ -53,6 +63,10 @@
           "type": "webview",
           "id": "gambMaestro.dashboardView",
           "name": "Painel Gamb Maestro"
+        },
+        {
+          "id": "gambMaestro.skills",
+          "name": "Catálogo de skills"
         }
       ]
     },
@@ -81,6 +95,20 @@
           "description": "Identidade estável do projeto usada para sincronizar somente suas tarefas entre computadores. Use o mesmo valor nos workspaces equivalentes."
         }
       }
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "gambMaestro.useSkills",
+          "when": "view == gambMaestro.skills",
+          "group": "navigation"
+        },
+        {
+          "command": "gambMaestro.updateSkills",
+          "when": "view == gambMaestro.skills",
+          "group": "navigation"
+        }
+      ]
     }
   },
   "scripts": {
@@ -90,7 +118,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@gamb-maestro/core": "1.1.1"
+    "@gamb-maestro/core": "1.2.0"
   },
   "files": [
     "dist/extension.cjs",

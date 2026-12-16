@@ -11,8 +11,8 @@ $vsix = Join-Path $PackageRoot "gamb-maestro-vscode-$version.vsix"
 if (!(Test-Path -LiteralPath $vsix)) { throw 'Pacote incompleto: VSIX ausente.' }
 $profileRoot = if ($IsolatedRoot) { [IO.Path]::GetFullPath($IsolatedRoot) } else { $env:USERPROFILE }
 $stateRoot = Join-Path $profileRoot '.gamb-maestro'
-$skillRoots = @((Join-Path $profileRoot '.codex/skills'), (Join-Path $profileRoot '.gemini/config/skills'))
-$legacyRoots = @('.gemini/antigravity/skills','.gemini/antigravity-cli/skills','.gemini/skills') | ForEach-Object { Join-Path $profileRoot $_ }
+$skillRoots = @((Join-Path $profileRoot '.codex/skills'), (Join-Path $profileRoot '.gemini/config/skills'), (Join-Path $profileRoot '.agents/skills'), (Join-Path $profileRoot '.gemini/skills'))
+$legacyRoots = @('.gemini/antigravity/skills','.gemini/antigravity-cli/skills') | ForEach-Object { Join-Path $profileRoot $_ }
 if (!$IsolatedRoot -and $env:CODEX_HOME) { $skillRoots += Join-Path $env:CODEX_HOME 'skills' }
 $skillRoots = @($skillRoots | Select-Object -Unique)
 $managedNames = @($registry.skills | ForEach-Object { [string]$_.name })

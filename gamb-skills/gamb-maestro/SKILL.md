@@ -27,12 +27,16 @@ Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute
 6. Aplique `gamb-reuse` antes de criar código/componente/CSS.
 7. Consulte `gamb-continuity-guard` antes e durante tarefas longas.
 8. Se a tarefa cria, importa ou altera uma capacidade do ecossistema, use `gamb-capability-admin`.
-9. Escolha sub-skill especializada pelo registry.
+9. Escolha sub-skill especializada pelo registry. Para inventariar pendências de Git no preparo de uma entrega ou para publicar uma versão, encaminhe à [gamb-git-task](../gamb-git-task/SKILL.md). Essa escolha não autoriza publicar.
 10. Escolha provider por sensibilidade, capability, quota confiável, custo e complexidade.
 11. Execute uma unidade verificável.
 12. Rode validações e gates aplicáveis.
 13. Produza evidência, status e próximo passo único.
 14. Use `gamb-handoff` em troca de janela/provider/agente.
+
+## Coordenação das sub-skills
+
+Ao receber uma chamada a @gamb-maestro, identifique as skills selecionadas e as dependências necessárias à tarefa. Resolva cada nome pelo catálogo de skills disponível no host, leia o SKILL.md correspondente e carregue recursos sob demanda. Ordene as etapas pelas dependências e passe o resultado verificável de cada etapa à próxima. Se uma skill obrigatória estiver ausente, informe o nome e o host e sinalize a etapa bloqueada. Use MCPs ou providers quando uma etapa exigir suas ferramentas. Ao concluir, indique quais skills foram aplicadas e a evidência de execução.
 
 ## Invariantes
 

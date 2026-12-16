@@ -1,3 +1,7 @@
+## Gamb Maestro 1.2.0
+
+A versão reúne Gamb Security 2.0, o catálogo do editor e a esteira Gamb GitTask. A distribuição continua no GitLab. Consulte as [notas da versão](docs/RELEASE-1.2.0.md).
+
 ## Atualizacao 24.11.2026, versao 1.1.1
 
 Inclui a capacidade opcional e experimental Gamb Computer Use, elevando o catalogo a 23 skills. O plugin OpenAI permanece dependencia externa do host. [Notas e limites](docs/RELEASE-1.1.1.md).
