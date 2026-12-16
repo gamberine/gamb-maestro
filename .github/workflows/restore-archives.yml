@@ -1,0 +1,39 @@
+name: Restore historical release assets
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 62bdbd9230183b4c322f89c52fad03ff36ef5985
+          path: archive
+          persist-credentials: false
+      - name: Restore verified artifacts and the GitHub channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for tag in v1.0.0 v1.1.1; do
+            (
+              cd "archive/$tag"
+              sha256sum --check MANIFEST-SHA256.txt
+              if test -f MANIFEST-INSTALADOR-SHA256.txt; then sha256sum --check MANIFEST-INSTALADOR-SHA256.txt; fi
+              if test -f channel-stable.json; then
+                mv channel-stable.json channel-original-gitlab.json
+                cp "$GITHUB_WORKSPACE/distribution/github-stable.json" channel-stable.json
+              fi
+              for file in *; do
+                digest="sha256:$(sha256sum "$file" | cut -d ' ' -f 1)"
+                remote="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" | jq -r --arg name "$file" '.assets[] | select(.name == $name) | .digest')"
+                if test -z "$remote"; then gh release upload "$tag" "$file" --repo "$GITHUB_REPOSITORY"; fi
+                gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" | jq -e --arg name "$file" --arg digest "$digest" 'any(.assets[]; .name == $name and .digest == $digest)'
+              done
+            )
+          done
