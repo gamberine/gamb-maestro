@@ -1,0 +1,9 @@
+# De cada cem {#sec-base}
+
+Você está diante de dois cadernos. Um custa R$ 40 e tem desconto de 25%. O outro custa R$ 32 e tem desconto de 10%. Qual sai mais barato? Para decidir, basta saber multiplicar e dividir. Ao fim deste guia, você poderá calcular o preço final e explicar sua escolha.
+
+Porcentagem é uma fração de cem. Podemos dividir o preço de R$ 40 em quatro partes de R$ 10. Retirar uma parte significa retirar um quarto do preço, ou 25%. Restam três partes, ou R$ 30.
+
+![Uma das quatro partes iguais representa o desconto.](quartos.png){fig-alt="Quatro blocos de dez reais. O primeiro tem listras e representa o desconto. Os outros três representam os trinta reais a pagar."}
+
+**Experimente.** Uma mochila de R$ 80 tem o mesmo desconto de 25%. Quanto você economiza? Divida 80 por quatro. Cada parte vale R$ 20, portanto o desconto é R$ 20 e o preço final é R$ 60.

@@ -38,6 +38,12 @@ Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute
 
 Ao receber uma chamada a @gamb-maestro, identifique as skills selecionadas e as dependências necessárias à tarefa. Resolva cada nome pelo catálogo de skills disponível no host, leia o SKILL.md correspondente e carregue recursos sob demanda. Ordene as etapas pelas dependências e passe o resultado verificável de cada etapa à próxima. Se uma skill obrigatória estiver ausente, informe o nome e o host e sinalize a etapa bloqueada. Use MCPs ou providers quando uma etapa exigir suas ferramentas. Ao concluir, indique quais skills foram aplicadas e a evidência de execução.
 
+## Domínios e retomada
+
+Ao receber uma demanda de e-book, Kindle ou material didático, selecione o braço Editorial e abra apenas gamb-editorial. Para outros temas siga o catálogo habitual. O agente do domínio opera sob o contrato e o condutor da tarefa.
+
+Todo host pode usar a instrução canônica por nome ou executar `node portable.mjs read NOME` nesta pasta instalada para obter o envelope textual. As capacidades declaradas pelo executor descrevem disponibilidade. A autorização de execução vem do contrato da tarefa. Consulte o checkpoint e as técnicas verificadas do mesmo projeto antes de repetir uma etapa. Ao fechar cada execução registre resultado e evidência pelo comando `record` descrito em `portable.mjs help`.
+
 ## Invariantes
 
 - RE-READ BEFORE EDIT.

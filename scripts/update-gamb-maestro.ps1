@@ -2,7 +2,7 @@
 param(
   [ValidateSet('vsix','skills','windows')][string[]]$Component = @('vsix','skills','windows'),
   [string]$StateFile = (Join-Path $env:USERPROFILE '.gamb-maestro\install.json'),
-  [string]$ChannelUrl = 'https://gitlab.com/gamberine/gamb-maestro/-/releases/permalink/latest/downloads/channel-stable.json',
+  [string]$ChannelUrl = 'https://github.com/gamberine/gamb-maestro/releases/latest/download/channel-stable.json',
   [string]$ChannelFile,
   [string]$CodeCommand = 'code',
   [switch]$Approve,
@@ -26,7 +26,7 @@ if ($RollbackLatest) {
 }
 
 if (!$Approve) { throw 'Nenhum download ou instalacao foi feito. Confirme explicitamente com -Approve.' }
-$channel = if ($ChannelFile) { Get-Content -LiteralPath $ChannelFile -Raw | ConvertFrom-Json } else { Invoke-RestMethod -Uri $ChannelUrl -TimeoutSec 30 }
+$channel = if ($ChannelFile) { Get-Content -LiteralPath $ChannelFile -Raw | ConvertFrom-Json } else { Get-GambReleaseChannel $ChannelUrl }
 if ($channel.PSObject.Properties['publication_status'] -and [string]$channel.publication_status -ne 'published') { throw 'Canal ainda nao publicado. Atualizacao bloqueada.' }
 if ([string]$channel.update_policy -ne 'notify-before-install') { throw 'Politica de atualizacao do canal nao e compativel.' }
 if (-not $channel.manifest.url) { throw 'Canal sem URL do manifesto SHA-256.' }
@@ -59,6 +59,8 @@ try {
       $registry = Get-Content -LiteralPath $registryPath -Raw | ConvertFrom-Json
       $codexHome = if ($state.codexHome) { [string]$state.codexHome } elseif ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' }
       $skillsTarget = Join-Path $codexHome 'skills'
+$knownFile = (Join-Path $expanded 'previous-skill-hashes.json')
+$knownFiles = if (Test-Path -LiteralPath $knownFile) { Get-Content -LiteralPath $knownFile -Raw | ConvertFrom-Json }
       foreach ($skill in $registry.skills) {
         if ([string]$skill.name -notmatch '^gamb-[a-z0-9-]+$') { throw 'Nome de skill invalido no pacote.' }
         $source = Join-Path $expanded ([string]$skill.name)
@@ -69,6 +71,7 @@ try {
         if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
         New-Item -ItemType Directory -Force -Path $skillsTarget | Out-Null
         Copy-Item -LiteralPath $source -Destination $target -Recurse -Force
+        Restore-GambLocalEdits $entry.backup $target $skill.name $knownFiles
       }
     }
     elseif ($name -eq 'vsix') {

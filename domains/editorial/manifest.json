@@ -1,0 +1,11 @@
+{
+  "id": "editorial",
+  "version": "0.1.0",
+  "stages": {
+    "pauta": {"files":["stages/pauta.md"],"requires":["text"],"output":"Pauta, objetivos e inventário de fontes"},
+    "autoria": {"files":["stages/autoria.md"],"requires":["text"],"output":"Capítulos e revisão didática"},
+    "producao": {"files":["stages/producao.md"],"requires":["quarto","typst"],"output":"EPUB dinâmico e PDF de apoio"},
+    "qualidade": {"files":["stages/qualidade.md","profiles/kindle.md"],"requires":["epubcheck","ace","kindle-previewer","pdf-render"],"output":"Relatório de aceite por formato"}
+  },
+  "resources": ["sources.json","pilot/_quarto.yml","pilot/index.qmd","pilot/comparar.qmd","pilot/praticar.qmd","pilot/leitura.css","pilot/metadata.xml","pilot/quartos.png","pilot/qa.py","pilot/typst-show.typ"]
+}

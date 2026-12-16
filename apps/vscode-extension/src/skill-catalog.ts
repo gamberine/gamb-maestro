@@ -1,10 +1,12 @@
+import {readSkill} from '@gamb-maestro/core';
 import * as vscode from 'vscode';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
-type Skill = {name: string; descriptionPtBr: string; status: string};
+type Skill = {name: string; descriptionPtBr: string; status: string; domain?: string};
+type Category = {id: string; label: string; master: string};
 const roots = [
   ['Codex', join(homedir(), '.agents', 'skills')],
   ['Antigravity', join(homedir(), '.gemini', 'config', 'skills')],
@@ -46,24 +48,27 @@ async function installSkill(source: string, root: string, name: string, previous
 }
 
 async function updateExtension(context: vscode.ExtensionContext) {
-  const base = 'https://gitlab.com/gamberine/gamb-maestro';
+  const base = 'https://github.com/gamberine/gamb-maestro';
   async function get(url: string) {
     const response = await fetch(url,{signal:AbortSignal.timeout(60000)});
-    if (!response.ok) throw new Error('GitLab HTTP ' + response.status);
+    if (!response.ok) throw new Error('GitHub HTTP ' + response.status);
     return response;
   }
-  const channel = await (await get(base + '/-/releases/permalink/latest/downloads/channel-stable.json')).json() as {version:string;publication_status:string};
+  const latest = await fetch(base + '/releases/latest/download/channel-stable.json',{signal:AbortSignal.timeout(30000)});
+  const channelResponse = latest.status === 404
+    ? await get('https://raw.githubusercontent.com/gamberine/gamb-maestro/main/distribution/github-stable.json') : latest;
+  if (!channelResponse.ok) throw new Error('GitHub HTTP ' + channelResponse.status);
+  const channel = await channelResponse.json() as {version:string;publication_status:string;manifest:{url:string};components:{vsix:{url:string}}};
   if (!/^\d+\.\d+\.\d+$/.test(channel.version)) throw new Error('Versão inválida no canal estável.');
   const installed = String(context.extension.packageJSON.version).split('.').map(Number);
   const delta = channel.version.split('.').map((part,i) => Number(part) - (installed[i] ?? 0)).find(n => n !== 0);
   if (!delta || delta < 0) { await vscode.window.showInformationMessage('O editor já está na versão disponível.'); return; }
   if (channel.publication_status !== 'published') throw new Error('A versão ainda aguarda validação.');
   const name = 'gamb-maestro-vscode-' + channel.version + '.vsix';
-  const url = base + '/-/releases/v' + channel.version + '/downloads/';
-  const manifest = await (await get(url + 'MANIFEST-SHA256.txt')).text();
+  const manifest = await (await get(channel.manifest.url)).text();
   const line = manifest.split(/\r?\n/).map(s => s.trim().split(/\s+\*?/)).find(parts => parts[1] === name);
   if (!line || !/^[a-f0-9]{64}$/i.test(line[0] ?? '')) throw new Error('Checksum do VSIX ausente.');
-  const bytes = Buffer.from(await (await get(url + name)).arrayBuffer());
+  const bytes = Buffer.from(await (await get(channel.components.vsix.url)).arrayBuffer());
   if (createHash('sha256').update(bytes).digest('hex') !== line[0]!.toLowerCase()) throw new Error('Checksum do VSIX divergente.');
   const dir = await mkdtemp(join(tmpdir(),'gamb-vsix-'));
   try {
@@ -76,13 +81,17 @@ async function updateExtension(context: vscode.ExtensionContext) {
 
 export async function registerSkills(context: vscode.ExtensionContext) {
   const source = context.asAbsolutePath('bundle/skills');
-  const {skills} = JSON.parse(await readFile(join(source,'registry.json'),'utf8')) as {skills:Skill[]};
+  const {skills,domains} = JSON.parse(await readFile(join(source,'registry.json'),'utf8')) as {skills:Skill[]; domains:Category[]};
   const status = new Map<string,string>();
   const changes = new vscode.EventEmitter<void>();
-  const view = vscode.window.createTreeView<Skill>('gambMaestro.skills',{canSelectMany:true,treeDataProvider:{
+  const view = vscode.window.createTreeView<Skill | Category>('gambMaestro.skills',{canSelectMany:true,treeDataProvider:{
     onDidChangeTreeData:changes.event,
-    getChildren:element => element ? [] : skills,
+    getChildren(element) {
+      if (!element) return [...skills.filter(skill => !skill.domain),...domains];
+      return 'id' in element ? skills.filter(skill => skill.domain === element.id) : [];
+    },
     getTreeItem(skill) {
+      if ('id' in skill) return new vscode.TreeItem(skill.label,vscode.TreeItemCollapsibleState.Collapsed);
       const item = new vscode.TreeItem(skill.name);
       item.description = skill.descriptionPtBr;
       item.tooltip = [skill.descriptionPtBr, skill.status,status.get(skill.name) ?? 'Verificando instalação'].join('\n');
@@ -90,10 +99,17 @@ export async function registerSkills(context: vscode.ExtensionContext) {
     }
   }});
   context.subscriptions.push(view,changes,vscode.commands.registerCommand('gambMaestro.useSkills',async () => {
-    const picked = view.selection.length ? view.selection : (await vscode.window.showQuickPick(skills.map(s => ({label:s.name,description:s.descriptionPtBr,skill:s})),{canPickMany:true}))?.map(i => i.skill);
+    const picked = view.selection.length ? view.selection.map(entry => 'master' in entry ? skills.find(s => s.name === entry.master)! : entry) : (await vscode.window.showQuickPick(skills.map(s => ({label:s.name,description:s.descriptionPtBr,skill:s})),{canPickMany:true}))?.map(i => i.skill);
     if (!picked?.length) return;
     const prompt = '@gamb-maestro coordene as skills ' + picked.map(s => s.name).join(', ') + ' para a seguinte tarefa: ';
-    const target = await vscode.window.showQuickPick(['Chat do editor (copiar e abrir)','Terminal ativo (inserir)']);
+    const target = await vscode.window.showQuickPick(['Chat do editor (copiar e abrir)','Terminal ativo (inserir)','Envelope portátil (copiar)']);
+    if (target?.startsWith('Envelope')) {
+      const catalog = JSON.parse(await readFile(join(source,'registry.json'),'utf8'));
+      const envelopes = await Promise.all(picked.map(skill => readSkill(source,catalog,skill.name,undefined,['text'],join(homedir(),'.gamb-maestro','domains'))));
+      await vscode.env.clipboard.writeText(JSON.stringify(envelopes,null,2));
+      await vscode.window.showInformationMessage('Envelope copiado para o modelo selecionado.');
+      return;
+    }
     if (target?.startsWith('Chat')) {
       await vscode.env.clipboard.writeText(prompt);
       const commands = await vscode.commands.getCommands(true);

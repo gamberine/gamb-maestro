@@ -11,16 +11,14 @@ const registry = readJson('gamb-skills/registry.json');
 const timeline = readJson('distribution/timeline.json');
 const packageManifest = readJson('package.json');
 const panelManifest = readJson('apps/vscode-extension/package.json');
-const downloadCatalog = readJson('distribution/downloads.json');
 const version = packageManifest.version;
-const pagesUrl = 'https://gamb-maestro-a99c98.gitlab.io/';
+const stable = readJson('distribution/github-stable.json');
 const downloads = {
-  ...(downloadCatalog.version === version ? downloadCatalog : {}),
-  version,
   default_method: 'standalone-windows',
-  primary: {artifact: 'Instalar-Gamb-Maestro.cmd', url: `${pagesUrl}downloads/Instalar-Gamb-Maestro.cmd`},
-  alternative: {artifact: `gamb-maestro-${version}-instalacao-unica.zip`, url: `${pagesUrl}downloads/gamb-maestro-${version}-instalacao-unica.zip`},
-  manifest: {artifact: 'MANIFEST-INSTALADOR-SHA256.txt', url: `${pagesUrl}downloads/MANIFEST-INSTALADOR-SHA256.txt`},
+  version: stable.version,
+  ...stable.installation,
+  skills: stable.components.skills,
+  vsix: stable.components.vsix,
 };
 if (process.argv.includes('--with-downloads')) {
   mkdirSync(join(root, 'public/downloads'), {recursive: true});
@@ -30,7 +28,7 @@ if (process.argv.includes('--with-downloads')) {
   copyFileSync(join(root, 'outputs', `Instalar-Gamb-Maestro-${version}.cmd`), join(root, 'public/downloads/Instalar-Gamb-Maestro.cmd'));
 }
 
-let commit = process.env.CI_COMMIT_SHA ?? '';
+let commit = process.env.GITHUB_SHA ?? '';
 if (!commit) {
   try {
     commit = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
@@ -49,12 +47,12 @@ const data = {
   generatedAt: new Date().toISOString(),
   commit,
   project: {
-    id: 87031464,
+    id: 1359967111,
     path: 'gamberine/gamb-maestro',
     name: 'Universo Gamb Maestro',
-    repository: 'https://gitlab.com/gamberine/gamb-maestro',
-    api: 'https://gitlab.com/api/v4/projects/87031464',
-    pages: 'https://gamb-maestro-a99c98.gitlab.io/'
+    repository: 'https://github.com/gamberine/gamb-maestro',
+    api: 'https://api.github.com/repos/gamberine/gamb-maestro',
+    pages: 'https://gamberine.github.io/gamb-maestro/'
   },
   definitions: {
     universe: {
@@ -68,7 +66,7 @@ const data = {
       description: 'Instalação dashboard de controle e configuração do Universo Gamb Maestro no VS Code.'
     }
   },
-  channel,
+  channel: {...channel, release_page: stable.release_page},
   downloads,
   registry: {
     version: registry.version,

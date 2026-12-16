@@ -2,7 +2,7 @@ import {createRequire} from 'node:module';
 import {readFile} from 'node:fs/promises';
 const {version} = JSON.parse(await readFile('package.json', 'utf8'));
 if (process.env.GAMB_MARKETPLACE_ENABLED !== 'true') throw new Error('Canal Marketplace não configurado.');
-if (process.env.CI_COMMIT_TAG !== `v${version}` || process.env.CI_COMMIT_REF_PROTECTED !== 'true') throw new Error('Marketplace exige tag protegida.');
+if (process.env.GITHUB_REF_NAME !== `v${version}` || process.env.GITHUB_REF_PROTECTED !== 'true') throw new Error('Marketplace exige tag protegida.');
 if (!process.env.VSCE_PAT) throw new Error('Autenticação Marketplace ausente nas variáveis protegidas do CI.');
 const require = createRequire(import.meta.url);
 const {publishVSIX} = require('@vscode/vsce/out/api');

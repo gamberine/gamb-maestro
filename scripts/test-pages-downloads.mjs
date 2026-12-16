@@ -10,22 +10,22 @@ const execute = promisify(execFile);
 test('Pages keeps a fixed URL and publishes the current complete installer there', async () => {
   const fixture = await mkdtemp(path.join(tmpdir(), 'gamb-pages-downloads-'));
   try {
-    for (const file of ['scripts/build-pages-data.mjs', 'distribution/downloads.json', 'distribution/channel-stable.json', 'distribution/timeline.json', 'gamb-skills/registry.json', 'package.json', 'apps/vscode-extension/package.json']) {
+    for (const file of ['scripts/build-pages-data.mjs', 'distribution/downloads.json','distribution/github-stable.json', 'distribution/channel-stable.json', 'distribution/timeline.json', 'gamb-skills/registry.json', 'package.json', 'apps/vscode-extension/package.json']) {
       await mkdir(path.dirname(path.join(fixture, file)), {recursive: true});
       await cp(file, path.join(fixture, file));
     }
     const generate = (...args) => execute(process.execPath, ['scripts/build-pages-data.mjs', ...args], {cwd: fixture, env: {...process.env, CI_COMMIT_SHA: 'fixture-only'}, windowsHide: true});
     await generate();
     const current = JSON.parse(await readFile(path.join(fixture, 'public/data/project.json'), 'utf8'));
-    assert.equal(current.downloads.primary.url, 'https://gamb-maestro-a99c98.gitlab.io/downloads/Instalar-Gamb-Maestro.cmd');
+    assert.equal(current.downloads.primary.url, 'https://raw.githubusercontent.com/gamberine/gamb-maestro/62bdbd9230183b4c322f89c52fad03ff36ef5985/v1.1.1/Instalar-Gamb-Maestro-1.1.1.cmd');
     const manifest = JSON.parse(await readFile(path.join(fixture, 'package.json'), 'utf8'));
     manifest.version = '9.9.9'; await writeFile(path.join(fixture, 'package.json'), JSON.stringify(manifest));
     await generate();
     const next = JSON.parse(await readFile(path.join(fixture, 'public/data/project.json'), 'utf8'));
     assert.equal(next.downloads.default_method, 'standalone-windows');
-    assert.equal(next.downloads.primary.artifact, 'Instalar-Gamb-Maestro.cmd');
+    assert.equal(next.downloads.primary.artifact, 'Instalar-Gamb-Maestro-1.1.1.cmd');
     assert.equal(next.downloads.primary.url, current.downloads.primary.url);
-    assert.equal(next.downloads.version, '9.9.9');
+    assert.equal(next.downloads.version, '1.1.1');
     await assert.rejects(generate('--with-downloads'));
     await mkdir(path.join(fixture, 'outputs'));
     for (const name of ['Instalar-Gamb-Maestro-9.9.9.cmd', 'gamb-maestro-9.9.9-instalacao-unica.zip', 'MANIFEST-INSTALADOR-SHA256.txt']) {

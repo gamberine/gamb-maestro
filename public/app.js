@@ -1,8 +1,7 @@
 document.documentElement.classList.add('js');
 
-const PROJECT_ID = 87031464;
-const API_BASE = `https://gitlab.com/api/v4/projects/${PROJECT_ID}`;
-const FALLBACK_REPOSITORY = 'https://gitlab.com/gamberine/gamb-maestro';
+const API_BASE = 'https://api.github.com/repos/gamberine/gamb-maestro';
+const FALLBACK_REPOSITORY = 'https://github.com/gamberine/gamb-maestro';
 const formatter = new Intl.DateTimeFormat('pt-BR', {dateStyle: 'short', timeStyle: 'short'});
 const shortDate = new Intl.DateTimeFormat('pt-BR', {dateStyle: 'medium'});
 const $ = (selector, context = document) => context.querySelector(selector);
@@ -105,7 +104,7 @@ function applySnapshot(data) {
   setLink('setup-manifest-link', data.downloads?.manifest?.url);
   setLink('skills-download-link', data.downloads?.skills?.url ?? data.channel?.components?.skills?.url);
   setLink('vsix-download-link', data.downloads?.vsix?.url ?? data.channel?.components?.vsix?.url);
-  setLink('manual-link', `${data.project?.repository ?? FALLBACK_REPOSITORY}/-/blob/main/INSTALL.md`);
+  setLink('manual-link', `${data.project?.repository ?? FALLBACK_REPOSITORY}/blob/main/INSTALL.md`);
   renderSkills(data.registry);
   renderTimeline(data.timeline);
   if (data.generatedAt) $('#live-updated').textContent = formatDate(data.generatedAt);
@@ -117,11 +116,11 @@ function renderCommits(commits) {
   list.replaceChildren(...commits.slice(0, 5).map((commit) => {
     const item = document.createElement('li');
     const hash = document.createElement('code');
-    hash.textContent = safeText(commit.short_id);
+    hash.textContent = safeText(commit.sha?.slice(0,8));
     const title = document.createElement('strong');
-    title.textContent = safeText(commit.title);
+    title.textContent = safeText(commit.commit?.message?.split('\n')[0]);
     const time = document.createElement('span');
-    time.textContent = formatDate(commit.committed_date);
+    time.textContent = formatDate(commit.commit?.committer?.date);
     item.append(hash, title, time);
     return item;
   }));
@@ -145,33 +144,33 @@ async function loadLiveState() {
 
   const results = await Promise.allSettled([
     getJson(API_BASE),
-    getJson(`${API_BASE}/releases/permalink/latest`),
-    getJson(`${API_BASE}/pipelines?ref=main&per_page=1`),
-    getJson(`${API_BASE}/repository/commits?ref_name=main&per_page=5`)
+    getJson(`${API_BASE}/releases/latest`),
+    getJson(`${API_BASE}/actions/runs?branch=main&per_page=1`),
+    getJson(`${API_BASE}/commits?sha=main&per_page=5`)
   ]);
 
   const [projectResult, releaseResult, pipelineResult, commitResult] = results;
   let liveCount = 0;
   if (projectResult.status === 'fulfilled') {
     $('#live-branch').textContent = safeText(projectResult.value.default_branch, 'main');
-    setLink('repository-link', projectResult.value.web_url);
+    setLink('repository-link', projectResult.value.html_url);
     liveCount += 1;
   }
   if (releaseResult.status === 'fulfilled') {
     const release = releaseResult.value;
     $('#live-release').textContent = safeText(release.tag_name);
-    setLink('release-link', release._links?.self);
+    setLink('release-link', release.html_url);
     liveCount += 1;
   }
-  if (pipelineResult.status === 'fulfilled' && pipelineResult.value[0]) {
-    const pipeline = pipelineResult.value[0];
-    const status = safeText(pipeline.status);
+  if (pipelineResult.status === 'fulfilled' && pipelineResult.value.workflow_runs?.[0]) {
+    const pipeline = pipelineResult.value.workflow_runs?.[0];
+    const status = safeText(pipeline.conclusion ?? pipeline.status);
     $('#live-pipeline').textContent = status;
     $('#hero-pipeline').textContent = status;
     liveCount += 1;
   }
   if (commitResult.status === 'fulfilled' && commitResult.value[0]) {
-    $('#live-commit').textContent = safeText(commitResult.value[0].short_id);
+    $('#live-commit').textContent = safeText(commitResult.value[0].sha?.slice(0,8));
     renderCommits(commitResult.value);
     liveCount += 1;
   }
@@ -179,7 +178,7 @@ async function loadLiveState() {
   const now = new Date();
   $('#live-updated').textContent = formatter.format(now);
   $('#live-updated').dateTime = now.toISOString();
-  label.textContent = liveCount === 4 ? 'GitLab ao vivo' : 'Snapshot da pipeline';
+  label.textContent = liveCount === 4 ? 'GitHub ao vivo' : 'Snapshot da pipeline';
 }
 
 function setupProgress() {

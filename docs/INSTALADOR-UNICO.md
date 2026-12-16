@@ -1,12 +1,12 @@
 # Instalador unico do Gamb Maestro
 
-## Endereço fixo atualizado pela CI
+## Download
 
-Download principal: https://gamb-maestro-a99c98.gitlab.io/downloads/Instalar-Gamb-Maestro.cmd
+Abra a [release estável no GitHub](https://github.com/gamberine/gamb-maestro/releases/latest). Baixe o CMD da versão e confira seu SHA-256 no manifesto do instalador. A página da release preserva o acesso aos arquivos históricos por links vinculados ao commit do arquivo de distribuição.
 
-A cada publicação aprovada da main, a CI gera o pacote completo e publica os mesmos bytes também nesse nome fixo. O endereço acompanha o build mais recente publicado, incluindo extensão e skills, sem depender da atualização manual da cópia no Drive. O catálogo e os quatro botões principais usam esse endereço. A versão efetiva está em data/project.json; o nome do link não precisa mudar.
+Feche os editores e abra o CMD com dois cliques. O instalador contém o pacote completo. O braço Editorial pode ser ativado depois, com o pacote da mesma distribuição.
 
-Baixe novamente pelo endereço fixo para obter o pacote atual. Um CMD já salvo é autocontido e mantém o pacote da data em que foi baixado; ele não faz atualização automática pela rede. Feche os editores e abra o arquivo baixado com dois cliques. Instalação global do usuário atual, nos editores e perfis existentes, com limpeza apenas dos componentes Maestro reconhecidos.
+## Histórico da revisão 2
 
 Payload 1.1.0, instalador revisao 2. O codigo da extensao e o conjunto das skills permanecem na versao ja validada. Esta entrega acrescenta instalacao e limpeza unificadas, sem substituir os quatro arquivos anteriormente entregues.
 
@@ -37,6 +37,6 @@ Fontes: [CLI oficial do VS Code](https://code.visualstudio.com/docs/configure/co
 
 ## Padrão de distribuição aprovado
 
-A instalação completa por arquivo único é o download principal do Pages e das novas versões. O cadastro distribution/downloads.json aponta para o nome fixo servido pelo próprio Pages. O gerador mantém esse endereço nas próximas versões e copia para ele o CMD do build publicado, evitando anunciar uma cópia antiga do Drive como atual. ZIP completo e manifesto acompanham o mesmo build. Não há upload automático ao Drive nem alteração de permissões.
+O CMD completo é o download principal. ZIP, manifestos, skills, VSIX e domínio editorial acompanham a release correspondente no GitHub.
 
 package:release exige a geração do instalador. O check de artefatos e o publicador de releases exigem CMD, ZIP completo alternativo e manifesto do instalador, além dos componentes compatíveis. Skills e VSIX avulsos permanecem alternativas. A release permanente e o Marketplace mantêm seus gates de acesso separados.

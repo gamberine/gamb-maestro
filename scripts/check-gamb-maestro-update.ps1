@@ -1,11 +1,12 @@
 param(
   [string]$StateFile = (Join-Path $env:USERPROFILE ".gamb-maestro\install.json"),
-  [string]$ChannelUrl = "https://gitlab.com/gamberine/gamb-maestro/-/releases/permalink/latest/downloads/channel-stable.json",
+  [string]$ChannelUrl = "https://github.com/gamberine/gamb-maestro/releases/latest/download/channel-stable.json",
   [string]$ChannelFile,
   [switch]$Quiet
 )
 
 $ErrorActionPreference = "Stop"
+Import-Module (Join-Path $PSScriptRoot "GambMaestro.Update.psm1") -Force
 
 function Write-Gamb([string]$Message) {
   if (-not $Quiet) { Write-Host "[GAMB-MAESTRO] $Message" }
@@ -18,10 +19,10 @@ if (!(Test-Path -LiteralPath $StateFile)) {
 
 $state = Get-Content -LiteralPath $StateFile -Raw | ConvertFrom-Json
 try {
-  $channel = if ($ChannelFile) { Get-Content -LiteralPath $ChannelFile -Raw | ConvertFrom-Json } else { Invoke-RestMethod -Uri $ChannelUrl -Method Get -TimeoutSec 20 }
+  $channel = if ($ChannelFile) { Get-Content -LiteralPath $ChannelFile -Raw | ConvertFrom-Json } else { Get-GambReleaseChannel $ChannelUrl }
 }
 catch {
-  Write-Gamb "Nao foi possivel consultar o canal stable no GitLab."
+  Write-Gamb "Nao foi possivel consultar o canal stable no GitHub."
   exit 4
 }
 
@@ -38,6 +39,7 @@ foreach ($name in @('windows','vsix','skills')) {
   $available = if ($channel.components -and $channel.components.$name) { [string]$channel.components.$name.version } else { $availableVersion }
   if ($installed -ne $available) { $updates += [pscustomobject]@{name=$name;installed=$installed;available=$available} }
 }
+if ([version]$installedVersion -gt [version]$availableVersion) { Write-Gamb "Versao instalada posterior ao canal publicado."; exit 0 }
 if ($installedVersion -eq $availableVersion -and $updates.Count -eq 0) {
   Write-Gamb "Versao atualizada: $installedVersion."
   exit 0

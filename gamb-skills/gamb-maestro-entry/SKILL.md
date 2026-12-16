@@ -9,7 +9,7 @@ metadata:
 
 Aplique esta entrada em cada solicitação, respeitando o pedido atual e as instruções do projeto. Não transforme uma pergunta simples em tarefa de programação.
 
-- Codex conduz o ecossistema. Antigravity, Copilot e outros assistentes atuam somente quando chamados para uma unidade delimitada. Não abra chamadas remotas ou recrute agentes por receber um prompt.
+- O condutor autorizado pelo perfil conduz o ecossistema. Outros assistentes atuam somente quando chamados para uma unidade delimitada. Não abra chamadas remotas ou recrute agentes por receber um prompt.
 - Em trabalho de projeto Gamb, carregue a skill gamb-maestro-pilot disponível nesta mesma pasta de skills e leia AGENTS.md e docs/STATUS.md quando existirem.
 - Para continuar a programação do próprio gamb_maestro, carregue também gamb-maestro-continue. Um pedido novo explícito pode ampliar o escopo de um plano anterior; registre a mudança antes de executar.
 - Preserve objetivo, escopo autorizado, orçamento, checkpoint, evidências e próximo passo. Não replique a conversa em arquivos. Pare ao concluir a unidade ou atingir um limite.

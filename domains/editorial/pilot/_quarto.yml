@@ -1,0 +1,33 @@
+project:
+  type: book
+  output-dir: build
+lang: pt-BR
+book:
+  title: "Porcentagens na prática"
+  subtitle: "Um guia para comparar preços e conferir descontos"
+  author: "Gamb Editorial"
+  chapters:
+    - index.qmd
+    - comparar.qmd
+    - praticar.qmd
+  output-file: porcentagens
+format:
+  epub:
+    toc: true
+    css: leitura.css
+    identifier: urn:uuid:444496c1-0a75-4e81-be92-d38ea3659d70
+    epub-metadata: metadata.xml
+    accessMode: [textual, visual]
+    accessibilitySummary: A figura possui descrição textual e os dados da tabela são explicados nos capítulos.
+  typst:
+    template-partials: [typst-show.typ]
+    papersize: a5
+    fontsize: 12pt
+    mainfont: DejaVu Serif
+    margin:
+      x: 16mm
+      y: 18mm
+    toc: false
+    number-sections: false
+execute:
+  enabled: false

@@ -9,7 +9,7 @@ const core = await json('packages/core/package.json');
 const channel = await json('distribution/channel-stable.json');
 const version = root.version;
 if (![registry, extension, core, channel].every((item) => item.version === version)) throw new Error('Versões divergentes.');
-if (process.env.CI_COMMIT_TAG && process.env.CI_COMMIT_TAG !== `v${version}`) throw new Error('Tag diverge do manifest.');
+if (process.env.GITHUB_REF_TYPE === "tag" && process.env.GITHUB_REF_NAME !== `v${version}`) throw new Error('Tag diverge do manifest.');
 const names = new Set();
 for (const skill of registry.skills) {
   if (names.has(skill.name)) throw new Error(`Skill duplicada: ${skill.name}`);

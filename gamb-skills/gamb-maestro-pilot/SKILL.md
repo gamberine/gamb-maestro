@@ -91,7 +91,7 @@ possui um mecanismo de tarefas adotado.
 - valide pelo feedback loop disponível;
 - não transforme protótipo em produção;
 - não publique/push/release sem pedido explícito.
-- mantenha o Codex como condutor quando houver vários providers;
+- mantenha um único condutor conforme a política do perfil quando houver vários providers;
 - prefira plano incluído, faixa gratuita ou execução local para trabalho
   reversível, mas nunca faça fallback silencioso para API paga;
 - só habilite provider, conta ou modelo cuja disponibilidade e termos tenham sido

@@ -1,0 +1,13 @@
+# Resolva e explique
+
+**Problema.** Uma livraria vende um atlas por R$ 60 com desconto de 20%. Outra vende a mesma edição por R$ 54 com desconto de 10%. Considere apenas o preço do livro. Qual oferta você escolheria e quanto economizaria em relação à outra?
+
+Antes de consultar a resposta, anote o desconto em reais e o preço final de cada oferta. Escreva uma frase justificando sua escolha.
+
+## Resposta comentada
+
+Na primeira livraria, 10% de R$ 60 são R$ 6. O dobro desse valor é R$ 12, que corresponde a 20%. O atlas sai por **R$ 48**.
+
+Na segunda, 10% de R$ 54 são R$ 5,40. O atlas sai por **R$ 48,60**. A primeira oferta economiza R$ 0,60. Você também pode conferir somando a economia de R$ 0,60 aos R$ 48 da primeira oferta.
+
+**Para transferir a técnica.** Se as duas lojas cobrarem fretes diferentes, some cada frete ao respectivo preço final antes de comparar. O desconto continua incidindo sobre o preço do livro.
