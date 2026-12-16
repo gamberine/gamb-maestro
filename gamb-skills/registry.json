@@ -409,9 +409,70 @@
       ],
       "source": {
         "type": "GIT_REPOSITORY",
-        "origin": "https://gitlab.com/gamberine/gamb-maestro",
+        "origin": "https://github.com/gamberine/gamb-maestro",
         "ref": "v1.2.0"
+      },
+      "requires": [
+        "text",
+        "windows-ui-automation"
+      ]
+    },
+    {
+      "name": "gamb-editorial",
+      "displayNamePtBr": "Gamb Editorial",
+      "descriptionPtBr": "Criação de e-books e material didático, com perfil Kindle/KDP.",
+      "version": "0.1.0",
+      "status": "experimental",
+      "domain": "editorial",
+      "capabilities": [
+        "editorial",
+        "kindle",
+        "didatica"
+      ],
+      "dependencies": [
+        "gamb-accessibility",
+        "gamb-reuse"
+      ],
+      "source": {
+        "type": "maestro",
+        "origin": "user-rule"
       }
+    }
+  ],
+  "contractVersion": 1,
+  "contractDefaults": {
+    "input": "Objetivo, escopo autorizado e evidências da etapa",
+    "output": "Resultado verificável, evidência, bloqueios e próximo passo",
+    "requires": [
+      "text"
+    ],
+    "permissions": [],
+    "dependencies": []
+  },
+  "domains": [
+    {
+      "id": "editorial",
+      "label": "Editorial",
+      "agent": "gamb-agent-editorial",
+      "master": "gamb-editorial",
+      "terms": [
+        "e-book",
+        "ebook",
+        "kindle",
+        "kdp",
+        "epub",
+        "apostila",
+        "material didático",
+        "livro didático",
+        "livro ilustrado",
+        "diagramação editorial"
+      ],
+      "stages": [
+        "pauta",
+        "autoria",
+        "producao",
+        "qualidade"
+      ]
     }
   ]
 }

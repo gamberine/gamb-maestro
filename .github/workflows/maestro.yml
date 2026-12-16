@@ -1,0 +1,123 @@
+name: Maestro
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 8 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run package:release
+      - run: npm run test:release && npm run test:pages && node scripts/publish-release.mjs --dry-run
+      - run: npm audit --audit-level=high
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution
+          path: |
+            outputs/*.vsix
+            outputs/*.cmd
+            outputs/*.zip
+            outputs/*SHA256.txt
+            outputs/gamb-domain-*.json
+          retention-days: 7
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') && github.ref_protected
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: outputs
+      - run: node scripts/publish-release.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+  marketplace:
+    if: vars.GAMB_MARKETPLACE_ENABLED == 'true'
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: outputs
+      - run: npm ci --ignore-scripts && node scripts/publish-marketplace.mjs
+        env:
+          GAMB_MARKETPLACE_ENABLED: 'true'
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+  editorial-sources:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/review-editorial.mjs > editorial-source-review.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-source-review
+          path: editorial-source-review.json
+  editorial-pilot:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare editorial tools
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o quarto.tar.gz https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-linux-amd64.tar.gz
+          echo '9d037baa3b38ffac7217edca1d2e53760b0fab4d5749220740a32056e03a1530  quarto.tar.gz' | sha256sum --check
+          tar xzf quarto.tar.gz
+          curl -fsSL --retry 3 -o epubcheck.zip https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip
+          echo '33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  epubcheck.zip' | sha256sum --check
+          unzip -q epubcheck.zip
+          npm install --prefix ace --ignore-scripts @daisy/ace@1.4.6
+          sudo apt-get update -qq && sudo apt-get install -y poppler-utils fonts-dejavu-core
+      - name: Build and check the pilot
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: |
+          "$RUNNER_TEMP/quarto-1.11.9/bin/quarto" render domains/editorial/pilot
+          cd domains/editorial/pilot
+          status=0
+          python3 qa.py build/porcentagens.epub build/porcentagens.pdf --epubcheck-jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" --ace "$RUNNER_TEMP/ace/node_modules/.bin/ace-puppeteer" || status=$?
+          test "$status" -eq 0 || test "$status" -eq 2
+          jq -e '.checks.epubcheck == "passed" and .checks.ace == "passed" and .checks["pdf-render"] == "passed"' build/qa-*/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-pilot
+          path: domains/editorial/pilot/build/
+          retention-days: 7

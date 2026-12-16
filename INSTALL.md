@@ -44,7 +44,7 @@ Escolha somente os componentes desejados e autorize a execução uma vez:
 & "$env:USERPROFILE\.gamb-maestro\update.ps1" -Component vsix,skills -Approve
 ```
 
-Os componentes aceitos são `vsix`, `skills` e `windows`. Antes de instalar, o script baixa o manifesto da mesma GitLab Release e exige SHA-256 válido para cada artefato. Cada alteração cria backup em `%USERPROFILE%\.gamb-maestro\backups` e uma falha dispara rollback automático.
+Os componentes aceitos são `vsix`, `skills` e `windows`. Antes de instalar, o script baixa o manifesto da mesma GitHub Release e exige SHA-256 válido para cada artefato. Cada alteração cria backup em `%USERPROFILE%\.gamb-maestro\backups` e uma falha dispara rollback automático.
 
 O componente `vsix` atualiza somente o **Painel Gamb Maestro**. O componente `skills` atualiza o ecossistema de skills sem alterar o Painel. O componente `windows` atualiza os scripts e a documentação operacional. Todos os destinos são do usuário e não escrevem em outros repositórios.
 

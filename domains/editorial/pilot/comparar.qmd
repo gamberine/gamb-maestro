@@ -1,0 +1,14 @@
+# Compare o que vai pagar
+
+O anúncio informa uma taxa. Para descobrir o desconto em reais, aplique essa taxa ao preço inicial. Para o segundo caderno, 10% de R$ 32 corresponde a 32 dividido por 10, ou R$ 3,20. Subtraia esse valor de R$ 32 e obtenha R$ 28,80.
+
+| Oferta | Desconto em reais | Preço final |
+|:-------|------------------:|------------:|
+| A · R$ 40 a 25% | R$ 10,00 | R$ 30,00 |
+| B · R$ 32 a 10% | R$ 3,20 | R$ 28,80 |
+
+: Comparação das ofertas de cadernos.
+
+A oferta B custa R$ 1,20 a menos. Observe que a taxa maior pertence à oferta A. O valor ao qual a loja aplica a taxa muda de uma oferta para a outra.
+
+**Confira pelo caminho inverso.** Some o desconto de R$ 3,20 ao preço final de R$ 28,80. Recuperar os R$ 32 iniciais ajuda a detectar um erro de subtração.

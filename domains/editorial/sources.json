@@ -1,0 +1,79 @@
+{
+  "reviewIntervalDays": 30,
+  "usage": "Síntese editorial própria. Os ZIPs foram usados como referência.",
+  "sources": [
+    {
+      "archive": "claude-skill-typst-main.zip",
+      "upstream": "https://github.com/lucifer1004/claude-skill-typst",
+      "sha256": "a8fab61a9127fb7c5a14148d33d18ec0d3407356bbbeb04c14f27ed101afe32c",
+      "author": "lucifer1004",
+      "license": "MIT",
+      "use": "Layout Typst e inspeção visual",
+      "ref": "cd1c2cc7608b85a4f98386480c6312159457fe83"
+    },
+    {
+      "archive": "agent-skills-main.zip",
+      "upstream": "https://github.com/magnus919/agent-skills",
+      "sha256": "9794d5bb275589530ee94df963ce154ddfa2030011100ad600ad1c51000ef749",
+      "author": "Magnus Hedemark",
+      "license": "MIT",
+      "use": "Módulo epub e distinção entre validação estrutural e EPUBCheck",
+      "ref": "f084eb100f3fb6b058d67de8784bf94bb054fda0"
+    },
+    {
+      "archive": "weasyprint-pdf-skill-main.zip",
+      "upstream": "https://github.com/slapash/weasyprint-pdf-skill",
+      "sha256": "24e4ed6a7223b76c45a3b5103e4c43729da4abafc2c74d1d10d7c3bcbf7af4c8",
+      "author": "Omar Benaidy",
+      "license": "MIT",
+      "use": "QA de impressão e miniaturas",
+      "ref": "cc923ccfb0b6c551cc925313ce088a9d3a5bbd3d"
+    },
+    {
+      "archive": "chanmeng-typst-master.zip",
+      "upstream": "https://github.com/ChanMeng666/chanmeng-typst",
+      "sha256": "6f3da147a78721a75da15314a11c1821e1516ceb86c12fd3005ace32f326ea35",
+      "author": "ChanMeng666",
+      "license": "MIT",
+      "use": "Escolha de template e inspeção do PDF",
+      "ref": "650962d44838a6a71dffda5b913d870dc023d15b"
+    }
+  ],
+  "watch": [
+    {
+      "url": "https://api.github.com/repos/lucifer1004/claude-skill-typst/commits/HEAD",
+      "field": "sha",
+      "reviewed": "cd1c2cc7608b85a4f98386480c6312159457fe83"
+    },
+    {
+      "url": "https://api.github.com/repos/magnus919/agent-skills/commits/HEAD",
+      "field": "sha",
+      "reviewed": "f084eb100f3fb6b058d67de8784bf94bb054fda0"
+    },
+    {
+      "url": "https://api.github.com/repos/slapash/weasyprint-pdf-skill/commits/HEAD",
+      "field": "sha",
+      "reviewed": "cc923ccfb0b6c551cc925313ce088a9d3a5bbd3d"
+    },
+    {
+      "url": "https://api.github.com/repos/ChanMeng666/chanmeng-typst/commits/HEAD",
+      "field": "sha",
+      "reviewed": "650962d44838a6a71dffda5b913d870dc023d15b"
+    },
+    {
+      "url": "https://api.github.com/repos/quarto-dev/quarto-cli/releases/latest",
+      "field": "tag_name",
+      "reviewed": "v1.11.9"
+    },
+    {
+      "url": "https://api.github.com/repos/typst/typst/releases/latest",
+      "field": "tag_name",
+      "reviewed": "v0.15.1"
+    },
+    {
+      "url": "https://api.github.com/repos/w3c/epubcheck/releases/latest",
+      "field": "tag_name",
+      "reviewed": "v5.4.0"
+    }
+  ]
+}

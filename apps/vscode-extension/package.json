@@ -7,7 +7,7 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/gamberine/gamb-maestro.git"
+    "url": "https://github.com/gamberine/gamb-maestro.git"
   },
   "type": "module",
   "main": "./dist/extension.cjs",
@@ -76,7 +76,7 @@
         "gambMaestro.antigravityPriority": {
           "type": "boolean",
           "default": true,
-          "description": "Prioriza o Google Antigravity entre workers elegíveis, sem substituir o Codex como condutor."
+          "description": "Prioriza o Google Antigravity entre workers elegíveis, preservando o condutor escolhido pelo perfil."
         },
         "gambMaestro.allowPaidFallback": {
           "type": "boolean",
@@ -85,7 +85,7 @@
         },
         "gambMaestro.releaseUrl": {
           "type": "string",
-          "default": "https://gitlab.com/gamberine/gamb-maestro/-/releases",
+          "default": "https://github.com/gamberine/gamb-maestro/releases",
           "description": "Página oficial de releases do Gamb Maestro."
         },
         "gambMaestro.projectId": {

@@ -5,6 +5,9 @@ param(
 $ErrorActionPreference = 'Stop'
 $extensionId = 'gamberine.gamb-maestro-vscode'
 $registry = Get-Content -LiteralPath (Join-Path $PackageRoot 'gamb-skills/registry.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+Import-Module (Join-Path $PSScriptRoot 'GambMaestro.Update.psm1') -Force
+$knownFile = (Join-Path $PackageRoot 'gamb-skills/previous-skill-hashes.json')
+$knownFiles = if (Test-Path -LiteralPath $knownFile) { Get-Content -LiteralPath $knownFile -Raw | ConvertFrom-Json }
 $version = [string]$registry.version
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Versao invalida.' }
 $vsix = Join-Path $PackageRoot "gamb-maestro-vscode-$version.vsix"
@@ -176,6 +179,8 @@ try {
     foreach ($skill in $registry.skills) {
       $folder = if ($skill.PSObject.Properties['path']) { [string]$skill.path } else { [string]$skill.name }
       Copy-Item -LiteralPath (Join-Path $PackageRoot "gamb-skills/$folder") -Destination (Join-Path $root $skill.name) -Recurse -Force
+      $installedPath = Join-Path $root $skill.name
+      Restore-GambLocalEdits $snapshots[$installedPath].Copy $installedPath $skill.name $knownFiles
     }
   }
   foreach ($editor in $editors) {

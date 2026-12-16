@@ -1,3 +1,4 @@
+import {bundleSkills} from './bundle-skills.mjs';
 import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {createWriteStream} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -22,14 +23,8 @@ await mkdir(path.join(stage, 'docs'));
 for (const item of [`RELEASE-${version}.md`, 'PUBLICACAO.md', `VALIDACAO-${version}.md`, 'PILOT-PROVENIENCIA.md']) {
   await cp(path.join('docs', item), path.join(stage, 'docs', item));
 }
-const registry = JSON.parse(await readFile('gamb-skills/registry.json', 'utf8'));
 const skills = path.join(stage, 'gamb-skills');
-await mkdir(skills);
-for (const skill of registry.skills) {
-  await cp(path.join('gamb-skills', skill.path ?? skill.name), path.join(skills, skill.name), {recursive: true, filter: (source) => !source.endsWith('CONTINUIDADE-REV.06.md')});
-  delete skill.path;
-}
-await writeFile(path.join(skills, 'registry.json'), JSON.stringify(registry, null, 2));
+const registry = await bundleSkills(root,skills,output);
 await writeFile(path.join(stage, 'install.ps1'), '& (Join-Path $PSScriptRoot "scripts/install-gamb-maestro.ps1") -PackageRoot $PSScriptRoot @args\n');
 async function zipTree(source, destination) {
   const zip = new yazl.ZipFile();
@@ -50,7 +45,7 @@ const windowsName = `gamb-maestro-${version}-windows.zip`;
 const skillsName = `gamb-maestro-skills-${version}.zip`;
 await zipTree(stage, path.join(output, windowsName));
 await zipTree(skills, path.join(output, skillsName));
-const names = [windowsName, skillsName, vsixName].sort();
+const names = [windowsName, skillsName, vsixName, ...registry.domains.map(domain => domain.artifact)].sort();
 const manifest = await Promise.all(names.map(async (name) => `${createHash('sha256').update(await readFile(path.join(output, name))).digest('hex')}  ${name}`));
 await writeFile(path.join(output, 'MANIFEST-SHA256.txt'), manifest.join('\n') + '\n');
 console.log(`Distribuição ${version}: ${registry.skills.length} skills, VSIX e instalador.`);

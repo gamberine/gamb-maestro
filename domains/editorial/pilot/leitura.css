@@ -1,0 +1,6 @@
+body { line-height: 1.5; }
+h1, h2 { text-align: start; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; }
+th, td { padding: 0.2em; vertical-align: top; }
+th { border-bottom: 0.08em solid currentColor; }

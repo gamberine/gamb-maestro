@@ -7,7 +7,7 @@ metadata:
 
 # Continuidade do Gamb Maestro
 
-Esta skill orienta o Codex em uma sessão ativa. Não executa código sozinha, não agenda sessões e não concede autorização para implementar itens apenas planejados.
+Esta skill orienta o condutor em uma sessão ativa. Não executa código sozinha, não agenda sessões e não concede autorização para implementar itens apenas planejados.
 
 ## Entrada e seleção
 
@@ -18,7 +18,7 @@ Esta skill orienta o Codex em uma sessão ativa. Não executa código sozinha, n
 
 ## Execução contida
 
-- Codex conduz e revisa. Padrão do primeiro ciclo: nenhum worker externo, uma unidade, concorrência 1, profundidade 0, até 30 minutos, até 2 tentativas por comando com falha e nenhum gasto adicional autorizado. São limites operacionais manuais, não garantias implementadas pelo núcleo. Se o pedido definir limites menores, respeite-os.
+- O condutor selecionado pelo perfil coordena e revisa. Padrão do primeiro ciclo: nenhum worker externo, uma unidade, concorrência 1, profundidade 0, até 30 minutos, até 2 tentativas por comando com falha e nenhum gasto adicional autorizado. São limites operacionais manuais, não garantias implementadas pelo núcleo. Se o pedido definir limites menores, respeite-os.
 - Antes de editar, preserve recuperação por Git/diff e inventário dos novos, sem backups extras por tarefa. Sem Git, ou em alteração destrutiva, defina recuperação proporcional antes da escrita. Integre somente o diff revisado e nunca sobrescreva mudanças concorrentes. Não copie segredos, caches de autenticação ou node_modules para entregas.
 - Só use workers após prova atual de transporte documentado, acesso e custo permitido. Limite explícito por provider/conta e retorno condensado são pré-requisitos; não recrute subworkers. Sem provider elegível, salve paused. Não troque para API paga ou transporte experimental.
 - ExecutionGuard recebe adapters previamente autorizados: ele sozinho não aplica consentimento pago, orçamento, isolamento nem lease. Não o apresente como executor completo.

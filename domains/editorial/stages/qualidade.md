@@ -1,0 +1,3 @@
+# Qualidade e entrega
+Execute EPUBCheck oficial e preserve a saída e o código de retorno. Rode Ace by DAISY e revise seus achados, ordem de leitura, contrastes e equivalência das descrições. Use o perfil Kindle anexado a esta etapa. No PDF, renderize todas as páginas em PNG e inspecione fontes, cortes, espaços e alinhamentos. Confira o texto extraído.
+Entregue os arquivos com hashes e evidência ligada à revisão exata. Um erro do EPUBCheck reprova o EPUB. Validador ausente, prova do leitor ausente ou achado sem revisão fica pendente. Registre resultado, lição validada e próximo passo no checkpoint do projeto.

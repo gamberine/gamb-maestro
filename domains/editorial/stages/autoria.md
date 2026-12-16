@@ -1,0 +1,3 @@
+# Autoria e revisão didática
+Use o briefing aprovado. Escreva capítulos em Markdown/Quarto. Para cada objetivo inclua explicação, exemplo resolvido, exercício e resposta comentada. Verifique se o exercício mede o objetivo sem exigir um pré-requisito omitido. Descreva as figuras, identifique cabeçalhos das tabelas e mantenha uma ordem de leitura lógica. Reaplique as técnicas verificadas do projeto.
+Entregue a fonte editável e a revisão dos objetivos, fatos, cálculos, direitos e linguagem. Registre por componente a participação de IA em texto, ilustração e tradução. Consulte as diretrizes de aprendizagem em https://udlguidelines.cast.org/.

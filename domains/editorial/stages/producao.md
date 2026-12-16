@@ -1,0 +1,3 @@
+# Produção multiformato
+Parta de capítulos, metadados e figuras aprovados. Materialize o projeto-modelo com o comando pilot do adaptador portátil. No projeto, execute quarto render para gerar EPUB e PDF com Typst. Estilos de impressão ficam no perfil Typst e estilos refluíveis no CSS. Para uma fonte HTML/CSS preparada para impressão, a rota opcional é weasyprint entrada.html saida.pdf com a mesma inspeção de PDF.
+Entregue formatos solicitados, versão das ferramentas e fonte reproduzível. Faça nova compilação depois de alterar a fonte. Para Print Replica, entregue o PDF ao Kindle Create num host compatível e verifique o KPF exportado e a lista de dispositivos suportados.

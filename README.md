@@ -1,6 +1,10 @@
+# Gamb Maestro
+
+O GitHub é o repositório principal de código e distribuição. Os downloads publicados estão em [GitHub Releases](https://github.com/gamberine/gamb-maestro/releases). Para criar um e-book a partir de um manuscrito, consulte o [guia do braço Editorial](docs/EDITORIAL.md).
+
 ## Gamb Maestro 1.2.0
 
-A versão reúne Gamb Security 2.0, o catálogo do editor e a esteira Gamb GitTask. A distribuição continua no GitLab. Consulte as [notas da versão](docs/RELEASE-1.2.0.md).
+A versão reúne Gamb Security 2.0, o catálogo do editor e a esteira Gamb GitTask. O código e a distribuição passam a usar o GitHub. Consulte as [notas da versão](docs/RELEASE-1.2.0.md).
 
 ## Atualizacao 24.11.2026, versao 1.1.1
 
@@ -8,7 +12,7 @@ Inclui a capacidade opcional e experimental Gamb Computer Use, elevando o catalo
 
 # Gamb Maestro: instalação completa simplificada
 
-**[Baixar o instalador único para Windows](https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view)**
+**[Baixar o instalador único para Windows](https://github.com/gamberine/gamb-maestro/releases/latest)**
 
 Feche VS Code e Antigravity, baixe o arquivo e abra com dois cliques. O instalador reúne extensão e skills, atualiza os perfis existentes do usuário atual e limpa versões antigas gerenciadas. Configurações e outros componentes são preservados.
 
@@ -31,7 +35,7 @@ O Maestro mantém cada tarefa sob um orquestrador identificado, limita executore
 - **Universo Gamb Maestro**: ecossistema completo de orquestração, skills, runtime, providers, guards, automações, quality gates, distribuição e evolução.
 - **Painel Gamb Maestro**: instalação dashboard de controle e configuração do Universo Gamb Maestro no VS Code. O Painel administra e apresenta o ecossistema, mas não representa sozinho todo o Universo.
 
-A apresentação viva do projeto reúne arquitetura, aplicações, vantagens, estado do GitLab e cronologia em [gamb-maestro-a99c98.gitlab.io](https://gamb-maestro-a99c98.gitlab.io/). Versões e links são preenchidos a partir do canal stable, registry e API pública do GitLab.
+A apresentação viva do projeto reúne arquitetura, aplicações, vantagens, estado do GitHub e cronologia em [gamberine.github.io/gamb-maestro](https://gamberine.github.io/gamb-maestro/). Versões e links são preenchidos a partir do canal stable, registry e API pública do GitHub.
 
 ## Instalação no Windows
 
@@ -48,7 +52,7 @@ O instalador completo reúne extensão e skills e limpa versões anteriores gere
 - `apps/vscode-extension`: Painel Gamb Maestro 1.1.1, SecretStorage e controles por perfil.
 - `gamb-skills`: skills oficiais do ecossistema.
 - `distribution`: canal estável, manifests e documentação de instalação.
-- `public`: apresentação viva do Universo Gamb Maestro para GitLab Pages.
+- `public`: apresentação viva do Universo Gamb Maestro para GitHub Pages.
 - `distribution/timeline.json`: cronologia canônica de adições, substituições e remoções por versão.
 
 ## Desenvolvimento

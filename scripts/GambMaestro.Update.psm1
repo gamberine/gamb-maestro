@@ -72,4 +72,28 @@ function Restore-GambBackup {
   }
 }
 
-Export-ModuleMember -Function Copy-GambReleaseFile,Read-GambSha256Manifest,Assert-GambArtifactHash,Save-GambJsonAtomic,Backup-GambPath,Restore-GambBackup
+function Get-GambReleaseChannel([string]$Url) {
+  try { return Invoke-RestMethod -Uri $Url -TimeoutSec 30 }
+  catch {
+    if ($Url -ne 'https://github.com/gamberine/gamb-maestro/releases/latest/download/channel-stable.json' -or [int]$_.Exception.Response.StatusCode -ne 404) { throw }
+    return Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/gamberine/gamb-maestro/main/distribution/github-stable.json' -TimeoutSec 30
+  }
+}
+
+function Restore-GambLocalEdits([string]$Previous, [string]$Target, [string]$SkillName, $Hashes) {
+  if (!$Hashes -or !$Previous -or !(Test-Path -LiteralPath $Previous)) { return }
+  foreach ($file in Get-ChildItem -LiteralPath $Previous -Recurse -File -Force) {
+    if ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Link local exige revisao: $($file.FullName)" }
+    $relative = $file.FullName.Substring($Previous.Length + 1).Replace('\','/')
+    $known = $Hashes.PSObject.Properties["$SkillName/$relative"]
+    $digest = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+    if ($known -and $known.Value -contains $digest) { continue }
+    $destination = Join-Path $Target $relative
+    if ((Test-Path -LiteralPath $destination -PathType Leaf) -and (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash -eq $digest) { continue }
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+    Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+    Write-Warning "Alteracao local preservada: $SkillName/$relative"
+  }
+}
+
+Export-ModuleMember -Function Restore-GambLocalEdits,Get-GambReleaseChannel,Copy-GambReleaseFile,Read-GambSha256Manifest,Assert-GambArtifactHash,Save-GambJsonAtomic,Backup-GambPath,Restore-GambBackup

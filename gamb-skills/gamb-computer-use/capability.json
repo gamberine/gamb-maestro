@@ -8,7 +8,7 @@
   "integration_owner": "Gamb",
   "source": {
     "type": "GIT_REPOSITORY",
-    "origin": "https://gitlab.com/gamberine/gamb-maestro",
+    "origin": "https://github.com/gamberine/gamb-maestro",
     "ref": "v1.1.1",
     "hash_algorithm": "SHA256",
     "file_hashes": {

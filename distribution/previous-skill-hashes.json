@@ -1,0 +1,133 @@
+{
+  "gamb-accessibility/SKILL.md": [
+    "6d46f88d5b5d4ac9abf560db17da574a05c32bfd2e22ba3e08cf32b8ffdf2324"
+  ],
+  "gamb-admin-ops/SKILL.md": [
+    "18b888ae5637d516bb8440222f81a703140f5bb5e7719fd8162897d4cabd4955"
+  ],
+  "gamb-automation/SKILL.md": [
+    "f414aa8415c2883858e70f071dde70e9c0f9e15de11870163f770646ec3a2285"
+  ],
+  "gamb-capability-admin/SKILL.md": [
+    "e0a2f44c293310aa9410860c1fb204bdfcec908e746917fa88be00158830155a"
+  ],
+  "gamb-computer-use/SKILL.md": [
+    "44592776ec394d3d3305a77aa5c29c67e14bc7d2c371e47c0c2d8a2324fc1503"
+  ],
+  "gamb-computer-use/agents/openai.yaml": [
+    "1363488f61053830f4e6e613559bdd2ef08e901c6d3be0a275db8ff11a75a4e8"
+  ],
+  "gamb-computer-use/capability.json": [
+    "dd0faa85e38e9d44c88ccbbde344dca8b3ebdbae5789a9905bb2949684ca201e"
+  ],
+  "gamb-context-guard/SKILL.md": [
+    "101037cfce99ddfae6c14a02e3ae5232f7fe87bbc8247a730e3aa2a8e4146e90"
+  ],
+  "gamb-context-guard/agents/openai.yaml": [
+    "4a6af44e9ac64d2a2b81e3e50ee64d85c956c546e42b2967660118cfc3d502f9"
+  ],
+  "gamb-context-guard/references/budget-policy.md": [
+    "519741f0bf4068e90864d9274c093b8783714d857476e2055369d28f2fe1e2e6"
+  ],
+  "gamb-context-guard/references/context-capsule.md": [
+    "4c4c0511b1bd9ccf1e71ab47ceb332648c9c349ec4de09c83c40ff4969468ab3"
+  ],
+  "gamb-context-guard/references/error-strategy.md": [
+    "2e9075d4bc9c95900b7a9c448407a9360640eb1ba7563ffb5abd161d4df38af4"
+  ],
+  "gamb-continuity-guard/SKILL.md": [
+    "5a5af4011eb082223a36aceb28b444567b0fc07dc27e8e92848ddbff397fffd7"
+  ],
+  "gamb-critical-change/SKILL.md": [
+    "835015fb8639c999c344e4364f5511f2068eba0cc2e589ef300c16ab061be5c0"
+  ],
+  "gamb-css-to-framework/SKILL.md": [
+    "f78c4facecd19d87b5405bfd702c09f67dff521cb5fb9832d4052fa7899a677a"
+  ],
+  "gamb-css-to-variable/SKILL.md": [
+    "74474d3aadee2e6f783dfeee8245c7685ec7fafdbc7da82dd990cb6e54d38cdc"
+  ],
+  "gamb-design/SKILL.md": [
+    "bc1a9d9947f1c6b9436edddb448099be7f16f03e580e4e559fb88fe305531db7"
+  ],
+  "gamb-git-task/SKILL.md": [
+    "923d23bfb129c9c8d0a5718ada81767e10fc18dba3d0a860285b5586ef47376e"
+  ],
+  "gamb-git-task/references/release.md": [
+    "2873720dbb0a5d46ee5456a2d11295942821a4c1b3b330dc70253bd44cb4ac96"
+  ],
+  "gamb-handoff/SKILL.md": [
+    "b69fb5af347c3f52c805a364de32dbb0629e4e3addf6b51cb58fcd6d9b894331"
+  ],
+  "gamb-maestro-continue/SKILL.md": [
+    "18eddb4b0bf0e1f9139177ac30c6758129028759af5ba94efb5eb741ee5d8a86"
+  ],
+  "gamb-maestro-entry/SKILL.md": [
+    "3e81086f8bef774c4c5d29609e0f0cbd50566b8b65850aff4000a13a7717db18"
+  ],
+  "gamb-maestro-pilot/SKILL.md": [
+    "7e1f9149da792c140f061551939a341dd8cc5d9fe3c8c66041287d90830dc480"
+  ],
+  "gamb-maestro-pilot/references/automation-tools.md": [
+    "081e3a50bb495d9980e57273fe963abf55a8f0097298a8b7842c30bd5c9d40c4"
+  ],
+  "gamb-maestro-pilot/references/design.md": [
+    "681c26f62ae0dfcc1363ab4d27d6e68e39c3008cfd7c550eb1ac3fe7d4a56fec"
+  ],
+  "gamb-maestro-pilot/references/dev.md": [
+    "e21fe24273bbe32e8222c00d4648d500d3fa9a6ee5e39587471f162d00cc897a"
+  ],
+  "gamb-maestro-pilot/references/research.md": [
+    "2096bda59bd6b30929626b87d3ba1d872fdab40b8166d3f7ad22b0645d29240e"
+  ],
+  "gamb-maestro-pilot/references/rhid-safety.md": [
+    "92996cd7ba14f3fafcb545184e9308b27e775a244e3bea75f42f27f9a5eea8a4"
+  ],
+  "gamb-maestro-pilot/references/task-administration.md": [
+    "e846f255b8e6bd99ef801832b6cbf122214273f77ac599fdadcc2c9bfdfba4fc"
+  ],
+  "gamb-maestro-pilot/references/value.md": [
+    "84e2ea65b504f6dc20d46428bc558638f6b56348989c5ad0bf7e45bad911511d"
+  ],
+  "gamb-maestro-pilot/references/wordpress-php.md": [
+    "64758389a2cc4a58344b0428cdf8d5d021bc989020a6ec5dc617fe96ce13b7c9"
+  ],
+  "gamb-maestro/SKILL.md": [
+    "0cda01a2913407b7688302cf3779d48f1f2d3846dc51bed355b8d25e17710b18",
+    "6d9e1e12169c5b8405a1753c7ff887346db889b15023a5180c1665315ac9d0b5"
+  ],
+  "gamb-maestro/references/operational-contract.md": [
+    "e25726af47b3efbb3ee487a5d4ae2f6af9491f3db61ca6fe5a1e51754cb44129"
+  ],
+  "gamb-php-wordpress/SKILL.md": [
+    "9c235f17d2109eb967fe0c24d51327d966b0027106e195b51282ebfa631cabb6"
+  ],
+  "gamb-prompt-task/SKILL.md": [
+    "587e08c26f674875639e7ac49ae4963406c6d6f518b9475d7c5b54894c17cf3e"
+  ],
+  "gamb-reuse/SKILL.md": [
+    "6b4def263ad61c9727a9c250264667f16f376055df99f522e5ad07eaa7df90d8"
+  ],
+  "gamb-security/SKILL.md": [
+    "e042e1f4d00b720879781f1421d35f4f28b4407120937dc0478270a85f20e6de",
+    "541a9a2eec24ab909123fd703dc8ee68a1d9d7f39079af6e4256a6c6492e2560"
+  ],
+  "gamb-security/references/wordpress/SEGURANCA.md": [
+    "afd42f349118960c7e8e4d4583d08018f14bbc1e9d10379c5b58d7cc2e1212e3"
+  ],
+  "gamb-session-observability/SKILL.md": [
+    "8025e6ceddc5bfab09fffe29ccb3bf0a10eaa45cfe7167bc1a6b99fcc6793b04"
+  ],
+  "gamb-session-observability/agents/openai.yaml": [
+    "e86d9c5117745e270bcc503cee7fa6b7d8ca449839d6e1a8f50c4b943275c1d9"
+  ],
+  "gamb-session-observability/references/PROVENANCE.md": [
+    "edce8104621daafd55c18379164d0aa1e13848c785730e66f1285a1dd23a8c23"
+  ],
+  "gamb-task-composer/SKILL.md": [
+    "cbc0ae2b6531a369c43d2bed083eabb3b5b8f3b50e206483f9af598620b3aa90"
+  ],
+  "gamb-workspace-guard/SKILL.md": [
+    "b59ea316e13e3308e71c3fbedf54b54709f882330d29c9d11c6234528a803edf"
+  ]
+}
