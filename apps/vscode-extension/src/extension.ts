@@ -94,6 +94,7 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
   }
   private async render(): Promise<void> {
     const snapshot: DashboardSnapshot = {
+      version: String(this.context.extension.packageJSON.version),
       providers: INITIAL_PROVIDER_CATALOG,
       runtime: await collectRuntime(this.context),
       connectors: CAPABILITY_REGISTRY,
@@ -113,6 +114,7 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
     this.feedback = undefined;
     try {
       if (type === 'refresh') return void await this.render();
+      if (type === 'check-update') return void await vscode.commands.executeCommand('gambMaestro.updateSkills');
       if (type === 'delegate-cursor') return void await vscode.commands.executeCommand('gambMaestro.delegateCursor');
       if (type === 'open-docs') return void await vscode.commands.executeCommand('vscode.open', vscode.Uri.joinPath(this.context.extensionUri, 'GUIA-1.1.0.md'));
       if (type === 'open-releases') return void await vscode.env.openExternal(vscode.Uri.parse(vscode.workspace.getConfiguration('gambMaestro').get('releaseUrl', 'https://gitlab.com/gamberine/gamb-maestro/-/releases')));
@@ -186,7 +188,9 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   const projectId = vscode.workspace.getConfiguration('gambMaestro').get<string>('projectId')?.trim()
     || vscode.workspace.workspaceFolders?.[0]?.name
     || 'sem-workspace';
-  const taskSync = new TaskSyncService(context.globalState, store, projectId);
+  // The workspace cannot opt itself into synchronization.
+  const taskSyncEnabled = vscode.workspace.getConfiguration('gambMaestro').inspect<boolean>('syncTaskMetadata')?.globalValue === true;
+  const taskSync = new TaskSyncService(context.globalState, store, projectId, taskSyncEnabled);
   taskSync.register();
   const controller = new MaestroDashboardController(context, store, contextStore, taskSync, projectId);
   const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 10); status.text = '$(server-process) Painel Maestro 1.1'; status.tooltip = 'Abrir o Painel Gamb Maestro para controlar e configurar o Universo Gamb Maestro.'; status.command = 'gambMaestro.openDashboard'; status.show();

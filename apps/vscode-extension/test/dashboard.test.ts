@@ -3,6 +3,7 @@ import {describe, expect, it} from 'vitest';
 import {renderDashboardHtml, type DashboardSnapshot} from '../src/webview/dashboard.js';
 
 const snapshot: DashboardSnapshot = {
+  version: '1.2.0',
   providers: INITIAL_PROVIDER_CATALOG,
   runtime: [
     {id: 'codex', registered: true, configured: true, available: true, enabled: true, authorized: false, healthy: true, detail: 'Condutor ativo.', evidence: 'measured'},
@@ -19,9 +20,13 @@ describe('renderDashboardHtml', () => {
   it('renderiza controles com CSP estrita e fronteira operacional', () => {
     const html = renderDashboardHtml(snapshot, 'fixed-nonce');
 
-    expect(html).toContain('Painel Gamb Maestro <small>1.1.0</small>');
+    expect(html).toContain('Painel Gamb Maestro <small>1.2.0</small>');
     expect(html).toContain('Runtime detectado.');
     expect(html).toContain('Criar checkpoint');
+    expect(html.match(/<details name="maestro"/g)).toHaveLength(3);
+    expect(html).toContain('Eleger assistente responsável');
+    expect(html).toContain('Atualizar Maestro');
+    expect(html).toContain('Transformar em tarefa');
     expect(html).toContain('Cabresto operacional');
     expect(html).toContain("script-src 'nonce-fixed-nonce'");
     expect(html).toContain('<script nonce="fixed-nonce">');

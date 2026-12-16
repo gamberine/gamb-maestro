@@ -78,16 +78,18 @@ export class TaskSyncService {
     private readonly state: SyncMemento,
     private readonly store: FileCheckpointStore,
     private readonly projectId: string,
+    private readonly enabled = false,
   ) {}
 
   register(): void {
-    this.state.setKeysForSync([TASKS_SYNC_KEY]);
+    this.state.setKeysForSync(this.enabled ? [TASKS_SYNC_KEY] : []);
   }
 
   async reconcile(): Promise<TaskRecord[]> {
     const localIds = await this.store.listTasks();
     const localTasks = (await Promise.all(localIds.map((id) => this.store.getTask(id))))
       .filter((task): task is TaskRecord => task !== null && task.projectId === this.projectId);
+    if (!this.enabled) return localTasks.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
     const remoteValue = this.state.get<unknown>(TASKS_SYNC_KEY, []);
     const allRemoteTasks = Array.isArray(remoteValue)
       ? remoteValue.map(sanitizeTaskForSync).filter((task): task is TaskRecord => task !== null)
