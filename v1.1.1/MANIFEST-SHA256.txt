@@ -1,0 +1,3 @@
+b1ce0050891077f4a5cefeeea2557a9f96b23c807f9f2835406bfa3af2f98308  gamb-maestro-1.1.1-windows.zip
+989270e3d606eb1fb82e97b94a8725e8ca837901ac654b5f9f45e5f67561fb25  gamb-maestro-skills-1.1.1.zip
+c72046835a098243fad2ca504272d417719cc4198ee7685e7cdce346bbfc0ea5  gamb-maestro-vscode-1.1.1.vsix

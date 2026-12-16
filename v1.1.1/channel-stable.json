@@ -1,0 +1,52 @@
+{
+  "channel": "stable",
+  "ecosystem": "gamb-maestro",
+  "version": "1.1.1",
+  "publication_status": "published",
+  "platforms": [
+    "windows-x64"
+  ],
+  "release_page": "https://gitlab.com/gamberine/gamb-maestro/-/releases/v1.1.1",
+  "release_tag": "v1.1.1",
+  "installer_artifact": "gamb-maestro-1.1.1-windows.zip",
+  "extension_artifact": "gamb-maestro-vscode-1.1.1.vsix",
+  "skills_artifact": "gamb-maestro-skills-1.1.1.zip",
+  "manifest": {
+    "artifact": "MANIFEST-SHA256.txt",
+    "url": "https://gitlab.com/api/v4/projects/87031464/packages/generic/gamb-maestro/1.1.1/MANIFEST-SHA256.txt"
+  },
+  "components": {
+    "windows": {
+      "version": "1.1.1",
+      "artifact": "gamb-maestro-1.1.1-windows.zip",
+      "url": "https://gitlab.com/api/v4/projects/87031464/packages/generic/gamb-maestro/1.1.1/gamb-maestro-1.1.1-windows.zip"
+    },
+    "vsix": {
+      "version": "1.1.1",
+      "artifact": "gamb-maestro-vscode-1.1.1.vsix",
+      "url": "https://gitlab.com/api/v4/projects/87031464/packages/generic/gamb-maestro/1.1.1/gamb-maestro-vscode-1.1.1.vsix"
+    },
+    "skills": {
+      "version": "1.1.1",
+      "artifact": "gamb-maestro-skills-1.1.1.zip",
+      "url": "https://gitlab.com/api/v4/projects/87031464/packages/generic/gamb-maestro/1.1.1/gamb-maestro-skills-1.1.1.zip"
+    }
+  },
+  "update_policy": "notify-before-install",
+  "telemetry": "none",
+  "installation": {
+    "default_method": "standalone-windows",
+    "primary": {
+      "artifact": "Instalar-Gamb-Maestro-1.1.1.cmd",
+      "url": "https://gitlab.com/api/v4/projects/87031464/packages/generic/gamb-maestro/1.1.1/Instalar-Gamb-Maestro-1.1.1.cmd"
+    },
+    "alternative": {
+      "artifact": "gamb-maestro-1.1.1-instalacao-unica.zip",
+      "url": "https://gitlab.com/api/v4/projects/87031464/packages/generic/gamb-maestro/1.1.1/gamb-maestro-1.1.1-instalacao-unica.zip"
+    },
+    "manifest": {
+      "artifact": "MANIFEST-INSTALADOR-SHA256.txt",
+      "url": "https://gitlab.com/api/v4/projects/87031464/packages/generic/gamb-maestro/1.1.1/MANIFEST-INSTALADOR-SHA256.txt"
+    }
+  }
+}

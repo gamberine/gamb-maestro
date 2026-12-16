@@ -1,0 +1,2 @@
+4d2083989117fa5b9490892dca60a6917f3ed98b895a8f70c1f9a524745dda3b  gamb-maestro-1.1.1-instalacao-unica.zip
+62da5b696c21e2d279b14888269fa42015fd40845509eb1753ad8bafb234b7ce  Instalar-Gamb-Maestro-1.1.1.cmd
