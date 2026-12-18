@@ -1,19 +1,18 @@
-# Lançamento e atualização
+# Publicação do Gamb Maestro
 
-GitLab é a fonte oficial. `npm run package:release` valida e gera núcleo empacotado no VSIX, as skills cadastradas no registry, ZIP Windows integrado e manifesto SHA-256. `node scripts/publish-release.mjs --dry-run` verifica os arquivos e simula o plano, sem rede nem criação de release.
+O [repositório no GitHub](https://github.com/gamberine/gamb-maestro) é a fonte oficial. Uma versão no código não é uma release publicada. Consulte [GitHub Releases](https://github.com/gamberine/gamb-maestro/releases/latest) para identificar a última versão estável.
 
-Após revisão e commit, `npm run release:tag -- --push` cria uma tag nova correspondente ao manifest e a envia ao origin. O comando recusa árvore de trabalho pendente e tag existente. Não faz commit, merge, force push nem publica em cada salvamento.
+## Antes de publicar
 
-O titular deve configurar previamente tags protegidas `v*` no GitLab e confirmar disponibilidade e custo permitido do runner. A CI executa validações, testes, auditoria de gravidade alta, build e empacotamento uma vez. O job release publica os arquivos no Generic Package Registry com CI_JOB_TOKEN, confere o conteúdo remoto e cria a release com links permanentes. Retentativa recusa sobrescrever conteúdo diferente na mesma versão. O canal publicado é asset da release; o canal do código permanece pending-validation até evidência de publicação.
+1. Confira a versão coerente no código, o histórico de mudanças e a integridade do catálogo.
+2. No Windows, execute `npm ci --ignore-scripts` e `npm run package:release`. A rotina executa checks e testes e gera os pacotes, o CMD completo, o ZIP alternativo e os manifestos SHA-256.
+3. Confira a instalação e a atualização em um perfil isolado. Valide também o [guia do painel](../apps/vscode-extension/GUIA.md).
+4. Com a publicação autorizada, publique a tag aprovada e os artefatos conferidos no GitHub. Não sobrescreva artefatos de uma versão publicada. Só promova a release ao canal estável depois de confirmar os hashes e anexos públicos, inclusive o `channel-stable.json`.
 
-Marketplace é um canal separado. Defina `GAMB_MARKETPLACE_ENABLED=true` somente depois de confirmar posse do publisher `gamberine` e configurar autenticação válida na variável protegida e mascarada `VSCE_PAT` do CI. Não coloque credenciais em arquivos, comandos compartilhados ou chats. O job envia exatamente o VSIX já construído. Sem configuração, o job não executa e a release GitLab continua independente.
+## Apresentação oficial
 
-Em 01.11.2026, a documentação da Microsoft informa que Trusted Publishing não atende outros provedores CI além dos métodos documentados para GitHub Actions e Azure Pipelines. Não foi criado GitHub nem modificada a fonte GitLab. PAT global será aposentado em 01.12.2026; autenticação organizacional com privilégio mínimo ou integração Entra exige configuração do titular. A publicação profissional permanece bloqueada enquanto a identidade do publisher e a autenticação não forem comprovadas. Nenhum acordo legal foi aceito.
+O [GitHub Pages](https://gamberine.github.io/gamb-maestro/) usa a raiz da branch `main`. O `index.html` da raiz abre a apresentação em `public/`. A apresentação consulta a release publicada e não usa a versão de desenvolvimento para anunciar um download. Se a API estiver indisponível, abra a release estável pelos links do site.
 
-Fontes oficiais: [publicação VS Code](https://code.visualstudio.com/api/working-with-extensions/publishing-extension), [Generic Package Registry](https://docs.gitlab.com/user/packages/generic_packages/), [CI_JOB_TOKEN](https://docs.gitlab.com/ci/jobs/ci_job_token/).
+Valide com `npm run check:pages` e `npm run test:pages`. Após integrar, confira a página pública e os destinos dos botões. O GitLab Pages é histórico e não é a fonte de distribuição.
 
-Não foi confirmado um canal oficial de loja para o Antigravity atual. O VSIX pode ser testado e instalado explicitamente pelo mecanismo suportado do host; Open VSX não é presumido como canal dele.
-
-Para atualizar outro computador, baixe o ZIP integrado e o manifesto da release confirmada, verifique SHA-256, extraia e execute `install.ps1`. O instalador instala skills apenas quando executado; o VSIX sozinho não altera perfis de skills. Para instalar só skills use `-SkipVsix`. `-TargetCodexHome` e `-StateRoot` delimitam perfis de teste. Atualização existente exige `update.ps1 -Approve`; recuperação usa `update.ps1 -RollbackLatest -Approve`. Skills e scripts têm recuperação transacional. A reinstalação de VSIX anterior e o estado real de cada host devem ser verificados separadamente.
-
-Reversão de uma versão de loja usa nova versão corretiva ou reinstalação explícita do VSIX anterior, conforme política do host. Não apague tags nem substitua arquivos de uma release já consumida para simular rollback. Não altere configurações do usuário ou permissões do Drive.
+Marketplace é um canal separado. A publicação no GitHub não instala nem atualiza a extensão pela loja. Consulte as [instruções oficiais do VS Code](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) antes de configurar esse canal. Não coloque segredos no repositório nem no chat.

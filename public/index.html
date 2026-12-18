@@ -185,28 +185,26 @@
         </div>
       </a>
 
-      <!-- Status Operacional do GitLab e Links Rápidos -->
+      <!-- Estado da distribuição e links rápidos -->
       <div class="flex items-center gap-2 sm:gap-6">
         <div
           class="flex items-center gap-1.5 sm:gap-2 bg-[#0b1620] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#162e3d]">
           <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            <span id="release-status-dot" class="relative inline-flex rounded-full h-2 w-2 bg-slate-500" aria-hidden="true"></span>
           </span>
-          <span class="text-[11px] sm:text-xs font-mono text-slate-300">GitLab <span class="hidden sm:inline">ao
-              vivo</span> <span class="text-emerald-400 font-semibold" data-bind="ecosystem-version">1.1.1</span></span>
+          <span class="text-[11px] sm:text-xs font-mono text-slate-300">GitHub <span class="text-emerald-400 font-semibold" data-bind="ecosystem-version">estável</span></span>
         </div>
 
         <nav class="flex items-center gap-1.5 sm:gap-2 text-xs font-mono" data-purpose="header-navigation">
           <a class="hidden sm:inline-block px-3 py-1.5 rounded text-slate-300 hover:text-white hover:bg-brand-surfaceAlt border border-transparent hover:border-brand-border transition-all"
-            id="repository-link" href="https://gitlab.com/gamberine/gamb-maestro" target="_blank"
+            id="repository-link" href="https://github.com/gamberine/gamb-maestro" target="_blank"
             rel="noopener">Repositório</a>
           <a class="hidden sm:inline-block px-3 py-1.5 rounded text-slate-300 hover:text-white hover:bg-brand-surfaceAlt border border-transparent hover:border-brand-border transition-all"
-            id="release-link" href="https://gitlab.com/gamberine/gamb-maestro/-/releases" target="_blank"
+            id="release-link" href="https://github.com/gamberine/gamb-maestro/releases/latest" target="_blank"
             rel="noopener">Release</a>
           <a class="max-[991px]:hidden px-3 sm:px-3.5 py-1 sm:py-1.5 rounded bg-brand-red/10 border border-brand-red/40 text-brand-red hover:bg-brand-red hover:text-white font-semibold transition-all active:scale-95"
             id="download-link"
-            data-download="primary" download href="https://gamb-maestro-a99c98.gitlab.io/downloads/Instalar-Gamb-Maestro.cmd">Instalação completa</a>
+            data-download="primary" href="https://github.com/gamberine/gamb-maestro/releases/latest">Instalação completa</a>
         </nav>
       </div>
     </div>
@@ -268,7 +266,7 @@
               </svg>
             </a>
             <a class="w-full sm:w-auto px-8 sm:px-5 py-3 sm:py-3.5 rounded-lg bg-[#0b1620] hover:bg-[#122232] text-white border border-brand-border hover:border-slate-400 font-mono text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 active:scale-95"
-              data-download="primary" download href="https://gamb-maestro-a99c98.gitlab.io/downloads/Instalar-Gamb-Maestro.cmd">
+              data-download="primary" href="https://github.com/gamberine/gamb-maestro/releases/latest">
               <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round"
                   stroke-linejoin="round" stroke-width="2"></path>
@@ -276,7 +274,7 @@
               <span>Baixar instalador completo</span>
             </a>
             <a class="px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 font-mono text-xs tracking-wider transition-colors inline-block"
-              href="https://gitlab.com/gamberine/gamb-maestro/-/blob/main/INSTALL.md" target="_blank" rel="noopener">
+              href="https://github.com/gamberine/gamb-maestro/blob/main/INSTALL.md" target="_blank" rel="noopener">
               Como instalar →
             </a>
           </div>
@@ -299,7 +297,7 @@
                 <span class="text-emerald-400 font-semibold tracking-wide uppercase text-[10px] sm:text-[11px]">canal
                   stable</span>
               </div>
-              <span class="text-slate-400 font-mono text-[10px] sm:text-[11px]" data-bind="ecosystem-version">1.1.1</span>
+              <span class="text-slate-400 font-mono text-[10px] sm:text-[11px]" data-bind="ecosystem-version">estável</span>
             </div>
 
             <div class="relative w-48 h-48 sm:w-60 sm:h-60 mx-auto my-3 flex items-center justify-center">
@@ -337,11 +335,11 @@
               <div class="flex items-center justify-between text-slate-300">
                 <span class="text-slate-400">Skills registradas</span>
                 <span class="font-bold text-white bg-[#0b1620] px-2 py-0.5 rounded border border-[#1b5866]"
-                  data-bind="skills-total">17</span>
+                  data-bind="skills-total">a consultar</span>
               </div>
               <div class="flex items-center justify-between text-slate-300">
                 <span class="text-slate-400">Painel Gamb Maestro</span>
-                <span class="font-bold text-brand-cyan" data-bind="panel-version">v1.1.1</span>
+                <span class="font-bold text-brand-cyan" data-bind="panel-version">release estável</span>
               </div>
               <div class="flex items-center justify-between text-slate-300">
                 <span class="text-slate-400">Pipeline</span>
@@ -361,47 +359,47 @@
     </section>
     <!-- END: HeroSection -->
 
-    <!-- BEGIN: LiveGitlabTelemetry -->
-    <section class="max-w-7xl mx-auto px-8 sm:px-0 mb-16 sm:mb-20" data-purpose="gitlab-telemetry-strip">
+    <!-- BEGIN: GitHubReleaseStatus -->
+    <section class="max-w-7xl mx-auto px-8 sm:px-0 mb-16 sm:mb-20" data-purpose="github-release-status">
       <div class="rounded-xl border border-brand-border bg-[#142335]/90 p-4 sm:p-6 shadow-lg">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
           <div class="border-l-2 border-brand-red pl-3">
             <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-brand-cyan block">CONTROLE
               GERAL</span>
-            <h2 class="font-oxanium font-bold text-lg sm:text-2xl text-white">Estado real do GitLab</h2>
+            <h2 class="font-oxanium font-bold text-lg sm:text-2xl text-white">Distribuição no GitHub</h2>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-8 flex-1 lg:max-w-3xl">
             <div class="space-y-1">
               <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">VERSÃO PUBLICADA</span>
-              <span class="font-mono text-sm sm:text-base font-bold text-white" id="live-release">consultando</span>
+              <span class="font-mono text-sm sm:text-base font-bold text-white" id="live-release">a consultar</span>
             </div>
             <div class="space-y-1">
               <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">BRANCH</span>
-              <span class="font-mono text-sm sm:text-base font-bold text-emerald-400" id="live-branch">main</span>
+              <span class="font-mono text-sm sm:text-base font-bold text-emerald-400" id="live-branch">a consultar</span>
             </div>
             <div class="space-y-1">
               <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">ÚLTIMO COMMIT</span>
               <span
                 class="font-mono text-sm sm:text-base font-bold text-brand-blue bg-[#0b1620] px-2 py-0.5 rounded border border-[#162e3d] inline-block"
-                id="live-commit">ba68ab1f</span>
+                id="live-commit">a consultar</span>
             </div>
             <div class="space-y-1">
               <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">PIPELINE</span>
               <span class="font-mono text-sm sm:text-base font-bold text-emerald-400 flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span id="live-pipeline">success</span>
+                <span id="pipeline-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500" aria-hidden="true"></span>
+                <span id="live-pipeline">a consultar</span>
               </span>
             </div>
             <div class="space-y-1 col-span-2 sm:col-span-1">
               <span class="block text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase">ATUALIZADO</span>
-              <span class="font-mono text-xs sm:text-sm text-slate-300" id="live-updated">05/10/2026 12:45</span>
+              <span class="font-mono text-xs sm:text-sm text-slate-300" id="live-updated">a consultar</span>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- END: LiveGitlabTelemetry -->
+    <!-- END: GitHubReleaseStatus -->
 
     <!-- BEGIN: PresentationCarousel (9 CAPÍTULOS COMPLETOS) -->
     <section class="max-w-7xl mx-auto px-8 sm:px-0 mb-20 sm:mb-24" data-purpose="interactive-presentation"
@@ -544,7 +542,7 @@
               <h4
                 class="font-oxanium font-bold text-sm sm:text-base text-white mb-1.5 sm:mb-2 group-hover:text-brand-red transition-colors">
                 Controle central</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">No catálogo do painel, consulte as skills, selecione as que o Maestro deve coordenar e prepare a chamada para o chat ou terminal do editor.</p>
+              <p class="text-xs text-slate-400 leading-relaxed">Abra o mesmo painel pela barra lateral ou pela barra de status. Na versão com painel unificado, o indicador resume o estado e os blocos começam recolhidos. Consulte o catálogo antes de preparar a chamada para o chat ou terminal.</p>
             </div>
           </div>
         </div>
@@ -751,13 +749,13 @@
           </div>
           <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 font-mono text-xs mb-5 sm:mb-6">
             <span class="bg-[#0b1620] border border-[#162e3d] px-2.5 sm:px-3 py-1 rounded text-white"><b
-                class="text-brand-blue" data-bind="skills-total">17</b> registradas</span>
+                class="text-brand-blue" data-bind="skills-total">a consultar</b> registradas</span>
             <span class="bg-[#0b1620] border border-[#162e3d] px-2.5 sm:px-3 py-1 rounded text-white"><b
                 class="text-emerald-400" id="skills-active">5</b> active</span>
             <span class="bg-[#0b1620] border border-[#162e3d] px-2.5 sm:px-3 py-1 rounded text-white"><b
                 class="text-amber-400" id="skills-experimental">12</b> experimental</span>
             <span class="bg-[#0b1620] border border-[#162e3d] px-2.5 sm:px-3 py-1 rounded text-slate-300">Registry <b
-                class="text-brand-cyan" data-bind="registry-revision">PUBLIC-1.0</b></span>
+                class="text-brand-cyan" data-bind="registry-revision">a consultar</b></span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[320px] overflow-y-auto pr-1"
             id="skill-grid">
@@ -919,7 +917,7 @@
             <h3 class="font-oxanium text-xl sm:text-3xl font-extrabold text-white mt-1 mb-2 sm:mb-3">O que entrou, mudou
               ou evoluiu.</h3>
             <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
-              A cronologia é mantida no repositório oficial do GitLab e publicada com a mesma pipeline do site.
+              Consulte as versões e mudanças registradas nas releases oficiais do GitHub.
             </p>
           </div>
           <div class="space-y-4" id="timeline">
@@ -932,7 +930,7 @@
               </div>
               <h4 class="font-oxanium font-bold text-white text-base">Intelligent Continuity &amp; Registry Sync</h4>
               <p class="text-xs text-slate-300 mt-1">Adicionado Continuity Guard com checkpoint antes de exaustão de
-                quota, padronização de 17 skills no registry oficial e integração de telemetria ao vivo via GitLab API.
+                quota, padronização de 17 skills no registry oficial e integração histórica de telemetria com a API do GitLab.
               </p>
             </div>
             <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4">
@@ -963,10 +961,10 @@
             <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4 sm:p-5">
               <span class="font-mono text-xs font-bold text-brand-cyan">01</span>
               <h4 class="font-oxanium font-bold text-white text-base mt-1">Baixe</h4>
-              <p class="text-xs text-slate-400 mt-2 mb-4 leading-relaxed">Baixe um único arquivo com a extensão e as 23 skills. Instalação completa para VS Code e Antigravity.</p>
+              <p class="text-xs text-slate-400 mt-2 mb-4 leading-relaxed">Baixe um único arquivo com a extensão e as skills da versão publicada. Confira no guia os editores compatíveis.</p>
               <a class="inline-flex items-center gap-1.5 text-xs font-mono text-brand-blue hover:underline"
                 id="windows-download-link"
-                data-download="primary" download href="https://gamb-maestro-a99c98.gitlab.io/downloads/Instalar-Gamb-Maestro.cmd">
+                data-download="primary" href="https://github.com/gamberine/gamb-maestro/releases/latest">
                 Instalador único →
               </a>
             </div>
@@ -975,29 +973,29 @@
               <h4 class="font-oxanium font-bold text-white text-base mt-1">Instale</h4>
               <p class="text-xs text-slate-400 mt-2 mb-3 leading-relaxed">Feche VS Code e Antigravity e abra o arquivo baixado com dois cliques:</p>
               <pre
-                class="bg-[#142335] p-2.5 rounded border border-[#162e3d] text-emerald-400 font-mono text-xs"><code data-bind="installer-file">Instalar-Gamb-Maestro-1.1.1.cmd</code></pre>
+                class="bg-[#142335] p-2.5 rounded border border-[#162e3d] text-emerald-400 font-mono text-xs"><code data-bind="installer-file">Instalar-Gamb-Maestro-&lt;versão&gt;.cmd</code></pre>
             </div>
             <div class="rounded-xl border border-[#162e3d] bg-[#0b1620] p-4 sm:p-5">
               <span class="font-mono text-xs font-bold text-brand-red">03</span>
               <h4 class="font-oxanium font-bold text-white text-base mt-1">Abra o Painel</h4>
-              <p class="text-xs text-slate-400 mt-2 mb-3 leading-relaxed">No VS Code ou Antigravity, execute:</p>
+              <p class="text-xs text-slate-400 mt-2 mb-3 leading-relaxed">Em um editor compatível, execute:</p>
               <pre
                 class="bg-[#142335] p-2.5 rounded border border-[#162e3d] text-cyan-300 font-mono text-[11px]"><code>Gamb Maestro: Abrir painel</code></pre>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <a class="px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-oxanium font-bold text-xs tracking-wider uppercase transition-all shadow-glow-red active:scale-95"
-              data-download="primary" download href="https://gamb-maestro-a99c98.gitlab.io/downloads/Instalar-Gamb-Maestro.cmd">Baixar instalador completo</a>
+              data-download="primary" href="https://github.com/gamberine/gamb-maestro/releases/latest">Baixar instalador completo</a>
             <a class="px-8 py-2.5 rounded-lg bg-[#0b1620] border border-brand-border text-slate-300 hover:text-white font-mono text-xs active:scale-95"
               id="skills-download-link"
-              href="https://drive.google.com/file/d/1ByvuNIsKNGslc_Vhw69-zObJVy-Q9iug/view">Baixar
+              href="https://github.com/gamberine/gamb-maestro/releases/latest">Baixar
               skills</a>
             <a class="px-8 py-2.5 rounded-lg bg-[#0b1620] border border-brand-border text-slate-300 hover:text-white font-mono text-xs active:scale-95"
               id="vsix-download-link"
-              href="https://drive.google.com/file/d/1p0Y9ZghtYt5sFYZQdSQhPie2kzms74V0/view">Baixar
+              href="https://github.com/gamberine/gamb-maestro/releases/latest">Baixar
               Painel VSIX</a>
           </div>
-          <p class="text-xs text-slate-400 mt-4">Alternativas: <a id="setup-zip-link" class="underline" href="https://drive.google.com/file/d/1MkOdmwgxuqROWEQkoCSLQe0eMX74anyh/view">ZIP da instalação completa</a> · <a id="setup-manifest-link" class="underline" href="https://drive.google.com/file/d/1_xE-VgXTGNVq5EGvFA0qdV6YRJtG-s9J/view">Manifesto SHA-256</a>. O download não executa programas automaticamente.</p>
+          <p class="text-xs text-slate-400 mt-4">Alternativas: <a id="setup-zip-link" class="underline" href="https://github.com/gamberine/gamb-maestro/releases/latest">ZIP da instalação completa</a> · <a id="setup-manifest-link" class="underline" href="https://github.com/gamberine/gamb-maestro/releases/latest">Manifesto SHA-256</a>. O download não executa programas automaticamente.</p>
         </div>
 
         <!-- Micro-hint inferior de navegação móvel e desktop -->
@@ -1018,59 +1016,14 @@
           <h2 class="font-oxanium font-bold text-2xl sm:text-3xl text-white">O que está acontecendo agora</h2>
         </div>
         <p class="text-slate-400 text-xs font-mono max-w-md">
-          Commits e estado da pipeline consultados diretamente no repositório do GitLab.
+          Últimos commits da branch padrão, consultados na API pública do GitHub.
         </p>
       </div>
 
       <div
         class="rounded-xl border border-brand-border bg-[#142335] overflow-hidden divide-y divide-[#162e3d] shadow-lg"
         id="commit-list">
-        <div
-          class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
-          <div class="flex items-center gap-3">
-            <span
-              class="font-mono text-xs text-[#5ca8ff] bg-[#0b1620] border border-[#162e3d] px-2.5 py-1 rounded">ba68ab1f</span>
-            <span class="font-mono text-xs sm:text-sm text-slate-200">inclusão skills perdidas para analise</span>
-          </div>
-          <span class="font-mono text-[10px] sm:text-[11px] text-slate-400">04/10/2026, 14:55</span>
-        </div>
-        <div
-          class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
-          <div class="flex items-center gap-3">
-            <span
-              class="font-mono text-xs text-[#5ca8ff] bg-[#0b1620] border border-[#162e3d] px-2.5 py-1 rounded">2dfe459c</span>
-            <span class="font-mono text-xs sm:text-sm text-slate-200">modif tema dashboradr</span>
-          </div>
-          <span class="font-mono text-[10px] sm:text-[11px] text-slate-400">02/10/2026, 10:55</span>
-        </div>
-        <div
-          class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
-          <div class="flex items-center gap-3">
-            <span
-              class="font-mono text-xs text-[#5ca8ff] bg-[#0b1620] border border-[#162e3d] px-2.5 py-1 rounded">6f6c3f29</span>
-            <span class="font-mono text-xs sm:text-sm text-slate-200">Editar styles.css</span>
-          </div>
-          <span class="font-mono text-[10px] sm:text-[11px] text-slate-400">02/10/2026, 01:14</span>
-        </div>
-        <div
-          class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
-          <div class="flex items-center gap-3">
-            <span
-              class="font-mono text-xs text-[#5ca8ff] bg-[#0b1620] border border-[#162e3d] px-2.5 py-1 rounded">9d9d633f</span>
-            <span class="font-mono text-xs sm:text-sm text-slate-200">feat: publish live Gamb Maestro universe
-              presentation</span>
-          </div>
-          <span class="font-mono text-[10px] sm:text-[11px] text-slate-400">01/10/2026, 13:02</span>
-        </div>
-        <div
-          class="p-3.5 sm:p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:bg-[#0b1620] transition-colors">
-          <div class="flex items-center gap-3">
-            <span
-              class="font-mono text-xs text-[#5ca8ff] bg-[#0b1620] border border-[#162e3d] px-2.5 py-1 rounded">e5f34e42</span>
-            <span class="font-mono text-xs sm:text-sm text-slate-200">Editar GUIA.md - renomear painel</span>
-          </div>
-          <span class="font-mono text-[10px] sm:text-[11px] text-slate-400">30/09/2026, 18:19</span>
-        </div>
+        <p class="p-4 text-sm text-slate-300">Consulte a <a class="underline" href="https://github.com/gamberine/gamb-maestro/commits/main/">atividade no GitHub</a> se a API estiver indisponível.</p>
       </div>
     </section>
     <!-- END: RecentActivityFeed -->
@@ -1082,13 +1035,13 @@
     data-purpose="technical-footer">
     <div class="max-w-4xl mx-auto space-y-2">
       <div class="font-oxanium text-sm font-bold tracking-wider text-slate-300">
-        UNIVERSO GAMB MAESTRO <span class="text-brand-red" data-bind="ecosystem-version">1.1.1</span>
+        UNIVERSO GAMB MAESTRO <span class="text-brand-red" data-bind="ecosystem-version">estável</span>
       </div>
       <p class="font-mono text-xs text-slate-400">
-        Painel Gamb Maestro <span data-bind="panel-version">v1.1.1</span> · Runtime VS Code / Antigravity · Sem telemetria própria
+        Painel Gamb Maestro <span data-bind="panel-version">release estável</span> · Controles no editor · Sem telemetria própria
       </p>
       <p class="font-mono text-[10px] sm:text-[11px] text-slate-400">
-        Dados atualizados pela pipeline automatizada e pela API pública do GitLab.
+        Informações consultadas na API pública do GitHub. Os links das releases continuam disponíveis se a consulta falhar.
       </p>
     </div>
   </footer>
@@ -1169,45 +1122,9 @@
         }
       }, { passive: true });
 
-      // Hidratação opcional com dados do snapshot local se existirem
-      async function tryHydrateSnapshot() {
-        try {
-          const res = await fetch('./data/project.json?t=' + Date.now());
-          if (!res.ok) return;
-          const data = await res.json();
-          const version = data.channel?.version || data.definitions?.universe?.version || '1.1.1';
-          const panelVer = data.definitions?.panel?.version || version;
-          if (data.commit) document.getElementById('live-commit').textContent = data.commit.slice(0, 8);
-          const primaryUrl = data.downloads?.primary?.url;
-          if (typeof primaryUrl === 'string' && /^https:\/\//.test(primaryUrl)) {
-            document.querySelectorAll('[data-download="primary"]').forEach(el => el.href = primaryUrl);
-          }
-          document.querySelectorAll('[data-bind="installer-file"]').forEach(el => el.textContent = data.downloads?.primary?.artifact || `Instalar-Gamb-Maestro-${version}.cmd`);
-          for (const [id, key] of [['setup-zip-link', 'alternative'], ['setup-manifest-link', 'manifest'], ['skills-download-link', 'skills'], ['vsix-download-link', 'vsix']]) {
-            const link = document.getElementById(id);
-            const url = data.downloads?.[key]?.url;
-            if (link && typeof url === 'string' && /^https:\/\//.test(url)) link.href = url;
-          }
-          document.querySelectorAll('[data-bind="ecosystem-version"]').forEach(el => el.textContent = version);
-          document.querySelectorAll('[data-bind="panel-version"]').forEach(el => el.textContent = 'v' + panelVer);
-          document.querySelectorAll('[data-bind="skills-total"]').forEach(el => el.textContent = String(data.registry?.total || 17));
-          if (data.generatedAt) {
-            const dt = new Date(data.generatedAt);
-            const formatted = dt.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-            const upd = document.getElementById('live-updated');
-            if (upd) upd.textContent = formatted;
-          }
-        } catch (e) {
-          // Mantém valores estáveis pré-renderizados
-        }
-      }
-      tryHydrateSnapshot();
-      fetch('https://gitlab.com/api/v4/projects/87031464/releases/permalink/latest')
-        .then(res => res.ok ? res.json() : null)
-        .then(release => { if (release?.tag_name) document.getElementById('live-release').textContent = release.tag_name; })
-        .catch(() => { document.getElementById('live-release').textContent = 'indisponível'; });
     });
   </script>
+  <script type="module" src="./app.js"></script>
   <!-- END: InteractiveScripts -->
 </body>
 

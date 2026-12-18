@@ -31,7 +31,7 @@ assert(!html.includes('Gamb Painel Maestro'), 'Deprecated panel name found.');
 assert(html.includes('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js'), 'Pinned GSAP dependency is missing.');
 assert(css.includes('grid-template-columns: 1.2fr .8fr'), 'Requested hero grid is missing.');
 assert(css.includes('max-width: 1080px'), 'Requested main width is missing.');
-assert(app.includes('setInterval(loadLiveState, 60000)'), 'Live refresh interval is missing.');
+assert(app.includes('api.github.com/repos/gamberine/gamb-maestro'), 'GitHub release API is missing.');
 assert(channel.version === registry.version, 'Channel and registry ecosystem versions differ.');
 assert(channel.version === panel.version, 'Channel and Painel Gamb Maestro versions differ.');
 assert(timeline.entries.some((entry) => entry.status === 'current'), 'Timeline has no current entry.');
@@ -39,10 +39,10 @@ assert(timeline.entries.every((entry) => Array.isArray(entry.added) && Array.isA
 assert(downloads.default_method === 'standalone-windows', 'Default download must be the complete standalone installer.');
 assert(downloads.primary.artifact.endsWith('.cmd'), 'Primary artifact must be the single-file installer.');
 assert(html.match(/data-download="primary"/g)?.length >= 4, 'Primary installation links are missing.');
-assert(app.includes('data.downloads?.primary?.url'), 'Presentation must use the primary download catalog.');
 assert(html.includes('dois cliques'), 'Simplified installation instructions are missing.');
-assert(html.includes('data.downloads?.primary?.url'), 'The active inline controller must hydrate the primary download.');
-
+assert(/<script type="module" src="\.\/app\.js"><\/script>/.test(html), 'GitHub presentation controller is not loaded.');
+assert(!/gitlab\.com|gitlab\.io|drive\.google\.com/.test(html + app), 'A noncanonical download link or live API remains.');
+assert(html.match(/data-download="primary" href="https:\/\/github\.com\/gamberine\/gamb-maestro\/releases\/latest"/g)?.length >= 4, 'First-visit fallback must open the stable GitHub release.');
+assert(read('index.html').includes('url=./public/') && read('index.html').includes('href="./public/"'), 'Pages root must open the public presentation.');
+assert(read('apps/vscode-extension/GUIA.md').includes('github.com/gamberine/gamb-maestro/releases/latest'), 'The panel guide must point to the stable distribution.');
 console.log(`Pages checks passed for Gamb Maestro ${channel.version}.`);
-
-assert(html.match(/data-download="primary" download/g)?.length >= 4, "Same-origin installers must download instead of opening as text.");

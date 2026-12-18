@@ -55,7 +55,7 @@ Não faz parte do MVP. Clicar, digitar, trocar abas ou controlar a tela do VS Co
 
 ### 3. Sincronização de arquivos
 
-GitLab, Git, Drive ou SFTP podem transportar arquivos quando explicitamente autorizados, mas não substituem identidade, fila, autorização de execução e retorno de resultados. GitLab permanece a fonte oficial de código e releases. Drive continua opcional como biblioteca futura, não como plano de controle.
+GitLab, Git, Drive ou SFTP podem transportar arquivos quando explicitamente autorizados, mas não substituem identidade, fila, autorização de execução e retorno de resultados. GitHub é a fonte oficial de código e releases. Drive continua opcional como biblioteca futura, não como plano de controle.
 
 ### 4. Controle remoto do dispositivo
 
@@ -148,7 +148,7 @@ O nome da pasta e o `projectId` isoladamente não bastam para autorizar execuç�
 - controlar tela, mouse, teclado ou interface visual do IDE;
 - publicar, fazer deploy ou alterar produção sem autorização específica;
 - escolher ou contratar infraestrutura paga nesta etapa;
-- substituir GitLab como fonte oficial do projeto.
+- substituir GitHub como fonte oficial do projeto.
 
 ## Gate para iniciar implementação
 
