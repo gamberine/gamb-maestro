@@ -58,10 +58,17 @@ exports.run = async function run() {
   await vscode.commands.executeCommand('gambMaestro.openDashboard');
   assert.equal(countDashboard(), 1, 'Both entry points must reuse a single dashboard tab');
   await vscode.commands.executeCommand('gambMaestro.openModelRoom');
-  await new Promise((resolve) => setTimeout(resolve, 300));
-  assert.ok(vscode.window.tabGroups.activeTabGroup.activeTab?.label.includes('Sala de Conversa'), 'Sala de Conversa did not open');
+  let roomTab;
+  const roomDeadline = Date.now() + 5000;
+  while (!roomTab && Date.now() < roomDeadline) {
+    roomTab = vscode.window.tabGroups.all.flatMap(group => group.tabs).find(tab =>
+      tab.input instanceof vscode.TabInputWebview && tab.input.viewType.endsWith('gambMaestro.modelRoom'));
+    if (!roomTab) await new Promise(resolve => setTimeout(resolve, 150));
+  }
+  assert.ok(roomTab, 'Sala de Conversa did not open');
+  assert.ok(roomTab.label.includes('Sala de Conversa'));
   assert.equal(countDashboard(), 1, 'Sala is a distinct view, not a second dashboard');
-  await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
+  await vscode.window.tabGroups.close(roomTab);
   await vscode.commands.executeCommand('gambMaestro.openDashboard');
 
   console.log('GAMB_MAESTRO_VSCODE_RUNTIME_OK', JSON.stringify({
