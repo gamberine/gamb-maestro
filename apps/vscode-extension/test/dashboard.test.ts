@@ -23,7 +23,12 @@ describe('renderDashboardHtml', () => {
     expect(html).toContain('Painel Gamb Maestro <small>1.2.0</small>');
     expect(html).toContain('Runtime detectado.');
     expect(html).toContain('Criar checkpoint');
-    expect(html.match(/<details name="maestro"/g)).toHaveLength(3);
+    const panels = [...html.matchAll(/<details name="maestro" id="([^"]+)"><summary>([^<]+)<\/summary>(.*?)<\/details>/gs)];
+    expect(panels.map((panel) => panel[1])).toEqual(['providers', 'conductors', 'tasks', 'connectors', 'quick-commands', 'operational-boundary']);
+    expect(html.match(/<details name="maestro"/g)).toHaveLength(panels.length);
+    expect(panels[3]?.[2]).toBe('Conectores e ferramentas');
+    expect(panels[3]?.[3]).toContain('<h2>Servidores SSH/SFTP</h2>');
+    expect(panels[3]?.[3]).toContain('<button data-action="add-remote">Adicionar perfil</button>');
     expect(html).toContain('Eleger assistente responsável');
     expect(html).toContain('Atualizar Maestro');
     expect(html).toContain('Transformar em tarefa');
