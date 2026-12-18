@@ -1,6 +1,6 @@
 import type {ProviderAdapter, ProviderFailureKind, RetryHint} from './types.js';
 
-export type HttpLlmProtocol = 'openai' | 'anthropic' | 'gemini' | 'ollama';
+export type HttpLlmProtocol = 'openai' | 'openai_responses' | 'anthropic' | 'gemini' | 'ollama';
 
 export interface HttpLlmInput {
   messages: Array<{role: 'system' | 'user' | 'assistant'; content: string}>;
@@ -42,10 +42,20 @@ function endpoint(protocol: HttpLlmProtocol, baseUrl: string, model: string): st
   if (protocol === 'anthropic') return `${base}/v1/messages`;
   if (protocol === 'gemini') return `${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   if (protocol === 'ollama') return `${base}/api/chat`;
+  if (protocol === 'openai_responses') return `${base}/responses`;
   return `${base}/chat/completions`;
 }
 
 function responseText(protocol: HttpLlmProtocol, body: any): string {
+  if (protocol === 'openai_responses') {
+    if (body?.status !== 'completed') return '';
+    const output = body?.output as Array<{type: string; content?: Array<{type: string; text?: string}>}> | undefined;
+    return output?.filter(item => item.type === 'message')
+      .flatMap(item => item.content ?? [])
+      .filter(part => part.type === 'output_text')
+      .map(part => part.text ?? '')
+      .join('\n') ?? '';
+  }
   if (protocol === 'anthropic') return body?.content?.[0]?.text ?? '';
   if (protocol === 'gemini') return body?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
   if (protocol === 'ollama') return body?.message?.content ?? '';
@@ -85,7 +95,9 @@ export class HttpLlmAdapter implements ProviderAdapter<HttpLlmInput, HttpLlmOutp
 
   async execute(input: HttpLlmInput): Promise<HttpLlmOutput> {
     if (!this.enabled) throw new HttpProviderError('Provider disabled.');
+    input.signal?.throwIfAborted();
     const apiKey = await this.options.apiKey?.();
+    input.signal?.throwIfAborted();
     const credentialRequired = this.options.credentialRequired
       ?? !['ollama', 'llamafile'].includes(this.id);
     if (credentialRequired && !apiKey) throw new HttpProviderError('Provider credential is not configured.', 401);
@@ -108,6 +120,15 @@ export class HttpLlmAdapter implements ProviderAdapter<HttpLlmInput, HttpLlmOutp
       let body: unknown = {model: this.options.model, messages, stream: false};
       if (this.options.protocol === 'anthropic') body = {model: this.options.model, max_tokens: input.maxTokens ?? 2048, messages: messages.filter((m) => m.role !== 'system'), system: messages.find((m) => m.role === 'system')?.content};
       if (this.options.protocol === 'gemini') body = {contents: messages.filter((m) => m.role !== 'system').map((m) => ({role: m.role === 'assistant' ? 'model' : 'user', parts: [{text: m.content}]})), systemInstruction: messages.find((m) => m.role === 'system') ? {parts: [{text: messages.find((m) => m.role === 'system')!.content}]} : undefined};
+      if (this.options.protocol === 'openai_responses') {
+        body = {model: this.options.model, input: messages, max_output_tokens: input.maxTokens, store: false};
+      }
+      if (this.options.protocol === 'gemini' && input.maxTokens !== undefined) {
+        body = {...(body as object), generationConfig: {maxOutputTokens: input.maxTokens}};
+      }
+      if (this.options.protocol === 'ollama' && input.maxTokens !== undefined) {
+        body = {...(body as object), options: {num_predict: input.maxTokens}};
+      }
       const response = await this.fetchImpl(endpoint(this.options.protocol, this.options.baseUrl, this.options.model), {method: 'POST', headers, body: JSON.stringify(body), signal: controller.signal});
       if (!response.ok) {
         const retryAfter = Number(response.headers.get('retry-after'));
@@ -116,7 +137,13 @@ export class HttpLlmAdapter implements ProviderAdapter<HttpLlmInput, HttpLlmOutp
       const payload = await response.json() as any;
       const text = responseText(this.options.protocol, payload);
       if (!text) throw new HttpProviderError('Provider returned an empty response.');
-      return {text, model: payload?.model ?? this.options.model, usage: {inputTokens: payload?.usage?.prompt_tokens ?? payload?.usage?.input_tokens, outputTokens: payload?.usage?.completion_tokens ?? payload?.usage?.output_tokens}};
+      return {
+        text, model: payload?.model ?? payload?.modelVersion ?? this.options.model,
+        usage: {
+          inputTokens: payload?.usage?.prompt_tokens ?? payload?.usage?.input_tokens ?? payload?.usageMetadata?.promptTokenCount ?? payload?.prompt_eval_count,
+          outputTokens: payload?.usage?.completion_tokens ?? payload?.usage?.output_tokens ?? payload?.usageMetadata?.candidatesTokenCount ?? payload?.eval_count,
+        },
+      };
     } finally {
       clearTimeout(timeout);
       input.signal?.removeEventListener('abort', abort);

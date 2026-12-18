@@ -1,3 +1,10 @@
+## 1.2.1
+
+- Abre um único painel por janela no menu lateral e na barra de status, com identidade e versão lidas da extensão instalada.
+- Recolhe seções e cartões de provedores por padrão. Distingue disponibilidade de autorização de execução.
+- Separa recarregar o painel de buscar e instalar atualização verificada no canal oficial do GitHub.
+- Recupera o piloto opt-in Sala de Conversa, com confirmação por rodada e sem chamadas automáticas. Contas reais não foram testadas nesta entrega.
+
 ## 1.2.0
 
 - Gamb Security 2.0 e referência de validação WordPress.

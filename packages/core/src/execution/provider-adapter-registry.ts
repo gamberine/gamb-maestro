@@ -1,5 +1,4 @@
 import {HttpLlmAdapter, type HttpLlmAdapterOptions} from './http-llm-adapter.js';
-import type {ProviderAdapter} from './types.js';
 import {
   INITIAL_PROVIDER_CATALOG,
   type ProviderDescriptor,
@@ -19,6 +18,7 @@ export interface HttpProviderAdapterConfig {
 
 const HTTP_PROTOCOLS = {
   openai_http: 'openai',
+  openai_responses: 'openai_responses',
   anthropic_http: 'anthropic',
   gemini_http: 'gemini',
   ollama_http: 'ollama',
@@ -33,7 +33,7 @@ export class ProviderAdapterRegistry {
     this.providers = new Map(providers.map((provider) => [provider.id, provider]));
   }
 
-  createHttp(config: HttpProviderAdapterConfig): ProviderAdapter {
+  createHttp(config: HttpProviderAdapterConfig): HttpLlmAdapter {
     const descriptor = this.providers.get(config.providerId);
     if (!descriptor) throw new Error(`Unknown provider: ${config.providerId}`);
     if (!(config.transport in HTTP_PROTOCOLS)) {

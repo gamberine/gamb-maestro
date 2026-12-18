@@ -16,7 +16,9 @@ exports.run = async function run() {
     'Dashboard command was not registered by the extension',
   );
   assert.ok(commands.includes('gambMaestro.configureProvider'));
-  assert.equal(extension.packageJSON.version, '1.1.0');
+  assert.equal(extension.packageJSON.version, require('../../package.json').version);
+  assert.ok(commands.includes('gambMaestro.updateSkills'));
+  assert.ok(commands.includes('gambMaestro.openModelRoom'));
   assert.ok(commands.includes('gambMaestro.inspectEditor'));
   assert.ok(commands.includes('gambMaestro.delegateCursor'));
   const document = await vscode.workspace.openTextDocument({content: 'conteudo preservado', language: 'plaintext'});
@@ -43,12 +45,24 @@ exports.run = async function run() {
 
   const activeTab = vscode.window.tabGroups.activeTabGroup.activeTab;
   assert.ok(activeTab, 'No active editor tab after opening dashboard');
-  assert.equal(activeTab.label, 'Painel Gamb Maestro');
+  assert.equal(activeTab.label, extension.packageJSON.displayName + ' ' + extension.packageJSON.version);
   assert.ok(activeTab.input instanceof vscode.TabInputWebview);
   assert.ok(
     activeTab.input.viewType.endsWith('gambMaestro.dashboard'),
     `Unexpected dashboard view type: ${activeTab.input.viewType}`,
   );
+
+  const countDashboard = () => vscode.window.tabGroups.all.flatMap(group => group.tabs).filter(tab => tab.input instanceof vscode.TabInputWebview && tab.input.viewType.endsWith('gambMaestro.dashboard')).length;
+  await vscode.commands.executeCommand('gambMaestro.openDashboard');
+  await vscode.commands.executeCommand('gambMaestro.dashboardView.focus');
+  await vscode.commands.executeCommand('gambMaestro.openDashboard');
+  assert.equal(countDashboard(), 1, 'Both entry points must reuse a single dashboard tab');
+  await vscode.commands.executeCommand('gambMaestro.openModelRoom');
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  assert.ok(vscode.window.tabGroups.activeTabGroup.activeTab?.label.includes('Sala de Conversa'), 'Sala de Conversa did not open');
+  assert.equal(countDashboard(), 1, 'Sala is a distinct view, not a second dashboard');
+  await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
+  await vscode.commands.executeCommand('gambMaestro.openDashboard');
 
   console.log('GAMB_MAESTRO_VSCODE_RUNTIME_OK', JSON.stringify({
     automaticActivation: extension.isActive,

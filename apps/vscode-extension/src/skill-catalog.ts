@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { homedir, tmpdir } from 'node:os';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -45,35 +45,6 @@ async function installSkill(source: string, root: string, name: string, previous
   return desired;
 }
 
-async function updateExtension(context: vscode.ExtensionContext) {
-  const base = 'https://github.com/gamberine/gamb-maestro';
-  async function get(url: string) {
-    const response = await fetch(url,{signal:AbortSignal.timeout(60000)});
-    if (!response.ok) throw new Error('GitHub HTTP ' + response.status);
-    return response;
-  }
-  const channel = await (await get(base + '/releases/latest/download/channel-stable.json')).json() as {version:string;publication_status:string};
-  if (!/^\d+\.\d+\.\d+$/.test(channel.version)) throw new Error('Versão inválida no canal estável.');
-  const installed = String(context.extension.packageJSON.version).split('.').map(Number);
-  const delta = channel.version.split('.').map((part,i) => Number(part) - (installed[i] ?? 0)).find(n => n !== 0);
-  if (!delta || delta < 0) { await vscode.window.showInformationMessage('O editor já está na versão disponível.'); return; }
-  if (channel.publication_status !== 'published') throw new Error('A versão ainda aguarda validação.');
-  const name = 'gamb-maestro-vscode-' + channel.version + '.vsix';
-  const url = base + '/releases/download/v' + channel.version + '/';
-  const manifest = await (await get(url + 'MANIFEST-SHA256.txt')).text();
-  const line = manifest.split(/\r?\n/).map(s => s.trim().split(/\s+\*?/)).find(parts => parts[1] === name);
-  if (!line || !/^[a-f0-9]{64}$/i.test(line[0] ?? '')) throw new Error('Checksum do VSIX ausente.');
-  const bytes = Buffer.from(await (await get(url + name)).arrayBuffer());
-  if (createHash('sha256').update(bytes).digest('hex') !== line[0]!.toLowerCase()) throw new Error('Checksum do VSIX divergente.');
-  const dir = await mkdtemp(join(tmpdir(),'gamb-vsix-'));
-  try {
-    const file = join(dir,name);
-    await writeFile(file,bytes);
-    await vscode.commands.executeCommand('workbench.extensions.installExtension',vscode.Uri.file(file));
-    if (await vscode.window.showInformationMessage('Extensão atualizada. Recarregue para sincronizar as skills.', 'Recarregar')) await vscode.commands.executeCommand('workbench.action.reloadWindow');
-  } finally { await rm(dir,{recursive:true,force:true}); }
-}
-
 export async function registerSkills(context: vscode.ExtensionContext) {
   const source = context.asAbsolutePath('bundle/skills');
   const {skills} = JSON.parse(await readFile(join(source,'registry.json'),'utf8')) as {skills:Skill[]};
@@ -105,7 +76,7 @@ export async function registerSkills(context: vscode.ExtensionContext) {
       if (!terminal) { await vscode.window.showWarningMessage('Abra o terminal do seu agente.'); return; }
       terminal.show(); terminal.sendText(prompt,false);
     }
-  }),vscode.commands.registerCommand('gambMaestro.updateSkills',() => updateExtension(context).catch(e => vscode.window.showErrorMessage(String(e)))));
+  }));
   for (const skill of skills) {
     if (!/^gamb-[a-z0-9-]+$/.test(skill.name)) throw new Error('Nome inválido no catálogo.');
     const sourceDir = join(source,skill.name);
