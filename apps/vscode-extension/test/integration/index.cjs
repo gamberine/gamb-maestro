@@ -16,7 +16,7 @@ exports.run = async function run() {
     'Dashboard command was not registered by the extension',
   );
   assert.ok(commands.includes('gambMaestro.configureProvider'));
-  assert.equal(extension.packageJSON.version, '1.1.0');
+  assert.equal(extension.packageJSON.version, require('../../package.json').version);
   assert.ok(commands.includes('gambMaestro.inspectEditor'));
   assert.ok(commands.includes('gambMaestro.delegateCursor'));
   const document = await vscode.workspace.openTextDocument({content: 'conteudo preservado', language: 'plaintext'});
