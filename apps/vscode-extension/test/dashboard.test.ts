@@ -37,10 +37,11 @@ describe('renderDashboardHtml', () => {
     expect([...sections, ...providers].every(tag => !/\sopen(?:=|\s|>)/.test(tag))).toBe(true);
     expect(html).toContain('Disponível</span></summary>');
     expect(html).toContain('Desativado</span></summary>');
-    for (const action of ['refresh', 'check-update', 'open-docs', 'open-settings', 'open-releases', 'toggle-provider', 'add-remote']) {
+    for (const action of ['open-model-room', 'refresh', 'check-update', 'open-docs', 'open-settings', 'open-releases', 'toggle-provider', 'add-remote']) {
       expect(html).toContain(`data-action="${action}"`);
     }
     expect(html).toContain('Transformar em tarefa');
+    expect(html.indexOf('Sala de Conversa')).toBeLessThan(html.indexOf('>Manual<'));
   });
 
   it('escapa conteúdo vindo de tarefa e workspace', () => {
