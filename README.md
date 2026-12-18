@@ -31,7 +31,7 @@ O Maestro mantém cada tarefa sob um orquestrador identificado, limita executore
 - **Universo Gamb Maestro**: ecossistema completo de orquestração, skills, runtime, providers, guards, automações, quality gates, distribuição e evolução.
 - **Painel Gamb Maestro**: instalação dashboard de controle e configuração do Universo Gamb Maestro no VS Code. O Painel administra e apresenta o ecossistema, mas não representa sozinho todo o Universo.
 
-A apresentação viva do projeto reúne arquitetura, aplicações, vantagens, estado do GitLab e cronologia em [gamb-maestro-a99c98.gitlab.io](https://gamb-maestro-a99c98.gitlab.io/). Versões e links são preenchidos a partir do canal stable, registry e API pública do GitLab.
+O repositório principal e a distribuição ficam no GitHub. Consulte a [release estável](https://github.com/gamberine/gamb-maestro/releases/latest), o [guia do instalador](docs/INSTALADOR-UNICO.md) e as [orientações para mudar o canal de atualização](docs/MIGRACAO-DISTRIBUICAO-GITHUB.md). A apresentação antiga no GitLab Pages é histórica.
 
 ## Instalação no Windows
 
