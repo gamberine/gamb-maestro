@@ -19,7 +19,7 @@ for (const item of ['distribution', 'scripts', 'INSTALL.md', 'README.md', 'SECUR
   await cp(item, path.join(stage, item), {recursive: true});
 }
 await mkdir(path.join(stage, 'docs'));
-for (const item of [`RELEASE-${version}.md`, 'PUBLICACAO.md', `VALIDACAO-${version}.md`, 'PILOT-PROVENIENCIA.md']) {
+for (const item of [`RELEASE-${version}.md`, 'PUBLICACAO.md', 'MIGRACAO-DISTRIBUICAO-GITHUB.md', 'SALA-DE-CONVERSA.md', `VALIDACAO-${version}.md`, 'PILOT-PROVENIENCIA.md']) {
   await cp(path.join('docs', item), path.join(stage, 'docs', item));
 }
 const registry = JSON.parse(await readFile('gamb-skills/registry.json', 'utf8'));

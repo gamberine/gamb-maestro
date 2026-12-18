@@ -1,35 +1,35 @@
 {
   "channel": "stable",
   "ecosystem": "gamb-maestro",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "publication_status": "pending-validation",
   "platforms": [
     "windows-x64"
   ],
-  "release_page": "https://github.com/gamberine/gamb-maestro/releases/tag/v1.2.0",
-  "release_tag": "v1.2.0",
-  "installer_artifact": "gamb-maestro-1.2.0-windows.zip",
-  "extension_artifact": "gamb-maestro-vscode-1.2.0.vsix",
-  "skills_artifact": "gamb-maestro-skills-1.2.0.zip",
+  "release_page": "https://github.com/gamberine/gamb-maestro/releases/tag/v1.2.1",
+  "release_tag": "v1.2.1",
+  "installer_artifact": "gamb-maestro-1.2.1-windows.zip",
+  "extension_artifact": "gamb-maestro-vscode-1.2.1.vsix",
+  "skills_artifact": "gamb-maestro-skills-1.2.1.zip",
   "manifest": {
     "artifact": "MANIFEST-SHA256.txt",
-    "url": "https://github.com/gamberine/gamb-maestro/releases/download/v1.2.0/MANIFEST-SHA256.txt"
+    "url": "https://github.com/gamberine/gamb-maestro/releases/download/v1.2.1/MANIFEST-SHA256.txt"
   },
   "components": {
     "windows": {
-      "version": "1.2.0",
-      "artifact": "gamb-maestro-1.2.0-windows.zip",
-      "url": "https://github.com/gamberine/gamb-maestro/releases/download/v1.2.0/gamb-maestro-1.2.0-windows.zip"
+      "version": "1.2.1",
+      "artifact": "gamb-maestro-1.2.1-windows.zip",
+      "url": "https://github.com/gamberine/gamb-maestro/releases/download/v1.2.1/gamb-maestro-1.2.1-windows.zip"
     },
     "vsix": {
-      "version": "1.2.0",
-      "artifact": "gamb-maestro-vscode-1.2.0.vsix",
-      "url": "https://github.com/gamberine/gamb-maestro/releases/download/v1.2.0/gamb-maestro-vscode-1.2.0.vsix"
+      "version": "1.2.1",
+      "artifact": "gamb-maestro-vscode-1.2.1.vsix",
+      "url": "https://github.com/gamberine/gamb-maestro/releases/download/v1.2.1/gamb-maestro-vscode-1.2.1.vsix"
     },
     "skills": {
-      "version": "1.2.0",
-      "artifact": "gamb-maestro-skills-1.2.0.zip",
-      "url": "https://github.com/gamberine/gamb-maestro/releases/download/v1.2.0/gamb-maestro-skills-1.2.0.zip"
+      "version": "1.2.1",
+      "artifact": "gamb-maestro-skills-1.2.1.zip",
+      "url": "https://github.com/gamberine/gamb-maestro/releases/download/v1.2.1/gamb-maestro-skills-1.2.1.zip"
     }
   },
   "update_policy": "notify-before-install",

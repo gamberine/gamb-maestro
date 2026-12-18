@@ -13,18 +13,35 @@ const snapshot: DashboardSnapshot = {
   tasks: [],
   remoteProfiles: [],
   workspaceName: 'gamb_maestro',
+  version: '1.2.0-test',
 };
 
 describe('renderDashboardHtml', () => {
   it('renderiza controles com CSP estrita e fronteira operacional', () => {
     const html = renderDashboardHtml(snapshot, 'fixed-nonce');
 
-    expect(html).toContain('Painel Gamb Maestro <small>1.1.0</small>');
+    expect(html).toContain('Painel Gamb Maestro <small>1.2.0-test</small>');
     expect(html).toContain('Runtime detectado.');
     expect(html).toContain('Criar checkpoint');
     expect(html).toContain('Cabresto operacional');
     expect(html).toContain("script-src 'nonce-fixed-nonce'");
     expect(html).toContain('<script nonce="fixed-nonce">');
+  });
+
+  it('starts collapsed and preserves each dashboard action', () => {
+    const html = renderDashboardHtml(snapshot, 'nonce');
+    const sections = html.match(/<details name="maestro"[^>]*>/g) ?? [];
+    const providers = html.match(/<details class="card provider-card" name="maestro-provider"[^>]*>/g) ?? [];
+    expect(sections).toHaveLength(6);
+    expect(providers).toHaveLength(snapshot.providers.length);
+    expect([...sections, ...providers].every(tag => !/\sopen(?:=|\s|>)/.test(tag))).toBe(true);
+    expect(html).toContain('Disponível</span></summary>');
+    expect(html).toContain('Desativado</span></summary>');
+    for (const action of ['open-model-room', 'refresh', 'check-update', 'open-docs', 'open-settings', 'open-releases', 'toggle-provider', 'add-remote']) {
+      expect(html).toContain(`data-action="${action}"`);
+    }
+    expect(html).toContain('Transformar em tarefa');
+    expect(html.indexOf('Sala de Conversa')).toBeLessThan(html.indexOf('>Manual<'));
   });
 
   it('escapa conteúdo vindo de tarefa e workspace', () => {

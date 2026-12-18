@@ -25,3 +25,4 @@ export * from './context/context-state-store.js';
 export * from './context/context-envelope.js';
 export * from './state/atomic-json-file.js';
 export * from './authorization/execution-contract.js';
+export * from './conversation/model-room.js';

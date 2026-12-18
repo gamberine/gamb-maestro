@@ -1,6 +1,10 @@
+import {registerModelRoom} from './model-room.js';
 import {registerSkills} from './skill-catalog.js';
 import {registerEditorInspection} from './editor-inspection.js';
 import {randomBytes, randomUUID} from 'node:crypto';
+import {mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {checkStable, downloadVerifiedVsix, releaseBase} from './release-update.js';
 import {execFile} from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -73,27 +77,38 @@ function safeString(value: unknown, max: number): string | null { if (typeof val
 
 class MaestroDashboardController implements vscode.WebviewViewProvider {
   private panel?: vscode.WebviewPanel;
-  private view?: vscode.WebviewView;
+
   private feedback?: DashboardSnapshot['feedback'];
   constructor(private readonly context: vscode.ExtensionContext, private readonly store: FileCheckpointStore, private readonly contextStore: FileContextStateStore, private readonly taskSync: TaskSyncService, private readonly projectId: string) {}
 
+  private panelTitle(): string {
+    const manifest = this.context.extension.packageJSON;
+    return String(manifest.displayName) + ' ' + String(manifest.version);
+  }
   resolveWebviewView(view: vscode.WebviewView): void {
-    this.view = view;
-    this.prepare(view.webview);
-    void this.render();
+    view.title = this.panelTitle();
+    view.webview.options = {enableScripts: true};
+    const token = nonce();
+    view.webview.html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-${token}'; script-src 'nonce-${token}'"><style nonce="${token}">body{padding:1rem}button{background:var(--vscode-button-background);color:var(--vscode-button-foreground);border:0;border-radius:6px;padding:.55rem .8rem;cursor:pointer}button:focus-visible{outline:2px solid var(--vscode-focusBorder);outline-offset:2px}</style></head><body><button type="button" id="open">Abrir painel</button><script nonce="${token}">const host=acquireVsCodeApi();document.getElementById('open').addEventListener('click',()=>host.postMessage('open'));</script></body></html>`;
+    const open = () => {void vscode.commands.executeCommand('gambMaestro.openDashboard');};
+    const messages = view.webview.onDidReceiveMessage(message => {if (message === 'open') open();});
+    const visibility = view.onDidChangeVisibility(() => {if (view.visible) open();});
+    view.onDidDispose(() => {messages.dispose(); visibility.dispose();});
+    if (view.visible) open();
   }
   openPanel(): void {
-    this.panel = vscode.window.createWebviewPanel('gambMaestro.dashboard', 'Painel Gamb Maestro', vscode.ViewColumn.One, {enableScripts: true, retainContextWhenHidden: true});
-    this.prepare(this.panel.webview);
-    this.panel.onDidDispose(() => { this.panel = undefined; });
-    void this.render();
-  }
-  private prepare(webview: vscode.Webview): void {
-    webview.options = {enableScripts: true};
-    webview.onDidReceiveMessage((message) => this.handle(message));
+    if (this.panel) {this.panel.reveal(this.panel.viewColumn ?? vscode.ViewColumn.One); return;}
+    const panel = vscode.window.createWebviewPanel('gambMaestro.dashboard', this.panelTitle(), vscode.ViewColumn.One, {enableScripts: true, retainContextWhenHidden: true});
+    this.panel = panel;
+    panel.iconPath = vscode.Uri.joinPath(this.context.extensionUri, 'resources', 'maestro-color.png');
+    const messages = panel.webview.onDidReceiveMessage(message => this.handle(message));
+    panel.onDidDispose(() => {messages.dispose(); if (this.panel === panel) this.panel = undefined;});
+    void this.render().catch(error => {void vscode.window.showErrorMessage('Painel Gamb Maestro: ' + String(error));});
   }
   private async render(): Promise<void> {
     const snapshot: DashboardSnapshot = {
+      version: String(this.context.extension.packageJSON.version),
+      name: String(this.context.extension.packageJSON.displayName),
       providers: INITIAL_PROVIDER_CATALOG,
       runtime: await collectRuntime(this.context),
       connectors: CAPABILITY_REGISTRY,
@@ -104,7 +119,6 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
     };
     const html = renderDashboardHtml(snapshot, nonce());
     if (this.panel) this.panel.webview.html = html;
-    if (this.view) this.view.webview.html = html;
   }
   private async handle(message: unknown): Promise<void> {
     if (typeof message !== 'object' || message === null || !('type' in message)) return;
@@ -113,8 +127,10 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
     this.feedback = undefined;
     try {
       if (type === 'refresh') return void await this.render();
+      if (type === 'check-update') return void await vscode.commands.executeCommand('gambMaestro.updateSkills');
+      if (type === 'open-model-room') return void await vscode.commands.executeCommand('gambMaestro.openModelRoom');
       if (type === 'delegate-cursor') return void await vscode.commands.executeCommand('gambMaestro.delegateCursor');
-      if (type === 'open-docs') return void await vscode.commands.executeCommand('vscode.open', vscode.Uri.joinPath(this.context.extensionUri, 'GUIA-1.1.0.md'));
+      if (type === 'open-docs') return void await vscode.commands.executeCommand('vscode.open', vscode.Uri.joinPath(this.context.extensionUri, 'GUIA.md'));
       if (type === 'open-releases') return void await vscode.env.openExternal(vscode.Uri.parse(vscode.workspace.getConfiguration('gambMaestro').get('releaseUrl', 'https://github.com/gamberine/gamb-maestro/releases')));
       if (type === 'open-settings') return void await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:gamberine.gamb-maestro-vscode');
       if (type === 'open-command-palette') return void await vscode.commands.executeCommand('workbench.action.showCommands');
@@ -146,7 +162,7 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
         await this.contextStore.saveCapsule({schemaVersion: '1.0.1', capsuleId, taskId, projectId: this.projectId, sequence: 1, objective, acceptanceCriteria: [], activeConstraints: ['Sem gasto pago sem autorização', 'Sem alteração fora do escopo aprovado'], decisions: [], completedSteps: [], pendingSteps: ['Revisar escopo, orçamento e sucessão antes do ciclo delegado'], nextAction: 'Revisar o contrato de execução no Painel Gamb Maestro.', files: [], validations: [], blockers: [], errorKnowledgeRefs: [], providerLineage: [officialConductor], estimatedTokens: 0, invalidationKeys: [], createdAt: now});
         await this.store.saveTask({schemaVersion: '1.0.1', id: taskId, projectId: this.projectId, objective, conductor: officialConductor, officialConductor, activeConductor: officialConductor, conductorEpoch: 0, conductorPolicyRevision: policyRevision, continuityRequired: true, contextCapsuleId: capsuleId, conductorOrder: order, approvedConductors: [...order], authorizedProviders: provider === 'none' ? [] : [provider], allowPaidProviders: false, provider: provider === 'none' ? undefined : provider, status: 'ready', startedAt: now, updatedAt: now, completedSteps: [], pendingSteps: ['Revisar escopo, orçamento e sucessão antes do ciclo delegado'], filesModified: [], resumeInstruction: 'Revisar a tarefa no Painel Gamb Maestro.'});
         await this.taskSync.reconcile();
-        this.feedback = {kind: 'success', message: 'Ponto de continuidade 1.1.0 criado. Nenhum provedor foi executado.'};
+        this.feedback = {kind: 'success', message: 'Ponto de continuidade criado. Nenhum provedor foi executado.'};
       } else if (type === 'pause-task' || type === 'resume-task') {
         const id = safeString(payload.taskId, 100); if (!id) throw new Error('Tarefa inválida.'); const task = await this.store.getTask(id); if (!task) throw new Error('Tarefa não encontrada.');
         const next: TaskOperationalStatus = type === 'pause-task' ? 'paused' : 'ready'; await this.store.saveTask({...task, status: next, updatedAt: new Date().toISOString()});
@@ -164,6 +180,31 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
 }
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
+  let updating = false;
+  context.subscriptions.push(vscode.commands.registerCommand('gambMaestro.updateSkills', async () => {
+    if (updating) return;
+    updating = true;
+    try {
+      const installed = String(context.extension.packageJSON.version);
+      const next = await vscode.window.withProgress({location: vscode.ProgressLocation.Notification, title: 'Gamb Maestro: buscando atualização no GitHub'}, () => checkStable(installed));
+      if (!next) {await vscode.window.showInformationMessage('Gamb Maestro ' + installed + ': nenhuma atualização mais recente no canal estável.'); return;}
+      const choice = await vscode.window.showInformationMessage('Gamb Maestro ' + next + ' está disponível.', {modal: true, detail: 'Versão instalada: ' + installed + '. A atualização verifica o SHA-256 do VSIX.'}, 'Instalar', 'Ver release');
+      if (choice === 'Ver release') {await vscode.env.openExternal(vscode.Uri.parse(releaseBase + '/tag/v' + next)); return;}
+      if (choice !== 'Instalar') return;
+      await vscode.window.withProgress({location: vscode.ProgressLocation.Notification, title: 'Gamb Maestro: verificando e instalando ' + next}, async () => {
+        const {name, bytes} = await downloadVerifiedVsix(next);
+        const directory = await mkdtemp(path.join(tmpdir(), 'gamb-maestro-vsix-'));
+        try {
+          const file = path.join(directory, name);
+          await writeFile(file, bytes);
+          await vscode.commands.executeCommand('workbench.extensions.installExtension', vscode.Uri.file(file));
+        } finally {await rm(directory, {recursive: true, force: true});}
+      });
+      if (await vscode.window.showInformationMessage('Gamb Maestro atualizado. Recarregue para sincronizar as skills.', 'Recarregar') === 'Recarregar') await vscode.commands.executeCommand('workbench.action.reloadWindow');
+    } catch (error) {
+      await vscode.window.showErrorMessage('Não foi possível atualizar o Gamb Maestro: ' + (error instanceof Error ? error.message : String(error)));
+    } finally {updating = false;}
+  }));
   void registerSkills(context).catch(error => vscode.window.showErrorMessage('Catálogo Gamb: ' + String(error)));
   if (!context.globalState.get<boolean>('gambMaestro.cursor.orderMigrated', false)) {
     const order = context.globalState.get<string[]>(CONDUCTOR_ORDER_KEY, [...DEFAULT_CONDUCTOR_ORDER]);
@@ -181,6 +222,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     await vscode.window.showTextDocument(await vscode.workspace.openTextDocument({content: result.text, language: 'markdown'}));
   }));
   registerEditorInspection(context);
+  registerModelRoom(context, () => enabledMap(context), secretKey);
   const store = new FileCheckpointStore(path.join(context.globalStorageUri.fsPath, 'checkpoints'));
   const contextStore = new FileContextStateStore(path.join(context.globalStorageUri.fsPath, 'context-state'));
   const projectId = vscode.workspace.getConfiguration('gambMaestro').get<string>('projectId')?.trim()
@@ -189,7 +231,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   const taskSync = new TaskSyncService(context.globalState, store, projectId);
   taskSync.register();
   const controller = new MaestroDashboardController(context, store, contextStore, taskSync, projectId);
-  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 10); status.text = '$(server-process) Painel Maestro 1.1'; status.tooltip = 'Abrir o Painel Gamb Maestro para controlar e configurar o Universo Gamb Maestro.'; status.command = 'gambMaestro.openDashboard'; status.show();
+  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 10); status.text = '$(server-process) ' + context.extension.packageJSON.displayName + ' ' + context.extension.packageJSON.version; status.tooltip = 'Abrir ' + context.extension.packageJSON.displayName + ' ' + context.extension.packageJSON.version; status.command = 'gambMaestro.openDashboard'; status.show();
   context.subscriptions.push(status, vscode.window.registerWebviewViewProvider('gambMaestro.dashboardView', controller), vscode.window.onDidChangeWindowState(({focused}) => { if (focused) void taskSync.reconcile(); }), vscode.commands.registerCommand('gambMaestro.openDashboard', () => controller.openPanel()), vscode.commands.registerCommand('gambMaestro.configureProvider', async () => { const selected = await vscode.window.showQuickPick(INITIAL_PROVIDER_CATALOG.filter((p) => p.requirements?.some((r) => /chave/i.test(r))).map((p) => ({label: p.label, id: p.id}))); if (!selected) return; const value = await vscode.window.showInputBox({title: `Configurar ${selected.label}`, password: true, ignoreFocusOut: true}); if (value) await context.secrets.store(secretKey(selected.id), value.trim()); }));
 }
 export function deactivate(): void {}

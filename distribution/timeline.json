@@ -136,13 +136,26 @@
     {
       "version": "1.2.0",
       "date": "2026-12-11",
-      "status": "current",
+      "status": "released",
       "title": "Segurança, catálogo e esteira de release",
       "summary": "Integra revisão de Segurança, gestão de skills no editor e distribuição de releases.",
       "added": [
         "Gamb Security 2.0",
         "Catálogo de skills no editor",
         "Gamb GitTask"
+      ],
+      "removed": []
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-12-18",
+      "status": "current",
+      "title": "Painel único e atualização oficial",
+      "summary": "Unifica o painel, atualiza a identidade visual, corrige o atualizador e recupera o piloto Sala de Conversa.",
+      "added": [
+        "Painel único com cartões recolhidos",
+        "Atualizar Maestro pelo GitHub",
+        "Sala de Conversa em piloto"
       ],
       "removed": []
     }

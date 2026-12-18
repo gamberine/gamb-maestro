@@ -2,12 +2,13 @@
   "name": "gamb-maestro-vscode",
   "publisher": "gamberine",
   "displayName": "Painel Gamb Maestro",
+  "icon": "resources/maestro-color.png",
   "description": "Dashboard de controle e configuração do Universo Gamb Maestro.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/gamberine/gamb-maestro.git"
+    "url": "https://github.com/gamberine/gamb-maestro.git"
   },
   "type": "module",
   "main": "./dist/extension.cjs",
@@ -21,6 +22,10 @@
   ],
   "contributes": {
     "commands": [
+      {
+        "command": "gambMaestro.openModelRoom",
+        "title": "Gamb Maestro: Abrir Sala de Conversa"
+      },
       {
         "command": "gambMaestro.delegateCursor",
         "title": "Gamb Maestro: Delegar análise ao Cursor"
@@ -62,7 +67,7 @@
         {
           "type": "webview",
           "id": "gambMaestro.dashboardView",
-          "name": "Painel Gamb Maestro"
+          "name": "Abrir Painel Gamb Maestro"
         },
         {
           "id": "gambMaestro.skills",
@@ -118,13 +123,14 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@gamb-maestro/core": "1.2.0"
+    "@gamb-maestro/core": "1.2.1"
   },
   "files": [
     "dist/extension.cjs",
-    "GUIA-1.1.0.md",
+    "GUIA.md",
     "LICENSE.md",
     "resources/maestro.svg",
+    "resources/maestro-color.png",
     "bundle/**",
     "README.md"
   ]

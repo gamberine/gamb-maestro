@@ -1,18 +1,18 @@
-# Instalação do Painel e do Universo Gamb Maestro 1.1.1
+# Instalação do Painel e do Universo Gamb Maestro
 
-O **Universo Gamb Maestro** é o ecossistema completo de skills, runtime, providers, guards, automações e qualidade. O **Painel Gamb Maestro** é a instalação dashboard no VS Code usada para controlar e configurar esse universo.
+O **Universo Gamb Maestro** é o ecossistema completo de skills, runtime, providers, guards, automações e qualidade. O **Painel Gamb Maestro** é a interface de controle e configuração desse universo no editor.
 
 ## Método principal: instalador único
 
-**[Baixar instalação completa](https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view)**
+**[Baixar instalação completa](https://github.com/gamberine/gamb-maestro/releases/latest)**
 
-Feche VS Code e Antigravity, baixe o CMD e execute com dois cliques. Ele instala extensão e 23 skills nos perfis globais do usuário atual, com limpeza das versões antigas gerenciadas. Não precisa extrair nem abrir o PowerShell manualmente. [Detalhes e limites](docs/INSTALADOR-UNICO.md).
+Em **Assets**, selecione o CMD da versão publicada e confira seu SHA-256 com `MANIFEST-INSTALADOR-SHA256.txt`. Feche VS Code e Antigravity e execute o CMD com dois cliques. Ele instala extensão e as skills empacotadas nos perfis globais do usuário atual, com limpeza das versões antigas gerenciadas. Não precisa extrair nem abrir o PowerShell manualmente. [Detalhes e limites](docs/INSTALADOR-UNICO.md).
 
 O arquivo único completo é o padrão das novas versões. As instruções abaixo descrevem alternativas avançadas e compatibilidade.
 
 ## Pacote inicial alternativo
 
-Baixe `gamb-maestro-1.1.1-windows.zip`, valide o arquivo `MANIFEST-SHA256.txt`, extraia e execute:
+Baixe o arquivo `gamb-maestro-<versão>-windows.zip` da mesma release, valide o arquivo `MANIFEST-SHA256.txt`, extraia e execute:
 
 ```powershell
 .\install.ps1
@@ -44,7 +44,7 @@ Escolha somente os componentes desejados e autorize a execução uma vez:
 & "$env:USERPROFILE\.gamb-maestro\update.ps1" -Component vsix,skills -Approve
 ```
 
-Os componentes aceitos são `vsix`, `skills` e `windows`. Antes de instalar, o script baixa o manifesto da mesma GitLab Release e exige SHA-256 válido para cada artefato. Cada alteração cria backup em `%USERPROFILE%\.gamb-maestro\backups` e uma falha dispara rollback automático.
+Os componentes aceitos são `vsix`, `skills` e `windows`. Antes de instalar, o script baixa o manifesto da mesma release estável do GitHub e exige SHA-256 válido para cada artefato. Cada alteração cria backup em `%USERPROFILE%\.gamb-maestro\backups` e uma falha dispara rollback automático.
 
 O componente `vsix` atualiza somente o **Painel Gamb Maestro**. O componente `skills` atualiza o ecossistema de skills sem alterar o Painel. O componente `windows` atualiza os scripts e a documentação operacional. Todos os destinos são do usuário e não escrevem em outros repositórios.
 
@@ -54,6 +54,6 @@ Para restaurar manualmente o backup mais recente:
 & "$env:USERPROFILE\.gamb-maestro\update.ps1" -RollbackLatest -Approve
 ```
 
-## Marco 01.11.2026
+## Próximos passos
 
-O ZIP integrado contém painel e 23 skills. O VSIX contém skills passivas e não as instala globalmente. Publicação e automação: docs/PUBLICACAO.md. Instalação preserva propriedades locais do estado; rebaixamento exige rollback explícito.
+Consulte o [guia do painel](apps/vscode-extension/GUIA.md) e a [migração de instalações antigas](docs/MIGRACAO-DISTRIBUICAO-GITHUB.md). Instalação preserva propriedades locais do estado; rebaixamento exige rollback explícito.

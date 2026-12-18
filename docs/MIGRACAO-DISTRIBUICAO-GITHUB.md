@@ -1,6 +1,6 @@
 # Migração da distribuição do Gamb Maestro
 
-Este commit troca o canal padrão dos novos instaladores e do atualizador para o GitHub. O canal 1.2.0 no código permanece em validação; não anunciar como release estável sem validar todos os anexos.
+O GitHub é o canal oficial do Gamb Maestro. A versão estável é a publicada em Releases, não a versão informada no código da branch main.
 
 - Release estável: https://github.com/gamberine/gamb-maestro/releases/latest
 - Canal para instalações existentes: https://github.com/gamberine/gamb-maestro/releases/latest/download/channel-stable.json
@@ -11,4 +11,4 @@ Em instalações antigas, a origem de atualização vem gravada no script. A par
 .\check-update.ps1 -ChannelUrl 'https://github.com/gamberine/gamb-maestro/releases/latest/download/channel-stable.json'
 \`\`\`
 
-Aplique a atualização pelo mesmo canal somente após validar a versão ofertada, ou instale o pacote migrado após ele ser publicado. O GitLab Pages não redireciona automaticamente ao arquivar: primeiro validar o novo link público e orientar quem usa o antigo.
+Aplique a atualização pelo mesmo canal somente após validar a versão ofertada, ou reinstale pelo CMD da release estável. A apresentação oficial está no [GitHub Pages](https://gamberine.github.io/gamb-maestro/). Favoritos do GitLab Pages não redirecionam automaticamente.

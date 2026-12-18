@@ -13,14 +13,17 @@ const packageManifest = readJson('package.json');
 const panelManifest = readJson('apps/vscode-extension/package.json');
 const downloadCatalog = readJson('distribution/downloads.json');
 const version = packageManifest.version;
-const pagesUrl = 'https://gamb-maestro-a99c98.gitlab.io/';
+const repository = 'https://github.com/gamberine/gamb-maestro';
+const releases = repository + '/releases/latest';
+const pagesUrl = 'https://gamberine.github.io/gamb-maestro/';
 const downloads = {
-  ...(downloadCatalog.version === version ? downloadCatalog : {}),
   version,
-  default_method: 'standalone-windows',
-  primary: {artifact: 'Instalar-Gamb-Maestro.cmd', url: `${pagesUrl}downloads/Instalar-Gamb-Maestro.cmd`},
-  alternative: {artifact: `gamb-maestro-${version}-instalacao-unica.zip`, url: `${pagesUrl}downloads/gamb-maestro-${version}-instalacao-unica.zip`},
-  manifest: {artifact: 'MANIFEST-INSTALADOR-SHA256.txt', url: `${pagesUrl}downloads/MANIFEST-INSTALADOR-SHA256.txt`},
+  default_method: downloadCatalog.default_method,
+  primary: {artifact: 'Instalar-Gamb-Maestro-' + version + '.cmd', url: releases},
+  alternative: {artifact: 'gamb-maestro-' + version + '-instalacao-unica.zip', url: releases},
+  manifest: {artifact: 'MANIFEST-INSTALADOR-SHA256.txt', url: releases},
+  skills: {artifact: 'gamb-maestro-skills-' + version + '.zip', url: releases},
+  vsix: {artifact: 'gamb-maestro-vscode-' + version + '.vsix', url: releases},
 };
 if (process.argv.includes('--with-downloads')) {
   mkdirSync(join(root, 'public/downloads'), {recursive: true});
@@ -30,7 +33,7 @@ if (process.argv.includes('--with-downloads')) {
   copyFileSync(join(root, 'outputs', `Instalar-Gamb-Maestro-${version}.cmd`), join(root, 'public/downloads/Instalar-Gamb-Maestro.cmd'));
 }
 
-let commit = process.env.CI_COMMIT_SHA ?? '';
+let commit = process.env.GITHUB_SHA ?? process.env.CI_COMMIT_SHA ?? '';
 if (!commit) {
   try {
     commit = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
@@ -49,12 +52,11 @@ const data = {
   generatedAt: new Date().toISOString(),
   commit,
   project: {
-    id: 87031464,
     path: 'gamberine/gamb-maestro',
     name: 'Universo Gamb Maestro',
-    repository: 'https://gitlab.com/gamberine/gamb-maestro',
-    api: 'https://gitlab.com/api/v4/projects/87031464',
-    pages: 'https://gamb-maestro-a99c98.gitlab.io/'
+    repository,
+    api: 'https://api.github.com/repos/gamberine/gamb-maestro',
+    pages: pagesUrl
   },
   definitions: {
     universe: {

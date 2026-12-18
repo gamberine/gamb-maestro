@@ -12,6 +12,7 @@ export type ProviderTransport =
   | 'native'
   | 'cli'
   | 'openai_http'
+  | 'openai_responses'
   | 'anthropic_http'
   | 'gemini_http'
   | 'ollama_http'
@@ -57,7 +58,7 @@ export const INITIAL_PROVIDER_CATALOG: readonly ProviderDescriptor[] = [
     roles: ['conductor', 'planner', 'worker', 'reviewer'],
     capabilities: ['planning', 'coding', 'review', 'long_context'],
     costClass: 'included', trust: 'official', priority: 100, defaultEnabled: true,
-    transports: ['native'], requirements: ['Codex autenticado'], origin: 'OpenAI', risk: 'medium',
+    transports: ['native', 'openai_responses'], requirements: ['Codex autenticado', 'Chave OpenAI para a sala'], origin: 'OpenAI', risk: 'medium',
     note: 'Condutor padrão; também pode atuar como executor sob outro condutor aprovado.',
   },
   {

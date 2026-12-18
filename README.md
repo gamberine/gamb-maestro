@@ -1,54 +1,32 @@
-## Gamb Maestro 1.2.0
+# Gamb Maestro
 
-A versão reúne Gamb Security 2.0, o catálogo do editor e a esteira Gamb GitTask. A distribuição continua no GitLab. Consulte as [notas da versão](docs/RELEASE-1.2.0.md).
+Orquestração de condutores, provedores e ferramentas para desenvolvimento assistido.
 
-## Atualizacao 24.11.2026, versao 1.1.1
-
-Inclui a capacidade opcional e experimental Gamb Computer Use, elevando o catalogo a 23 skills. O plugin OpenAI permanece dependencia externa do host. [Notas e limites](docs/RELEASE-1.1.1.md).
-
-# Gamb Maestro: instalação completa simplificada
-
-**[Baixar o instalador único para Windows](https://drive.google.com/file/d/1OsSohJcig_vRr5C_gAE5crE2fSBR5Zru/view)**
-
-Feche VS Code e Antigravity, baixe o arquivo e abra com dois cliques. O instalador reúne extensão e skills, atualiza os perfis existentes do usuário atual e limpa versões antigas gerenciadas. Configurações e outros componentes são preservados.
-
-Este é o método principal de distribuição. Novas versões devem gerar o CMD completo, o ZIP alternativo e o manifesto próprio. O Pages e as releases priorizam esse formato. [Detalhes](docs/INSTALADOR-UNICO.md).
-
-## Marco 01.11.2026, versão 1.1.0
-
-[Consolidação canônica](MAESTRO-CONSOLIDADO.md), [publicação por tag](docs/PUBLICACAO.md) e [notas da versão](docs/RELEASE-1.1.0.md).
-
-## Gamb Maestro 1.1.1
-
-Este repositório público contém o runtime, a extensão VS Code, as skills Gamb distribuíveis e a documentação operacional. Ferramentas internas de desenvolvimento e materiais históricos não fazem parte da distribuição pública.
-
-Orquestração segura de condutores, providers e ferramentas para desenvolvimento assistido.
-
-O Maestro mantém cada tarefa sob um orquestrador identificado, limita executores por escopo e orçamento, exige autorização para custo pago e preserva evidências sem armazenar prompts, respostas ou credenciais. A versão 1.1.0 acrescenta contexto incremental, retomada econômica e autoridade persistente para transferência e retorno da condução.
+**[Release estável no GitHub](https://github.com/gamberine/gamb-maestro/releases/latest)** | [Apresentação oficial](https://gamberine.github.io/gamb-maestro/) | [Guia do painel](apps/vscode-extension/GUIA.md)
 
 ## Nomenclatura oficial
 
 - **Universo Gamb Maestro**: ecossistema completo de orquestração, skills, runtime, providers, guards, automações, quality gates, distribuição e evolução.
-- **Painel Gamb Maestro**: instalação dashboard de controle e configuração do Universo Gamb Maestro no VS Code. O Painel administra e apresenta o ecossistema, mas não representa sozinho todo o Universo.
+- **Painel Gamb Maestro**: interface de controle e configuração do Universo Gamb Maestro no VS Code. O Painel administra e apresenta o ecossistema, mas não representa sozinho todo o Universo.
 
 O repositório principal e a distribuição ficam no GitHub. Consulte a [release estável](https://github.com/gamberine/gamb-maestro/releases/latest), o [guia do instalador](docs/INSTALADOR-UNICO.md) e as [orientações para mudar o canal de atualização](docs/MIGRACAO-DISTRIBUICAO-GITHUB.md). A apresentação antiga no GitLab Pages é histórica.
 
 ## Instalação no Windows
 
-1. Baixe o instalador único pelo botão principal da apresentação.
+1. Na [release estável](https://github.com/gamberine/gamb-maestro/releases/latest), baixe o arquivo CMD da versão publicada. Confira o SHA-256 pelo manifesto da mesma release.
 2. Feche VS Code e Antigravity.
 3. Abra o arquivo CMD com dois cliques e aguarde a confirmação.
 4. Abra novamente seu editor e uma nova sessão do Codex/Antigravity.
 
-O instalador completo reúne extensão e skills e limpa versões anteriores gerenciadas. ZIP, skills e VSIX avulsos são alternativas para uso específico. Não instala providers, modelos ou credenciais. Para atualizações completas, prefira sempre o instalador único da nova versão; o atualizador por componentes continua disponível para fluxos avançados compatíveis.
+O instalador completo reúne extensão e skills e limpa versões anteriores gerenciadas. ZIP, skills e VSIX avulsos são alternativas para uso específico. Não instala providers, modelos ou credenciais. Para atualizações completas, prefira sempre o instalador único da nova versão; consulte a seção de atualização no [guia do painel](apps/vscode-extension/GUIA.md) para instalações compatíveis.
 
 ## Componentes
 
 - `packages/core`: registry, roteamento, execução delegada, cápsulas de contexto, checkpoints e adaptadores.
-- `apps/vscode-extension`: Painel Gamb Maestro 1.1.1, SecretStorage e controles por perfil.
+- `apps/vscode-extension`: Painel Gamb Maestro, SecretStorage e controles por perfil.
 - `gamb-skills`: skills oficiais do ecossistema.
 - `distribution`: canal estável, manifests e documentação de instalação.
-- `public`: apresentação viva do Universo Gamb Maestro para GitLab Pages.
+- `public`: apresentação viva do Universo Gamb Maestro no GitHub Pages.
 - `distribution/timeline.json`: cronologia canônica de adições, substituições e remoções por versão.
 
 ## Desenvolvimento
@@ -71,4 +49,4 @@ npm run build
 - SSH usa aliases do OpenSSH; senhas não entram no projeto.
 - Alterações de workers passam por staging, testes, diff e revisão do condutor.
 
-Consulte [INSTALL.md](INSTALL.md), [manual da extensão](apps/vscode-extension/GUIA-1.1.0.md) e [política de segurança](SECURITY.md).
+Consulte [INSTALL.md](INSTALL.md), [manual da extensão](apps/vscode-extension/GUIA.md) e [política de segurança](SECURITY.md).
