@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Apresentação, arquitetura, controle, versões e cronologia do Universo Gamb Maestro.">
-  <meta name="theme-color" content="#071017">
+  <meta name="theme-color" content="#142335">
   <title>Universo Gamb Maestro · Estado, arquitetura e evolução</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="./styles.css">
