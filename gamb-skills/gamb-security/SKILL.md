@@ -3,7 +3,7 @@ name: gamb-security
 description: Audita e valida segurança de aplicações e operações por risco, com referência WordPress.
 display_name: Gamb Security
 language: pt-BR
-version: 2.0.0
+version: 2.1.0
 status: active
 ---
 
@@ -16,6 +16,8 @@ status: active
 A skill deve descobrir o contexto técnico real, identificar superfície de ataque e ativos críticos, selecionar controles compatíveis com o stack, executar auditoria por risco, aplicar ou propor correções seguras, validar com testes, registrar risco residual e impedir `DONE` quando houver risco crítico sem tratamento ou aceite explícito.
 
 Para WordPress, `references/wordpress/SEGURANCA.md` é a referência específica de maior precedência dentro desta skill.
+
+Para auditoria defensiva WordPress e portais estáticos derivados, incluindo relatórios F5/WAS, ZAP ou Nuclei e evidências de Apache/Nginx, abra [Audit Safe](references/wordpress/AUDIT-SAFE.md) antes de escolher verificações. O perfil importa e classifica evidências; não dispara scanners nem executa procedimentos adversariais. O baseline continua como referência de revisão, não como autorização de aplicação.
 
 ## 2. Quando usar
 
