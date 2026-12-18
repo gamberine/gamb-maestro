@@ -56,7 +56,7 @@ $updater = Join-Path $PackageRoot "scripts\update-gamb-maestro.ps1"
 $module = Join-Path $PackageRoot "scripts\GambMaestro.Update.psm1"
 if (Test-Path -LiteralPath $updater) { Copy-Item -LiteralPath $updater -Destination (Join-Path $stateDir "update.ps1") -Force }
 if (Test-Path -LiteralPath $module) { Copy-Item -LiteralPath $module -Destination (Join-Path $stateDir "GambMaestro.Update.psm1") -Force }
-$values = [ordered]@{ecosystem='gamb-maestro';version=$version;components=[ordered]@{windows=$version;skills=$version;vsix=$(if ($vsixInstalled) { $version } elseif ($priorState.PSObject.Properties['components'] -and $priorState.components.PSObject.Properties['vsix']) { $priorState.components.vsix } else { 'not-installed' })};installedAt=(Get-Date).ToString('o');releasePage='https://gitlab.com/gamberine/gamb-maestro/-/releases';codexHome=$TargetCodexHome;skills=$installed;vsixInstalled=$vsixInstalled}
+$values = [ordered]@{ecosystem='gamb-maestro';version=$version;components=[ordered]@{windows=$version;skills=$version;vsix=$(if ($vsixInstalled) { $version } elseif ($priorState.PSObject.Properties['components'] -and $priorState.components.PSObject.Properties['vsix']) { $priorState.components.vsix } else { 'not-installed' })};installedAt=(Get-Date).ToString('o');releasePage='https://github.com/gamberine/gamb-maestro/releases';codexHome=$TargetCodexHome;skills=$installed;vsixInstalled=$vsixInstalled}
 foreach ($key in $values.Keys) { $priorState | Add-Member -NotePropertyName $key -NotePropertyValue $values[$key] -Force }
 Save-GambJsonAtomic -Path $stateFile -Value $priorState
 Save-GambJsonAtomic -Path (Join-Path $backupRoot 'rollback.json') -Value ([ordered]@{entries=$entries})

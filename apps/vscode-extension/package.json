@@ -85,7 +85,7 @@
         },
         "gambMaestro.releaseUrl": {
           "type": "string",
-          "default": "https://gitlab.com/gamberine/gamb-maestro/-/releases",
+          "default": "https://github.com/gamberine/gamb-maestro/releases",
           "description": "Página oficial de releases do Gamb Maestro."
         },
         "gambMaestro.projectId": {

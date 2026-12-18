@@ -2,7 +2,7 @@
 param(
   [ValidateSet('vsix','skills','windows')][string[]]$Component = @('vsix','skills','windows'),
   [string]$StateFile = (Join-Path $env:USERPROFILE '.gamb-maestro\install.json'),
-  [string]$ChannelUrl = 'https://gitlab.com/gamberine/gamb-maestro/-/releases/permalink/latest/downloads/channel-stable.json',
+  [string]$ChannelUrl = 'https://github.com/gamberine/gamb-maestro/releases/latest/download/channel-stable.json',
   [string]$ChannelFile,
   [string]$CodeCommand = 'code',
   [switch]$Approve,

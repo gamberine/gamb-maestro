@@ -1,6 +1,6 @@
 param(
   [string]$StateFile = (Join-Path $env:USERPROFILE ".gamb-maestro\install.json"),
-  [string]$ChannelUrl = "https://gitlab.com/gamberine/gamb-maestro/-/releases/permalink/latest/downloads/channel-stable.json",
+  [string]$ChannelUrl = "https://github.com/gamberine/gamb-maestro/releases/latest/download/channel-stable.json",
   [string]$ChannelFile,
   [switch]$Quiet
 )
@@ -21,7 +21,7 @@ try {
   $channel = if ($ChannelFile) { Get-Content -LiteralPath $ChannelFile -Raw | ConvertFrom-Json } else { Invoke-RestMethod -Uri $ChannelUrl -Method Get -TimeoutSec 20 }
 }
 catch {
-  Write-Gamb "Nao foi possivel consultar o canal stable no GitLab."
+  Write-Gamb "Nao foi possivel consultar o canal stable no GitHub."
   exit 4
 }
 

@@ -2,7 +2,7 @@
 
 ## Endereço fixo atualizado pela CI
 
-Download principal: https://gamb-maestro-a99c98.gitlab.io/downloads/Instalar-Gamb-Maestro.cmd
+Download principal: [Baixar no GitHub Releases](https://github.com/gamberine/gamb-maestro/releases/latest) (selecione o arquivo .cmd da versao estavel).
 
 A cada publicação aprovada da main, a CI gera o pacote completo e publica os mesmos bytes também nesse nome fixo. O endereço acompanha o build mais recente publicado, incluindo extensão e skills, sem depender da atualização manual da cópia no Drive. O catálogo e os quatro botões principais usam esse endereço. A versão efetiva está em data/project.json; o nome do link não precisa mudar.
 
