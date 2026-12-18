@@ -133,11 +133,13 @@
       "displayNamePtBr": "Gamb Seguran├ºa",
       "descriptionPtBr": "Aplica verifica├º├Áes de seguran├ºa adaptadas ├á tecnologia e ao risco.",
       "status": "experimental",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "capabilities": [
         "appsec",
         "security-gates",
-        "findings"
+        "findings",
+        "wordpress-defensive-audit",
+        "scanner-report-triage"
       ],
       "source": {
         "type": "maestro",
