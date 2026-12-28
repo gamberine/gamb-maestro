@@ -24,6 +24,7 @@ O Gamb Maestro organiza o trabalho de desenvolvimento em um fluxo coordenado: in
 | Painel | Catálogo de skills, estado dos provedores, controles por perfil e atualização gerenciada. |
 | Qualidade e proteção | Guards de workspace e alterações críticas, staging, revisão de diferenças e testes. |
 | Distribuição | Instalador único, pacotes individuais, controle de versão, manifestos SHA-256 e rollback. |
+| Gamb To-Do | Tarefas pessoais e projetos sincronizados com o Dashboard privado; prioridades, filtros, cópia confirmada e visão destacável. |
 | Sala de Conversa | Piloto opt-in de interação entre modelos, sem execução automática de tarefas. |
 
 As capacidades dependem dos editores, conectores, provedores e permissões disponíveis no ambiente. A presença de uma skill no catálogo não comprova que ela esteja disponível ou autorizada em outro ambiente.

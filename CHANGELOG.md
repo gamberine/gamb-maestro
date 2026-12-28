@@ -6,7 +6,8 @@
 - Gate obrigatorio de criacao de repositorios: proteger a branch principal contra exclusao e force push, preservando pushes normais.
 
 - Minhas tarefas (Dashboard): sincronizacao manual e horaria no painel aberto, drag-and-drop de prioridade e copia confirmada para o workspace e janela destacavel.
-- Indicador de actualizacao na barra de status, com consulta silenciosa e instalacao somente por confirmacao. Integracao opcional com autenticacao nativa do editor.
+- Indicador de atualização na barra de status, com consulta silenciosa e instalação somente por confirmação.
+- Gamb To-Do: autenticação MCP nativa ou acesso de serviço privado autorizado, com credencial no SecretStorage do perfil; leitura, criação, edição por revisão e sincronização verificadas contra a mesma base do Dashboard.
 
 - Visoes internas destacaveis: Gamb To-Do, Sala de Conversa e Manual na aba unica, com Voltar e Destacar visao.
 - Cabecalho com atalhos compactos, mensagens de carregamento sem deslocamento e indicador de versao na barra inferior.
