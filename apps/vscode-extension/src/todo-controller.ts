@@ -1,16 +1,28 @@
 import * as vscode from 'vscode';
 import {randomUUID} from 'node:crypto';
 import {TodoBridge, TODO_DASHBOARD, type TodoTask, type TodoProject} from './todo-bridge.js';
+import {TodoServiceHost, TODO_SERVICE_SECRET, validServiceCredential} from './todo-service.js';
 
-/** No local auth workaround: editor must expose the native owner-authorized MCP. */
+/** Either editor-authorized MCP or owner-authorized private Sites service. */
 export class TodoController {
-  private bridge=new TodoBridge({
+  private nativeBridge=new TodoBridge({
     tools:()=>vscode.lm.tools,
     invoke:async(name,input)=>{
       const response=await vscode.lm.invokeTool(name,{input,toolInvocationToken:undefined});
       return response.content;
     }
   });
+  private readonly service:TodoServiceHost;
+  private readonly serviceBridge:TodoBridge;
+  private bridge:TodoBridge=this.nativeBridge;
+  constructor(private readonly secrets:vscode.SecretStorage){this.service=new TodoServiceHost(async()=>secrets.get(TODO_SERVICE_SECRET));this.serviceBridge=new TodoBridge(this.service);}
+  async configureService():Promise<boolean>{
+    const token=await vscode.window.showInputBox({title:'Credencial privada do Gamb Dashboard',password:true,ignoreFocusOut:true,prompt:'A credencial fica somente no cofre deste perfil do VS Code.',validateInput:v=>validServiceCredential(v.trim())?undefined:'Credencial inválida.'});
+    if(!token)return false;
+    await this.service.prepare(token.trim());
+    if(this.serviceBridge.groups().length!==1){this.service.clear();throw new Error('Catálogo privado inválido.');}
+    await this.secrets.store(TODO_SERVICE_SECRET,token.trim());return true;
+  }
   private readonly views=new Set<vscode.Webview>();
   private readonly timer=setInterval(()=>{const view=this.views.values().next().value;if(view&&this.connected&&!this.busy)void this.handle('todo-refresh',{includeDone:this.includeDone},view);},3600000);
   private busy=false;
@@ -33,7 +45,7 @@ export class TodoController {
     this.tasks=tasks;this.projects=projects;
   }
   async handle(action:string,payload:Record<string,unknown>,webview:vscode.Webview):Promise<boolean>{
-    if(!['todo-open','todo-connect','todo-disconnect','todo-refresh','todo-create','todo-update'].includes(action))return false;
+    if(!['todo-open','todo-connect','todo-disconnect','todo-forget','todo-refresh','todo-create','todo-update'].includes(action))return false;
     if(action==='todo-open'){void vscode.env.openExternal(vscode.Uri.parse(TODO_DASHBOARD));return true;}
     if(this.busy)return true;
     const epoch=this.epoch;
@@ -41,14 +53,24 @@ export class TodoController {
     let message='';
     try{
       if(action==='todo-connect'){
+        const stored=await this.secrets.get(TODO_SERVICE_SECRET);
+        const native=this.nativeBridge.groups();
+        if(stored){this.bridge=this.serviceBridge;await this.service.prepare();}
+        else if(native.length===1){
+          const choice=await vscode.window.showInformationMessage('Conectar ao Gamb Dashboard?',{modal:true,detail:'Confirme o MCP '+native[0]!.prefix+' autorizado para '+TODO_DASHBOARD+'.'},'Conectar','Usar credencial privada');
+          if(choice==='Usar credencial privada'){if(!await this.configureService())return true;this.bridge=this.serviceBridge;}
+          else if(choice==='Conectar'){this.bridge=this.nativeBridge;}
+          else return true;
+        }else{if(!await this.configureService())return true;this.bridge=this.serviceBridge;}
+        if(epoch!==this.epoch)return true;
         const candidates=this.bridge.groups();
-        if(!candidates.length){this.connected=false;this.tasks=[];this.projects=[];throw new Error('MCP do Gamb Dashboard não está disponível neste editor. Abra o Dashboard no navegador ou conecte e autorize o plugin pelo cliente compatível.');}
-        if(candidates.length!==1)throw new Error('Há mais de um grupo MCP compatível. Revise os servidores no editor antes de conectar.');
-        const group=candidates[0]!;
-        const choice=await vscode.window.showInformationMessage('Conectar ao Gamb Dashboard?',{modal:true,detail:'Confirme que o servidor '+group.prefix+' foi configurado e autorizado por você para o Dashboard privado '+TODO_DASHBOARD+'. O Maestro não lê credenciais.'},'Conectar');
-        if(choice!=='Conectar'||epoch!==this.epoch)return true;
-        this.bridge.select(group.prefix);
+        if(candidates.length!==1)throw new Error('Conector do Gamb Dashboard indisponível ou ambíguo.');
+        this.bridge.select(candidates[0]!.prefix);
         try{await this.refresh(epoch);this.connected=true;message='Lista compartilhada atualizada.';}catch(error){this.bridge.disconnect();this.connected=false;this.tasks=[];this.projects=[];throw error;}
+      }else if(action==='todo-forget'){
+        const choice=await vscode.window.showWarningMessage('Remover a credencial privada deste perfil?',{modal:true},'Remover');
+        if(choice!=='Remover')return true;
+        await this.secrets.delete(TODO_SERVICE_SECRET);this.nativeBridge.disconnect();this.serviceBridge.disconnect();this.service.clear();this.connected=false;this.tasks=[];this.projects=[];this.pendingCreateRef=undefined;this.pendingCreateSignature=undefined;message='Credencial removida deste perfil.';
       }else if(action==='todo-disconnect'){
         this.bridge.disconnect();this.connected=false;this.tasks=[];this.projects=[];this.pendingCreateRef=undefined;this.pendingCreateSignature=undefined;message='Desconectado deste painel. A autorização do servidor continua gerida pelo editor.';
       }else{
@@ -80,5 +102,5 @@ export class TodoController {
   suspend(webview:vscode.Webview){this.views.delete(webview);}
   detach(webview:vscode.Webview){this.views.delete(webview);if(!this.views.size)this.disconnect();}
   dispose(){clearInterval(this.timer);this.disconnect();this.views.clear();}
-  disconnect(){this.epoch++;this.bridge.disconnect();this.connected=false;this.tasks=[];this.projects=[];this.pendingCreateRef=undefined;this.pendingCreateSignature=undefined;}
+  disconnect(){this.epoch++;this.nativeBridge.disconnect();this.serviceBridge.disconnect();this.service.clear();this.connected=false;this.tasks=[];this.projects=[];this.pendingCreateRef=undefined;this.pendingCreateSignature=undefined;}
 }

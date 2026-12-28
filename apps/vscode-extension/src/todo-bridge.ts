@@ -1,5 +1,4 @@
-/** Gamb To-Do lives in the private Dashboard. This client never holds OAuth
- * credentials, bypass tokens, or a second task store. The editor owns MCP auth. */
+/** Gamb To-Do lives in the private Dashboard. This bridge has no credentials or second task store; the selected host owns authentication. */
 export const TODO_DASHBOARD = 'https://dashboard.gamberine.com.br';
 export const PRIORITIES = ['primary', 'secondary'] as const;
 export const STATUSES = ['open', 'scheduled', 'doing', 'waiting', 'done', 'archived'] as const;

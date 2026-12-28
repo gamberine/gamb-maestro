@@ -39,9 +39,9 @@ Abra Conectores e ferramentas → Google Stitch → Conectar. Cole a chave no ca
 
 ### Minhas tarefas (Dashboard)
 
-Conecte o MCP autorizado do Dashboard. Sincronize manualmente ou aguarde a leitura horaria enquanto pelo menos um painel estiver aberto e conectado. Arraste entre prioridades; copiar para projeto exige confirmar o workspace, preserva o original e cria apenas checkpoint. As tarefas operacionais do workspace continuam separadas.
+Conecte o Dashboard privado: use o MCP autorizado do editor ou a credencial de serviço autorizada pelo proprietário, armazenada somente no SecretStorage do perfil. Não cole credenciais em configurações, terminal, código ou Git. Sincronize manualmente ou aguarde a leitura horaria enquanto pelo menos um painel estiver aberto e conectado. Arraste entre prioridades; copiar para projeto exige confirmar o workspace, preserva o original e cria apenas checkpoint. As tarefas operacionais do workspace continuam separadas.
 
-O botao Destacar tarefas abre uma aba dedicada e, quando suportado pelo editor, move a aba para uma janela flutuante nativa. As duas telas usam a mesma conexao MCP em memoria.
+O botao Destacar tarefas abre uma aba dedicada e, quando suportado pelo editor, move a aba para uma janela flutuante nativa. As duas telas usam a mesma conexão autorizada em memória.
 
 O indicador Maestro na barra inferior consulta a release estavel ao iniciar e a cada hora. O clique permite verificar e, se houver versao nova, confirmar a instalacao; nao reinstala automaticamente.
 

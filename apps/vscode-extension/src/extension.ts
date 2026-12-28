@@ -94,8 +94,9 @@ class MaestroDashboardController implements vscode.WebviewViewProvider {
   private actionMessage?:string;
   private readonly remote: RemoteProfileController;
   private readonly stitch: StitchController;
-  private readonly todo = new TodoController();
+  private readonly todo:TodoController;
   constructor(private readonly context: vscode.ExtensionContext, private readonly store: FileCheckpointStore, private readonly contextStore: FileContextStateStore, private readonly taskSync: TaskSyncService, private readonly projectId: string, syncAvailable: boolean) {
+    this.todo=new TodoController(context.secrets);
     this.room=createModelRoomController(context,()=>enabledMap(context),secretKey);
     this.stitch = new StitchController(context);
     this.remote = new RemoteProfileController(context, () => {if (this.panel) void this.render().catch(() => {});}, syncAvailable);

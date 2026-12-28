@@ -26,8 +26,8 @@ export const todoStyles = `
 `;
 export const todoHtml = `<details name="maestro" id="shared-todo"><summary>Minhas tarefas (Dashboard)</summary><div class="accordion-body">
 <p class="overview-help">Mesma lista do Dashboard privado. Checkpoints de execução do Maestro permanecem separados. Nenhuma tarefa executa automações por si só.</p>
-<div class="todo-top"><div class="links"><button type="button" id="todo-connect">Conectar MCP</button><button type="button" id="todo-refresh" class="secondary" disabled>Sincronizar</button><button type="button" id="todo-open" class="secondary">Abrir Dashboard</button><button type="button" id="todo-popout" class="secondary">Destacar visão</button><button type="button" id="todo-disconnect" class="secondary" hidden>Desconectar painel</button></div><label><input id="todo-done" type="checkbox" disabled> Concluídas e arquivadas</label></div>
-<p id="todo-message" role="status" aria-live="polite">Conecte o plugin MCP autorizado no editor.</p>
+<div class="todo-top"><div class="links"><button type="button" id="todo-connect">Conectar Dashboard</button><button type="button" id="todo-forget" class="secondary">Remover credencial</button><button type="button" id="todo-refresh" class="secondary" disabled>Sincronizar</button><button type="button" id="todo-open" class="secondary">Abrir Dashboard</button><button type="button" id="todo-popout" class="secondary">Destacar visão</button><button type="button" id="todo-disconnect" class="secondary" hidden>Desconectar painel</button></div><label><input id="todo-done" type="checkbox" disabled> Concluídas e arquivadas</label></div>
+<p id="todo-message" role="status" aria-live="polite">Conecte-se ao Dashboard privado.</p>
 <div id="todo-content" hidden>
 <div class="links"><label>Projeto <select id="todo-filter" aria-label="Filtrar por projeto"><option value="">Todos os projetos</option></select></label><label>Pendência <select id="todo-pending-filter" aria-label="Filtrar por pendência"><option value="">Todas</option><option value="none">Sem pendência</option><option value="user">Minha</option><option value="gepeto">Gepeto</option><option value="continuity">Continuidade</option><option value="external">Externa</option></select></label><label>Buscar <input id="todo-search" type="search" placeholder="Buscar tarefas" maxlength="120" autocomplete="off"></label><button type="button" id="todo-new">Nova tarefa</button></div>
 <form id="todo-form" class="todo-form" hidden>
@@ -84,13 +84,14 @@ function fillProjects(){
 function state(s){
  if(s.type!=='todo-state'||!Array.isArray(s.tasks)||!Array.isArray(s.projects)||s.revision<revision)return;
  revision=s.revision;connected=s.connected;busy=s.busy;tasks=s.tasks;projects=s.projects;
- el('content').hidden=!connected;el('connect').hidden=connected;el('disconnect').hidden=!connected;el('connect').disabled=busy;el('disconnect').disabled=busy;el('refresh').disabled=busy||!connected;el('done').disabled=busy||!connected;el('done').checked=s.includeDone;el('save').disabled=busy;el('new').disabled=busy;
+ el('content').hidden=!connected;el('connect').hidden=connected;el('disconnect').hidden=!connected;el('connect').disabled=busy;el('forget').disabled=busy;el('disconnect').disabled=busy;el('refresh').disabled=busy||!connected;el('done').disabled=busy||!connected;el('done').checked=s.includeDone;el('save').disabled=busy;el('new').disabled=busy;
  if(s.message)el('message').textContent=s.message;
  if(!busy&&submitting){if(s.message.startsWith('Alteração confirmada'))closeForm();submitting=false}
  fillProjects();render();
 }
 window.addEventListener('message',e=>state(e.data));send('ready');
 el('connect').onclick=()=>send('connect');
+el('forget').onclick=()=>send('forget');
 el('disconnect').onclick=()=>{closeForm();send('disconnect')};
 el('open').onclick=()=>send('open');
 if(el('popout'))el('popout').onclick=()=>send('popout');
