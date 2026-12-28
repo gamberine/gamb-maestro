@@ -17,6 +17,10 @@ Não carregue o repositório inteiro sem motivo.
 
 Quando a instalação local fornecer `~/.gamb-maestro/check-update.ps1`, execute a checagem de atualização no início de sessões relevantes se o ambiente permitir. Se houver versão nova, informe-a; não atualize silenciosamente.
 
+## Criacao de repositorios
+
+Use gamb-git-task para criar repositorios autorizados e verificar a protecao da branch principal contra exclusao e force push. O gate e obrigatorio, sem alterar pushes normais.
+
 ## Fluxo obrigatório
 
 1. Classifique a intenção.

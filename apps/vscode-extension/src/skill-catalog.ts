@@ -5,6 +5,18 @@ import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'no
 import { createHash } from 'node:crypto';
 
 type Skill = {name: string; descriptionPtBr: string; status: string};
+export type SkillCatalogItem = Skill & {installation: string};
+const installationStatus = new Map<string, string>();
+async function readRegistry(context: vscode.ExtensionContext): Promise<Skill[]> {
+  const source = context.asAbsolutePath('bundle/skills');
+  const {skills} = JSON.parse(await readFile(join(source, 'registry.json'), 'utf8')) as {skills: Skill[]};
+  return skills;
+}
+export async function getSkillCatalog(context: vscode.ExtensionContext): Promise<SkillCatalogItem[]> {
+  return (await readRegistry(context)).map(skill => ({
+    ...skill, installation: installationStatus.get(skill.name) ?? 'Verificação de instalação pendente',
+  }));
+}
 const roots = [
   ['Codex', join(homedir(), '.agents', 'skills')],
   ['Antigravity', join(homedir(), '.gemini', 'config', 'skills')],
@@ -47,21 +59,11 @@ async function installSkill(source: string, root: string, name: string, previous
 
 export async function registerSkills(context: vscode.ExtensionContext) {
   const source = context.asAbsolutePath('bundle/skills');
-  const {skills} = JSON.parse(await readFile(join(source,'registry.json'),'utf8')) as {skills:Skill[]};
-  const status = new Map<string,string>();
-  const changes = new vscode.EventEmitter<void>();
-  const view = vscode.window.createTreeView<Skill>('gambMaestro.skills',{canSelectMany:true,treeDataProvider:{
-    onDidChangeTreeData:changes.event,
-    getChildren:element => element ? [] : skills,
-    getTreeItem(skill) {
-      const item = new vscode.TreeItem(skill.name);
-      item.description = skill.descriptionPtBr;
-      item.tooltip = [skill.descriptionPtBr, skill.status,status.get(skill.name) ?? 'Verificando instalação'].join('\n');
-      return item;
-    }
-  }});
-  context.subscriptions.push(view,changes,vscode.commands.registerCommand('gambMaestro.useSkills',async () => {
-    const picked = view.selection.length ? view.selection : (await vscode.window.showQuickPick(skills.map(s => ({label:s.name,description:s.descriptionPtBr,skill:s})),{canPickMany:true}))?.map(i => i.skill);
+  const skills = await readRegistry(context);
+  context.subscriptions.push(vscode.commands.registerCommand('gambMaestro.useSkills',async (names?: unknown) => {
+    const picked = Array.isArray(names)
+      ? skills.filter(skill => names.includes(skill.name))
+      : (await vscode.window.showQuickPick(skills.map(s => ({label:s.name,description:s.descriptionPtBr,skill:s})),{canPickMany:true}))?.map(i => i.skill);
     if (!picked?.length) return;
     const prompt = '@gamb-maestro coordene as skills ' + picked.map(s => s.name).join(', ') + ' para a seguinte tarefa: ';
     const target = await vscode.window.showQuickPick(['Chat do editor (copiar e abrir)','Terminal ativo (inserir)']);
@@ -89,6 +91,6 @@ export async function registerSkills(context: vscode.ExtensionContext) {
         await context.globalState.update(key,value); states.push(host + ' · instalado');
       } catch (error) { states.push(host + ' · ' + String(error)); }
     }
-    status.set(skill.name,states.join('\n')); changes.fire();
+    installationStatus.set(skill.name,states.join(' · '));
   }
 }

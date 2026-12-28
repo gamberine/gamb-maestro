@@ -1,6 +1,9 @@
 param(
   [string]$PackageRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
-  [string]$IsolatedRoot
+  [string]$IsolatedRoot,
+  [string[]]$EditorPath = @(),
+  [string[]]$EditorId = @(),
+  [switch]$NonInteractive
 )
 $ErrorActionPreference = 'Stop'
 $extensionId = 'gamberine.gamb-maestro-vscode'
@@ -44,77 +47,12 @@ function Is-ManagedSkill([string]$Name) {
   return $false
 }
 
-# Use only official editor CLIs. Never launch an agent/provider command.
-$editors = @()
-$definitions = @(
-  @{Name='VS Code'; Directory='Microsoft VS Code'; Exe='Code.exe'; Wrapper='code.cmd'; Extensions='.vscode/extensions'; Data='Code'},
-  @{Name='Antigravity'; Directory='Antigravity IDE'; Exe='Antigravity IDE.exe'; Wrapper='antigravity-ide.cmd'; Extensions='.antigravity-ide/extensions'; Data='Antigravity IDE'}
-)
-foreach ($definition in $definitions) {
-  $candidates = @((Join-Path $env:LOCALAPPDATA "Programs/$($definition.Directory)"))
-  if ($env:ProgramFiles) { $candidates += Join-Path $env:ProgramFiles $definition.Directory }
-  $command = Get-Command $definition.Wrapper -ErrorAction SilentlyContinue
-  if ($command) { $candidates = @((Split-Path -Parent (Split-Path -Parent $command.Source))) + $candidates }
-  $install = $candidates | Where-Object { Test-Path -LiteralPath (Join-Path $_ $definition.Exe) } | Select-Object -First 1
-  if (!$install) { Write-Host "[IGNORADO] $($definition.Name) nao instalado."; continue }
-  $wrapper = Join-Path $install "bin/$($definition.Wrapper)"
-  $text = Get-Content -LiteralPath $wrapper -Raw -Encoding UTF8
-  if ($text -notmatch '"%~dp0\.\.\\([^"\r\n]*cli\.js)"') { throw "CLI oficial nao reconhecido: $wrapper" }
-  $cli = Join-Path $install $Matches[1]
-  if (!(Test-Path -LiteralPath $cli)) { throw "CLI ausente: $cli" }
-  $data = if ($IsolatedRoot) { Join-Path $profileRoot "AppData/Roaming/$($definition.Data)" } else { Join-Path $env:APPDATA $definition.Data }
-  $profiles = @('')
-  $storage = Join-Path $data 'User/globalStorage/storage.json'
-  if (Test-Path -LiteralPath $storage) {
-    $settings = Get-Content -LiteralPath $storage -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($settings.PSObject.Properties['userDataProfiles']) { $profiles += @($settings.userDataProfiles | ForEach-Object { [string]$_.name } | Where-Object { $_ }) }
-  }
-  $editors += [pscustomobject]@{Name=$definition.Name; Exe=(Join-Path $install $definition.Exe); Cli=$cli; Extensions=(Join-Path $profileRoot $definition.Extensions); Data=$data; Profiles=@($profiles | Select-Object -Unique)}
-}
-if (!$editors.Count) { throw 'Instale primeiro VS Code ou Antigravity. Nenhum arquivo foi alterado.' }
-if (!$IsolatedRoot) {
-  foreach ($editor in $editors) {
-    $running = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $editor.Exe })
-    if ($running.Count) { throw "Feche $($editor.Name) para limpar versoes antigas com seguranca. Nenhum editor sera fechado automaticamente." }
-  }
-}
-function Invoke-Editor($Editor, [string[]]$CliArguments) {
-  $info = New-Object System.Diagnostics.ProcessStartInfo
-  $info.FileName = $Editor.Exe
-  $info.UseShellExecute = $false
-  $info.CreateNoWindow = $true
-  $info.RedirectStandardOutput = $true
-  $info.RedirectStandardError = $true
-  $info.EnvironmentVariables['ELECTRON_RUN_AS_NODE'] = '1'
-  $info.EnvironmentVariables['VSCODE_DEV'] = ''
-  $allArguments = @($Editor.Cli,'--user-data-dir',$Editor.Data,'--extensions-dir',$Editor.Extensions) + $CliArguments
-  $info.Arguments = ($allArguments | ForEach-Object {
-    $quoted = [regex]::Replace([string]$_, '(\\*)"', '$1$1\"')
-    '"' + [regex]::Replace($quoted, '(\\+)$', '$1$1') + '"'
-  }) -join ' '
-  $process = New-Object System.Diagnostics.Process
-  $process.StartInfo = $info
-  try {
-    Write-Host "[CLI] $($Editor.Name): $($CliArguments[0])"
-    for ($attempt = 1; $attempt -le 2; $attempt++) {
-    [void]$process.Start()
-    $stdout = $process.StandardOutput.ReadToEndAsync()
-    $stderr = $process.StandardError.ReadToEndAsync()
-    if (!$process.WaitForExit(120000)) { $process.Kill(); throw 'CLI excedeu o prazo de dois minutos.' }
-    $outputText = $stdout.GetAwaiter().GetResult()
-    $errorText = $stderr.GetAwaiter().GetResult()
-    if ($process.ExitCode -eq 134 -and $attempt -eq 1) {
-      Write-Warning "Falha nativa ao encerrar o CLI de $($Editor.Name). Uma unica retentativa da operacao local idempotente."
-      $process.Dispose()
-      $process = New-Object System.Diagnostics.Process
-      $process.StartInfo = $info
-      continue
-    }
-    if ($process.ExitCode -ne 0) { throw "CLI de $($Editor.Name) falhou, codigo $($process.ExitCode). $errorText" }
-    return @($outputText -split '\r?\n' | Where-Object { $_ } | ForEach-Object { $_.Trim() })
-    }
-  } finally { $process.Dispose() }
-}
+# Shared discovery; inventory and selection happen before any write.
+Import-Module (Join-Path $PSScriptRoot 'GambMaestro.Editors.psm1') -Force
+$inventory = @(Get-GambEditorInventory -ProfileRoot $profileRoot -IsolatedRoot $IsolatedRoot -EditorPath $EditorPath)
+$editors = @(Select-GambEditors -Inventory $inventory -EditorId $EditorId -EditorPath $EditorPath -Interactive:(!$IsolatedRoot -and !$NonInteractive))
+Assert-GambEditorTargets $editors
+if (!$IsolatedRoot) { Assert-GambEditorsClosed $editors }
 $removals = @()
 foreach ($root in @($skillRoots) + @($legacyRoots)) {
   if (!(Test-Path -LiteralPath $root)) { continue }
@@ -123,16 +61,7 @@ foreach ($root in @($skillRoots) + @($legacyRoots)) {
   }
 }
 foreach ($root in $skillRoots) { foreach ($name in @($registry.skills.name)) { Assert-Child (Join-Path $root $name) $root } }
-foreach ($editor in $editors) {
-  foreach ($profile in $editor.Profiles) {
-    $argsForProfile = @('--list-extensions','--show-versions')
-    if ($profile) { $argsForProfile += @('--profile',$profile) }
-    $list = @(Invoke-Editor $editor $argsForProfile)
-    foreach ($line in $list) {
-      if ($line -match ('^' + [regex]::Escape($extensionId) + '@(.+)$') -and [version]$Matches[1] -gt [version]$version) { throw 'Extensao mais nova instalada. Rebaixamento bloqueado.' }
-    }
-  }
-}
+Assert-GambEditorVersions $editors $version
 
 # Temporary, bounded transaction: discarded after success, restored after failure.
 New-Item -ItemType Directory -Force -Path $stateRoot | Out-Null
@@ -154,20 +83,18 @@ function Capture([string]$Target, [string]$Root) {
 }
 try {
   Capture $stateFile $stateRoot
+  $runtimeScripts = [ordered]@{
+    'check-update.ps1'='check-gamb-maestro-update.ps1'; 'update.ps1'='update-gamb-maestro.ps1'
+    'GambMaestro.Update.psm1'='GambMaestro.Update.psm1'; 'GambMaestro.Editors.psm1'='GambMaestro.Editors.psm1'
+  }
+  foreach ($scriptName in $runtimeScripts.Keys) { Capture (Join-Path $stateRoot $scriptName) $stateRoot }
   foreach ($removal in $removals) { Capture $removal.Path $removal.Root }
   foreach ($root in $skillRoots) { foreach ($name in @($registry.skills.name)) { Capture (Join-Path $root $name) $root } }
   foreach ($editor in $editors) {
-    Capture (Join-Path $editor.Extensions 'extensions.json') $editor.Extensions
-    Capture (Join-Path $editor.Extensions '.obsolete') $editor.Extensions
-    Capture (Join-Path $editor.Data 'User/extensions.json') $editor.Data
-    Capture (Join-Path $editor.Extensions "$extensionId-$version") $editor.Extensions
-    if (Test-Path -LiteralPath $editor.Extensions) {
-      foreach ($dir in Get-ChildItem -LiteralPath $editor.Extensions -Directory) {
-        if ($dir.Name -match ('^' + [regex]::Escape($extensionId) + '-\d+\.\d+\.\d+(?:-[A-Za-z0-9-]+)?$')) { Capture $dir.FullName $editor.Extensions }
-      }
+    foreach ($target in @(Get-GambEditorBackupTargets $editor $version)) {
+      $root = if ([IO.Path]::GetFullPath($target).StartsWith([IO.Path]::GetFullPath($editor.Extensions).TrimEnd('\','/') + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { $editor.Extensions } else { $editor.Data }
+      Capture $target $root
     }
-    $profileRootPath = Join-Path $editor.Data 'User/profiles'
-    if (Test-Path -LiteralPath $profileRootPath) { Get-ChildItem -LiteralPath $profileRootPath -Filter 'extensions.json' -Recurse -File | ForEach-Object { Capture $_.FullName $editor.Data } }
   }
   $snapshots | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $transaction 'rollback.json') -Encoding UTF8
   foreach ($removal in $removals) { Assert-Child $removal.Path $removal.Root; Remove-Item -LiteralPath $removal.Path -Recurse -Force }
@@ -179,12 +106,7 @@ try {
     }
   }
   foreach ($editor in $editors) {
-    foreach ($profile in $editor.Profiles) {
-      $profileArgs = if ($profile) { @('--profile',$profile) } else { @() }
-      Invoke-Editor $editor (@('--install-extension',$vsix,'--force') + $profileArgs) | Out-Host
-      $list = @(Invoke-Editor $editor (@('--list-extensions','--show-versions') + $profileArgs))
-      if ($list -notcontains "$extensionId@$version") { throw "Versao nao confirmada em $($editor.Name), perfil '$profile'." }
-    }
+    Install-GambEditorVsix $editor $vsix $version
     $directories = @(Get-ChildItem -LiteralPath $editor.Extensions -Directory | Where-Object { $_.Name -match ('^' + [regex]::Escape($extensionId) + '-\d+\.\d+\.\d+(?:-[A-Za-z0-9-]+)?$') })
     foreach ($dir in $directories) {
       $manifest = Get-Content -LiteralPath (Join-Path $dir.FullName 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -197,7 +119,12 @@ try {
       if (!(Test-Path -LiteralPath (Join-Path $root "$($skill.name)/SKILL.md"))) { throw "Skill nao confirmada: $($skill.name)" }
     }
   }
-  $values = @{version=$version;ecosystem='gamb-maestro';installerRevision=2;skills=@($registry.skills.name);skillRoots=$skillRoots;editors=@($editors | Select-Object Name,Profiles,Extensions);components=@{skills=$version;vsix=$version;windows=$version};codexHome=(Split-Path -Parent $skillRoots[0]);installedAt=(Get-Date).ToString('o')}
+  foreach ($scriptName in $runtimeScripts.Keys) {
+    $source = Join-Path $PSScriptRoot $runtimeScripts[$scriptName]
+    if (!(Test-Path -LiteralPath $source -PathType Leaf)) { throw "Script de atualizacao ausente: $scriptName" }
+    Copy-Item -LiteralPath $source -Destination (Join-Path $stateRoot $scriptName) -Force
+  }
+  $values = @{version=$version;ecosystem='gamb-maestro';installerRevision=3;skills=@($registry.skills.name);skillRoots=$skillRoots;editors=@($editors | Select-Object Id,Name,Path,Version,Profiles,Extensions);components=@{skills=$version;vsix=$version;windows=$version};codexHome=(Split-Path -Parent $skillRoots[0]);installedAt=(Get-Date).ToString('o')}
   foreach ($key in $values.Keys) { $state | Add-Member -NotePropertyName $key -NotePropertyValue $values[$key] -Force }
   $state | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $stateFile -Encoding UTF8
   $cleanupTransaction = $true

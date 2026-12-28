@@ -20,6 +20,10 @@
 - Use `Atualizações do plugin → Verificar atualizações agora` na instância de teste. O botão força nova consulta do updater; a implementação conferida na 5.6.2 usava cache positivo de 12 horas. Se continuar sem oferta, registre a versão instalada, o repositório configurado e a resposta/erro, sem copiar tokens.
 - Confira o manual em `assets/docs/manual.html` e a apresentação em `docs/pages/index.html` contra a versão e a entrada do `CHANGELOG.md`. Preserve o restante do manual. No PR #26, a sincronização automática estava proposta em rascunho; confirme estado e caminhos no branch de destino a cada nova execução antes de depender do recurso. Não relaxe o auditor só para aceitar marcadores nas páginas.
 
-## Quando o projeto é o próprio Gamb Maestro
+## Quando o projeto e o proprio Gamb Maestro
 
-O repositório oficial é `gamberine/gamb-maestro` no GitLab. Comece por `docs/PUBLICACAO.md`; use o registry em `gamb-skills/registry.json` e os scripts do projeto para validar, empacotar e conferir o catálogo do Pages. Não substitua a esteira GitLab por uma do GitHub. O registro da skill no código não demonstra que um instalador já publicado ou um computador recebeu a skill.
+O repositorio oficial e gamberine/gamb-maestro no GitHub. Comece por docs/PUBLICACAO.md e use os scripts do projeto. O GitLab e historico.
+
+## Criacao de repositorios
+
+Ao criar um repositorio autorizado, confirme remoto, proprietario, visibilidade e branch principal. Depois de criar a branch principal, aplique uma ruleset ativa apenas a ela, com regras de bloqueio de exclusao e de atualizacao non-fast-forward, sem bypass. Preserve pushes normais e nao exija PR ou checks adicionais sem contrato especifico. No GitHub, verifique as regras efetivas e protected=true; no GitLab, use a protecao equivalente sem bloquear atualizacoes normais. Se faltar permissao ou suporte do plano, registre bloqueio e nao declare o gate concluido. Nunca altere protecoes de outros repositorios sem autorizacao.

@@ -4,13 +4,18 @@ param(
   [string]$StateFile = (Join-Path $env:USERPROFILE '.gamb-maestro\install.json'),
   [string]$ChannelUrl = 'https://github.com/gamberine/gamb-maestro/releases/latest/download/channel-stable.json',
   [string]$ChannelFile,
-  [string]$CodeCommand = 'code',
+  # Legacy argument accepted for compatibility; discovery never executes arbitrary commands.
+  [string]$CodeCommand,
+  [string[]]$EditorId = @(),
+  [string[]]$EditorPath = @(),
+  [switch]$Interactive,
   [switch]$Approve,
   [switch]$RollbackLatest
 )
 
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'GambMaestro.Update.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'GambMaestro.Editors.psm1') -Force
 
 if (!(Test-Path -LiteralPath $StateFile)) { throw "Instalacao nao encontrada: $StateFile" }
 $stateDir = Split-Path -Parent $StateFile
@@ -34,6 +39,41 @@ if (-not $channel.manifest.url) { throw 'Canal sem URL do manifesto SHA-256.' }
 $state = Get-Content -LiteralPath $StateFile -Raw | ConvertFrom-Json
 if (-not $state.PSObject.Properties['components']) { $state | Add-Member -NotePropertyName components -NotePropertyValue ([pscustomobject]@{}) }
 if ([version]$channel.version -lt [version]$state.version) { throw 'Rebaixamento bloqueado. Use -RollbackLatest.' }
+$editors = @()
+if ($Component -contains 'vsix') {
+  # Discover again at update time; never blindly trust paths persisted in state.
+  if ($CodeCommand) {
+    $mappedId = switch ($CodeCommand) {
+      'code' {'stable'}; 'code.cmd' {'stable'}; 'code-insiders' {'insiders'}; 'code-insiders.cmd' {'insiders'}
+      'antigravity-ide' {'antigravity'}; 'antigravity-ide.cmd' {'antigravity'}
+      default { throw 'Comando de editor legado nao reconhecido. Use -EditorId ou -EditorPath.' }
+    }
+    if (!$EditorId.Count) { $EditorId = @($mappedId) }
+  }
+  # Stored paths are only candidates (e.g. a portable editor outside PATH);
+  # every candidate must pass fresh executable/product/CLI and version discovery.
+  $knownPaths = @()
+  if ($state.PSObject.Properties['editors']) {
+    $knownPaths = @($state.editors | ForEach-Object {
+      if ($_.PSObject.Properties['Path'] -and $_.PSObject.Properties['Id'] -and $_.Id -in @('stable','insiders','antigravity','antigravity-alt')) {
+        $candidate = [string]$_.Path
+        if ($candidate -and [IO.Path]::IsPathRooted($candidate)) { $candidate }
+      }
+    } | Select-Object -Unique)
+  }
+  $inventory = @(Get-GambEditorInventory -EditorPath (@($EditorPath) + $knownPaths))
+  if (!$EditorId.Count -and !$Interactive -and $state.PSObject.Properties['editors']) {
+    $savedIds = @($state.editors | ForEach-Object { if ($_.PSObject.Properties['Id']) { [string]$_.Id } } | Where-Object { $_ } | Select-Object -Unique)
+    if ($savedIds.Count) {
+      $EditorId = @($inventory | Where-Object { $_.Compatible -and $savedIds -contains $_.Id } | ForEach-Object Id | Select-Object -Unique)
+      if (!$EditorId.Count) { throw 'Nenhum editor anteriormente selecionado foi localizado. Informe -EditorPath, -EditorId ou -Interactive.' }
+    }
+  }
+  $editors = @(Select-GambEditors -Inventory $inventory -EditorId $EditorId -EditorPath $EditorPath -Interactive:$Interactive)
+  Assert-GambEditorTargets $editors
+  Assert-GambEditorsClosed $editors
+  Assert-GambEditorVersions $editors ([string]$channel.components.vsix.version)
+}
 $temporary = Join-Path ([IO.Path]::GetTempPath()) "gamb-maestro-update-$([Guid]::NewGuid().ToString('N'))"
 $backupRoot = Join-Path $backupBase (Get-Date -Format 'yyyyMMddHHmmssfff')
 New-Item -ItemType Directory -Force -Path $temporary,$backupRoot | Out-Null
@@ -72,19 +112,19 @@ try {
       }
     }
     elseif ($name -eq 'vsix') {
-      $extensionsRoot = Join-Path $env:USERPROFILE '.vscode\extensions'
-      $existingExtensions = @(Get-ChildItem -LiteralPath $extensionsRoot -Directory -Filter 'gamberine.gamb-maestro-vscode-*' -ErrorAction SilentlyContinue)
-      foreach ($existing in $existingExtensions) {
-        $entry = Backup-GambPath -Target $existing.FullName -BackupRoot $backupRoot -Name (Join-Path 'vsix' $existing.Name)
-        $rollbackEntries += $entry
+      $editorIndex = 0
+      foreach ($editor in $editors) {
+        $editorIndex++
+        $targetIndex = 0
+        foreach ($target in @(Get-GambEditorBackupTargets $editor ([string]$definition.version))) {
+          $targetIndex++
+          $rollbackEntries += Backup-GambPath -Target $target -BackupRoot $backupRoot -Name "vsix/$editorIndex/$targetIndex"
+        }
       }
-      $expectedTarget = Join-Path $extensionsRoot "gamberine.gamb-maestro-vscode-$($definition.version)"
-      if (-not ($existingExtensions.FullName -contains $expectedTarget)) {
-        $rollbackEntries += Backup-GambPath -Target $expectedTarget -BackupRoot $backupRoot -Name (Join-Path 'vsix' "new-$($definition.version)")
+      foreach ($editor in $editors) {
+        Install-GambEditorVsix $editor $artifactPath ([string]$definition.version)
       }
-      $code = Get-Command $CodeCommand -ErrorAction Stop
-      & $code.Source --install-extension $artifactPath --force
-      if ($LASTEXITCODE -ne 0) { throw 'Falha ao instalar o VSIX.' }
+      $state | Add-Member -NotePropertyName editors -NotePropertyValue @($editors | Select-Object Id,Name,Path,Version,Profiles,Extensions) -Force
     }
     elseif ($name -eq 'windows') {
       $runtimeTarget = Join-Path $stateDir 'runtime'
@@ -98,12 +138,13 @@ try {
         $source = Join-Path $expanded $item
         if (Test-Path -LiteralPath $source) { Copy-Item -LiteralPath $source -Destination $runtimeTarget -Recurse -Force }
       }
-      foreach ($managed in @('check-update.ps1','update.ps1','GambMaestro.Update.psm1')) {
+      foreach ($managed in @('check-update.ps1','update.ps1','GambMaestro.Update.psm1','GambMaestro.Editors.psm1')) {
         $rollbackEntries += Backup-GambPath -Target (Join-Path $stateDir $managed) -BackupRoot $backupRoot -Name "state/$managed"
       }
       Copy-Item -LiteralPath (Join-Path $runtimeTarget 'scripts\check-gamb-maestro-update.ps1') -Destination (Join-Path $stateDir 'check-update.ps1') -Force
       Copy-Item -LiteralPath (Join-Path $runtimeTarget 'scripts\update-gamb-maestro.ps1') -Destination (Join-Path $stateDir 'update.ps1') -Force
       Copy-Item -LiteralPath (Join-Path $runtimeTarget 'scripts\GambMaestro.Update.psm1') -Destination (Join-Path $stateDir 'GambMaestro.Update.psm1') -Force
+      Copy-Item -LiteralPath (Join-Path $runtimeTarget 'scripts\GambMaestro.Editors.psm1') -Destination (Join-Path $stateDir 'GambMaestro.Editors.psm1') -Force
     }
 
     $state.components | Add-Member -NotePropertyName $name -NotePropertyValue ([string]$definition.version) -Force

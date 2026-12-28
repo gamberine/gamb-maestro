@@ -1,3 +1,25 @@
+## 1.2.3 | 28.12.2026
+
+- Consolida as melhorias da 1.2.2: painel, descoberta de editores, Sala de Conversa e perfis SSH/SFTP.
+- Integra Google Stitch via MCP de forma opcional, com credencial no SecretStorage e confirmacao de operacoes; nao configura outros editores automaticamente.
+- Usa MCP SDK e elimina a dependencia vulneravel do SDK Stitch.
+- Gate obrigatorio de criacao de repositorios: proteger a branch principal contra exclusao e force push, preservando pushes normais.
+
+- Minhas tarefas (Dashboard): sincronizacao manual e horaria no painel aberto, drag-and-drop de prioridade e copia confirmada para o workspace e janela destacavel.
+- Indicador de actualizacao na barra de status, com consulta silenciosa e instalacao somente por confirmacao. Integracao opcional com autenticacao nativa do editor.
+
+- Visoes internas destacaveis: Gamb To-Do, Sala de Conversa e Manual na aba unica, com Voltar e Destacar visao.
+- Cabecalho com atalhos compactos, mensagens de carregamento sem deslocamento e indicador de versao na barra inferior.
+- Retira o rascunho de anotacao unica do painel; tarefas pessoais ficam separadas de checkpoints do workspace.
+
+## 1.2.2
+
+- Descoberta de VS Code Stable, Insiders e Antigravity com seleção de destinos compatíveis; preservação de perfis.
+- Painel com grupos pai sem borda, provedores em grade responsiva, cartões exclusivos, status e scroll interno, e ícones distintos para recarregar e atualizar.
+- Sala de Conversa com retorno fixo ao painel; catálogo de skills integrado ao painel e seção conceitual de personas sintéticas.
+- Gestão SSH/SFTP em formulário próprio; importação local de aliases e sincronização opcional de metadados pelo perfil do editor, sem chaves ou senhas.
+- A sessão e o canal de publicação continuam sujeitos à validação local; sem chamadas externas automáticas.
+
 ## 1.2.1
 
 - Abre um único painel por janela no menu lateral e na barra de status, com identidade e versão lidas da extensão instalada.

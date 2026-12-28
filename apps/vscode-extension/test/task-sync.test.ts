@@ -33,6 +33,13 @@ describe('TaskSyncService', () => {
     expect(state.syncedKeys).toEqual([TASKS_SYNC_KEY]);
   });
 
+  it('registra a chave SSH em conjunto sem substituir a chave das tarefas', async () => {
+    const state = new FakeMemento();
+    const service = new TaskSyncService(state, await createStore(), 'maestro');
+    expect(service.register(['gambMaestro.remote.profiles.v2'])).toBe(true);
+    expect(state.syncedKeys).toEqual([TASKS_SYNC_KEY, 'gambMaestro.remote.profiles.v2']);
+  });
+
   it('mescla por id e updatedAt, persistindo a versão remota mais nova', async () => {
     const store = await createStore();
     await store.saveTask(task('shared', '2026-09-28T10:00:00.000Z', 'Local antigo'));

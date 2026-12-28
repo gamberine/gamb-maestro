@@ -58,17 +58,28 @@ exports.run = async function run() {
   await vscode.commands.executeCommand('gambMaestro.openDashboard');
   assert.equal(countDashboard(), 1, 'Both entry points must reuse a single dashboard tab');
   await vscode.commands.executeCommand('gambMaestro.openModelRoom');
-  let roomTab;
-  const roomDeadline = Date.now() + 5000;
-  while (!roomTab && Date.now() < roomDeadline) {
-    roomTab = vscode.window.tabGroups.all.flatMap(group => group.tabs).find(tab =>
-      tab.input instanceof vscode.TabInputWebview && tab.input.viewType.endsWith('gambMaestro.modelRoom'));
-    if (!roomTab) await new Promise(resolve => setTimeout(resolve, 150));
+  assert.equal(countDashboard(),1,'Sala remains in the only Maestro panel');
+  assert.equal(vscode.window.tabGroups.all.flatMap(g=>g.tabs).filter(t=>t.input instanceof vscode.TabInputWebview&&t.input.viewType.endsWith('gambMaestro.modelRoom')).length,0);
+  await vscode.commands.executeCommand('gambMaestro.openDashboard');
+  assert.ok(commands.includes('gambMaestro.openTasksView'));
+  await vscode.commands.executeCommand('gambMaestro.openTasksView');
+  assert.equal(countDashboard(),1,'Gamb To-Do stays inside the Maestro tab');
+  await vscode.commands.executeCommand('gambMaestro.openManual');
+  assert.equal(countDashboard(),1,'Manual stays inside the Maestro tab');
+  await vscode.commands.executeCommand('gambMaestro.openDashboard');
+  assert.ok(commands.includes('gambMaestro.openTodoWindow'));
+  await vscode.commands.executeCommand('gambMaestro.openTodoWindow');
+  const todoDeadline=Date.now()+5000;
+  let todoTab;
+  while(!todoTab&&Date.now()<todoDeadline){
+    todoTab=vscode.window.tabGroups.all.flatMap(g=>g.tabs).find(t=>t.input instanceof vscode.TabInputWebview&&t.input.viewType.endsWith('gambMaestro.tasks'));
+    if(!todoTab)await new Promise(r=>setTimeout(r,150));
   }
-  assert.ok(roomTab, 'Sala de Conversa did not open');
-  assert.ok(roomTab.label.includes('Sala de Conversa'));
-  assert.equal(countDashboard(), 1, 'Sala is a distinct view, not a second dashboard');
-  await vscode.window.tabGroups.close(roomTab);
+  assert.ok(todoTab,'Dedicated task webview absent');
+  assert.ok(todoTab.label.includes('Minhas tarefas'));
+  await vscode.commands.executeCommand('gambMaestro.openTodoWindow');
+  assert.equal(vscode.window.tabGroups.all.flatMap(g=>g.tabs).filter(t=>t.input instanceof vscode.TabInputWebview&&t.input.viewType.endsWith('gambMaestro.tasks')).length,1);
+  await vscode.window.tabGroups.close(todoTab);
   await vscode.commands.executeCommand('gambMaestro.openDashboard');
 
   console.log('GAMB_MAESTRO_VSCODE_RUNTIME_OK', JSON.stringify({

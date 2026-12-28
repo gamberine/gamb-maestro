@@ -17,7 +17,7 @@ await cp('scripts/install-global.ps1', path.join(stage, 'scripts/install-global.
 await cp('docs/INSTALADOR-UNICO.md', path.join(stage, 'docs/INSTALADOR-UNICO.md'));
 const localLauncher = '@echo off\r\nsetlocal\r\npowershell.exe -NoLogo -NoProfile -File "%~dp0scripts\\install-global.ps1" -PackageRoot "%~dp0."\r\nif errorlevel 1 (echo Falha na instalacao. & pause & exit /b 1)\r\necho Instalacao concluida.\r\npause\r\n';
 await writeFile(path.join(stage, 'INSTALAR-TUDO.cmd'), localLauncher);
-await writeFile(path.join(stage, 'INSTALACAO-UNICA.txt'), 'Feche VS Code e Antigravity. Execute INSTALAR-TUDO.cmd.\r\nInstalacao global do usuario atual, em todos os projetos e perfis existentes dos editores detectados.\r\nSomente skills cadastradas e extensao Gamb Maestro sao substituidas. Outras skills e configuracoes sao preservadas.\r\nNao instala os editores, nao exige administrador e nao altera politica de execucao.\r\n');
+await writeFile(path.join(stage, 'INSTALACAO-UNICA.txt'), 'Feche VS Code, VS Code Insiders e Antigravity. Execute INSTALAR-TUDO.cmd e selecione os editores compativeis.\r\nInstalacao global do usuario atual, em todos os projetos e perfis existentes dos editores selecionados.\r\nSomente skills cadastradas e extensao Gamb Maestro sao substituidas. Outras skills e configuracoes sao preservadas.\r\nNao instala os editores, nao exige administrador e nao altera politica de execucao.\r\n');
 const zip = new yazl.ZipFile();
 async function add(directory) {
   for (const entry of (await readdir(directory, {withFileTypes: true})).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -40,4 +40,4 @@ const cmd = `@echo off\r\nsetlocal\r\nset "GAMB_SETUP_SELF=%~f0"\r\npowershell.e
 await writeFile(path.join(output, cmdName), cmd, 'ascii');
 const entries = await Promise.all([zipName, cmdName].map(async (name) => `${createHash('sha256').update(await readFile(path.join(output, name))).digest('hex')}  ${name}`));
 await writeFile(path.join(output, 'MANIFEST-INSTALADOR-SHA256.txt'), entries.join('\n') + '\n');
-console.log(`Created ${cmdName} and ${zipName}. Installer revision 2, payload ${version}.`);
+console.log(`Created ${cmdName} and ${zipName}. Installer revision 3, payload ${version}.`);

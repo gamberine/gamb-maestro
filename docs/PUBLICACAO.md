@@ -2,6 +2,10 @@
 
 O [repositório no GitHub](https://github.com/gamberine/gamb-maestro) é a fonte oficial. Uma versão no código não é uma release publicada. Consulte [GitHub Releases](https://github.com/gamberine/gamb-maestro/releases/latest) para identificar a última versão estável.
 
+## Criacao de repositorios
+
+Ao criar um repositorio autorizado, confirme remoto, proprietario, visibilidade e branch principal. Depois de criar a branch principal, aplique uma ruleset ativa apenas a ela, com regras de bloqueio de exclusao e de atualizacao non-fast-forward, sem bypass. Preserve pushes normais e nao exija PR ou checks adicionais sem contrato especifico. No GitHub, verifique as regras efetivas e protected=true; no GitLab, use a protecao equivalente sem bloquear atualizacoes normais. Se faltar permissao ou suporte do plano, registre bloqueio e nao declare o gate concluido. Nunca altere protecoes de outros repositorios sem autorizacao.
+
 ## Antes de publicar
 
 1. Confira a versão coerente no código, o histórico de mudanças e a integridade do catálogo.

@@ -80,8 +80,13 @@ export class TaskSyncService {
     private readonly projectId: string,
   ) {}
 
-  register(): void {
-    this.state.setKeysForSync([TASKS_SYNC_KEY]);
+  register(additionalKeys: readonly string[] = []): boolean {
+    // Host forks may expose Memento without supporting Settings Sync.
+    try {
+      if (typeof this.state.setKeysForSync !== 'function') return false;
+      this.state.setKeysForSync([TASKS_SYNC_KEY, ...additionalKeys]);
+      return true;
+    } catch {return false;}
   }
 
   async reconcile(): Promise<TaskRecord[]> {

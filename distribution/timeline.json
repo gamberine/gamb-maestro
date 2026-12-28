@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updated": "2026-12-11",
+  "updated": "2026-12-28",
   "entries": [
     {
       "version": "REV.07 / 0.7.0",
@@ -149,7 +149,7 @@
     {
       "version": "1.2.1",
       "date": "2026-12-18",
-      "status": "current",
+      "status": "released",
       "title": "Painel único e atualização oficial",
       "summary": "Unifica o painel, atualiza a identidade visual, corrige o atualizador e recupera o piloto Sala de Conversa.",
       "added": [
@@ -158,6 +158,43 @@
         "Sala de Conversa em piloto"
       ],
       "removed": []
+    },
+    {
+      "version": "1.2.2",
+      "date": "2026-12-23",
+      "status": "historical",
+      "title": "Detecção de editores, novo painel e perfis SSH/SFTP",
+      "summary": "Amplia descoberta de ambientes, reorganiza a navegação e adiciona gestão de perfis SSH/SFTP.",
+      "added": [
+        "VS Code Insiders e descoberta de editores",
+        "Sala de Conversa com retorno ao painel",
+        "Visão geral de provedores em grade responsiva",
+        "Catálogo de Skills no painel e seção de personas sintéticas",
+        "Formulário e sincronização opt-in dos perfis SSH/SFTP"
+      ],
+      "removed": [
+        "Catálogo de Skills duplicado na barra lateral",
+        "Dependência exclusiva do comando code para instalação e atualização"
+      ]
+    },
+    {
+      "version": "1.2.3",
+      "date": "2026-12-28",
+      "status": "current",
+      "title": "Painel integrado, Stitch MCP e protecao de repositorios",
+      "summary": "Consolida a evolucao 1.2.2, integra Stitch MCP opcional, Gamb To-Do autenticado e visoes internas destacaveis, com verificacao de atualizacao e gate de protecao da branch principal.",
+      "added": [
+        "Google Stitch por MCP com credencial no SecretStorage",
+        "Protecao obrigatoria contra exclusao e force push na branch principal",
+        "Instalador, painel e perfis SSH/SFTP consolidados",
+        "Gamb To-Do: listas pessoal e de projeto, sincronizacao horaria e copia confirmada",
+        "Visoes internas destacaveis para Tarefas, Sala e Manual",
+        "Estado de atualizacao discreto no cabecalho e barra de status"
+      ],
+      "removed": [
+        "Dependencia do SDK Stitch com vulnerabilidades de producao",
+        "Rascunho de anotacao unica e atalho Releases do cabecalho"
+      ]
     }
   ]
 }

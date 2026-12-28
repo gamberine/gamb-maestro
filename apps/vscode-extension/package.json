@@ -4,7 +4,7 @@
   "displayName": "Painel Gamb Maestro",
   "icon": "resources/maestro-color.png",
   "description": "Dashboard de controle e configuração do Universo Gamb Maestro.",
-  "version": "1.2.1",
+  "version": "1.2.3",
   "private": true,
   "repository": {
     "type": "git",
@@ -51,6 +51,18 @@
         "command": "gambMaestro.updateSkills",
         "title": "Buscar e instalar atualização",
         "icon": "$(cloud-download)"
+      },
+      {
+        "command": "gambMaestro.openTodoWindow",
+        "title": "Gamb Maestro: Destacar tarefas"
+      },
+      {
+        "command": "gambMaestro.openTasksView",
+        "title": "Gamb Maestro: Gamb To-Do"
+      },
+      {
+        "command": "gambMaestro.openManual",
+        "title": "Gamb Maestro: Manual"
       }
     ],
     "viewsContainers": {
@@ -68,10 +80,6 @@
           "type": "webview",
           "id": "gambMaestro.dashboardView",
           "name": "Abrir Painel Gamb Maestro"
-        },
-        {
-          "id": "gambMaestro.skills",
-          "name": "Catálogo de skills"
         }
       ]
     },
@@ -100,20 +108,6 @@
           "description": "Identidade estável do projeto usada para sincronizar somente suas tarefas entre computadores. Use o mesmo valor nos workspaces equivalentes."
         }
       }
-    },
-    "menus": {
-      "view/title": [
-        {
-          "command": "gambMaestro.useSkills",
-          "when": "view == gambMaestro.skills",
-          "group": "navigation"
-        },
-        {
-          "command": "gambMaestro.updateSkills",
-          "when": "view == gambMaestro.skills",
-          "group": "navigation"
-        }
-      ]
     }
   },
   "scripts": {
@@ -123,7 +117,9 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@gamb-maestro/core": "1.2.1"
+    "@gamb-maestro/core": "1.2.3",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
   },
   "files": [
     "dist/extension.cjs",

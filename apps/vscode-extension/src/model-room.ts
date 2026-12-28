@@ -49,34 +49,50 @@ const failureLabels: Record<string, string> = {
   fatal: 'O provedor não devolveu uma resposta completa. Confira o modelo e a credencial.',
 };
 
-export function registerModelRoom(
+export interface ModelRoomController extends vscode.Disposable {
+  readonly isBusy: boolean;
+  mount(webview: vscode.Webview, onBack: () => void | PromiseLike<void>, onDetach?: () => void | PromiseLike<void>): void;
+  unmount(): void;
+}
+
+export function createModelRoomController(
   context: vscode.ExtensionContext,
   getEnabled: () => Record<string, boolean>,
   secretKey: (providerId: string) => string,
-): void {
-  let panel: vscode.WebviewPanel | undefined;
-  const registry = new ProviderAdapterRegistry();
-
-  context.subscriptions.push(vscode.commands.registerCommand('gambMaestro.openModelRoom', () => {
-    if (panel) {
-      panel.reveal();
-      return;
-    }
-    const room = vscode.window.createWebviewPanel(
-      'gambMaestro.modelRoom', 'Gamb Maestro | Sala de Conversa', vscode.ViewColumn.One,
-      {enableScripts: true, retainContextWhenHidden: true, localResourceRoots: []},
-    );
-    panel = room;
-
+): ModelRoomController {
+    const registry = new ProviderAdapterRegistry();
     let active: AbortController | undefined;
     let transcript: string[] = [];
     const turnLabels = new Map<string, string>();
     let disposed = false;
+    let mounted: vscode.Webview | undefined;
+    let receive: vscode.Disposable | undefined;
+    let ready = false;
+    let draft = {objective: '', models: {} as Record<string, string>, selected: [] as string[]};
+    let displayedTurns: object[] = [];
+    let currentStatus = 'Aguardando início.';
     const post = (message: object): void => {
-      if (!disposed) void room.webview.postMessage(message);
+      if (!disposed && ready && mounted) void mounted.postMessage(message);
     };
     const status = (message: string, busy = false): void => {
+      currentStatus = message;
       post({type: 'status', message, busy, hasReport: transcript.length > 1});
+    };
+    const restore = (): void => {
+      post({type: 'restore', draft, turns: displayedTurns, message: currentStatus,
+        busy: Boolean(active), hasReport: transcript.length > 1});
+    };
+    const saveDraft = (raw: unknown): void => {
+      if (typeof raw !== 'object' || raw === null) return;
+      const data = raw as Record<string, unknown>;
+      if (typeof data.objective !== 'string' || !Array.isArray(data.selected) || typeof data.models !== 'object' || !data.models) return;
+      const models: Record<string,string> = {};
+      for (const {id} of providers) {
+        const value = (data.models as Record<string,unknown>)[id];
+        if (typeof value === 'string') models[id] = value.slice(0,120);
+      }
+      draft = {objective: data.objective.slice(0,ROOM_MAX_OBJECTIVE_LENGTH), models,
+        selected: providers.filter(p=>p.id!=='codex'&&data.selected instanceof Array&&data.selected.includes(p.id)).map(p=>p.id)};
     };
     const showTurn = (turn: RoomTurn): void => {
       const provider = providers.find(({id}) => id === turn.providerId);
@@ -86,14 +102,10 @@ export function registerModelRoom(
       const meta = [turn.response?.model, replies.length ? 'Em resposta a ' + replies.join(', ') : ''].filter(Boolean).join(' · ');
       const message = turn.response?.text ?? failureLabels[turn.failure ?? 'fatal'] ?? failureLabels.fatal;
       transcript.push('## ' + label + '\n\n' + (meta ? meta + '\n\n' : '') + message);
-      post({type: 'turn', label, meta, text: message, decision: turn.phase === 'decision' && Boolean(turn.response)});
+      const displayed = {type: 'turn', label, meta, text: message, decision: turn.phase === 'decision' && Boolean(turn.response)};
+      displayedTurns.push(displayed);
+      post(displayed);
     };
-
-    room.onDidDispose(() => {
-      disposed = true;
-      active?.abort();
-      panel = undefined;
-    });
 
     async function collectParticipants(selections: readonly RoomSelection[]): Promise<RoomParticipant[]> {
       const enabled = getEnabled();
@@ -118,6 +130,7 @@ export function registerModelRoom(
       if (active) return;
       const run = new AbortController();
       active = run;
+      status('Aguardando confirmação.', true);
       let outcome = 'Conversa interrompida.';
       try {
         const objective = typeof rawObjective === 'string' ? rawObjective.trim() : '';
@@ -143,6 +156,7 @@ export function registerModelRoom(
 
         transcript = ['# Ata da Sala de Conversa\n\n## Objetivo\n\n' + objective];
         turnLabels.clear();
+        displayedTurns = [];
         post({type: 'reset'});
         status('Conversa em andamento.', true);
         const result = await runModelRoom({
@@ -160,20 +174,51 @@ export function registerModelRoom(
       }
     }
 
-    const receive = room.webview.onDidReceiveMessage(async (message: unknown) => {
-      if (typeof message !== 'object' || message === null || !('type' in message)) return;
-      if (message.type === 'stop') {
-        active?.abort();
-      } else if (message.type === 'start' && 'objective' in message && 'participants' in message) {
-        await startRound(message.objective, message.participants);
-      } else if (message.type === 'configure' && !active) {
-        await vscode.commands.executeCommand('gambMaestro.configureProvider');
-      } else if (message.type === 'report' && !active && transcript.length > 1) {
-        const document = await vscode.workspace.openTextDocument({language: 'markdown', content: transcript.join('\n\n')});
-        await vscode.window.showTextDocument(document, {preview: false});
-      }
-    });
-    room.onDidDispose(() => receive.dispose());
-    room.webview.html = renderRoomHtml(providers, randomBytes(24).toString('base64url'), ROOM_MAX_OBJECTIVE_LENGTH);
-  }));
+    const unmount = (): void => {
+      ready = false;
+      receive?.dispose();
+      receive = undefined;
+      mounted = undefined;
+    };
+    return {
+      get isBusy() { return Boolean(active); },
+      mount(webview, onBack, onDetach) {
+        if (disposed) return;
+        unmount();
+        mounted = webview;
+        receive = webview.onDidReceiveMessage(async (message: unknown) => {
+          if (typeof message !== 'object' || message === null || !('type' in message) || mounted!==webview) return;
+          const payload = message as Record<string,unknown>;
+          if (message.type === 'room-ready') {
+            ready = true;
+            restore();
+          } else if (message.type === 'room-draft') {
+            saveDraft(payload.draft);
+          } else if (message.type === 'room-back-dashboard') {
+            saveDraft(payload.draft);
+            unmount();
+            await onBack();
+          } else if (message.type === 'detach-room' && onDetach) {
+            saveDraft(payload.draft);
+            unmount();
+            await onDetach();
+          } else if (message.type === 'room-stop') {
+            active?.abort();
+          } else if (message.type === 'room-start') {
+            saveDraft(payload.draft);
+            await startRound(payload.objective, payload.participants);
+          } else if (message.type === 'room-configure' && !active) {
+            await vscode.commands.executeCommand('gambMaestro.configureProvider');
+          } else if (message.type === 'room-report' && !active && transcript.length > 1) {
+            const document = await vscode.workspace.openTextDocument({language: 'markdown', content: transcript.join('\n\n')});
+            await vscode.window.showTextDocument(document, {preview: false});
+          }
+        });
+        webview.html = renderRoomHtml(providers, randomBytes(24).toString('base64url'), ROOM_MAX_OBJECTIVE_LENGTH, Boolean(onDetach));
+      },
+      unmount,
+      dispose() { disposed = true; unmount(); active?.abort(); },
+    };
 }
+// Compatibility for host code migrating to an embedded panel; no second tab is registered.
+export const registerModelRoom = createModelRoomController;

@@ -44,6 +44,7 @@ try {
   Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'check-gamb-maestro-update.ps1') -Destination (Join-Path $windowsPayload 'scripts')
   Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'update-gamb-maestro.ps1') -Destination (Join-Path $windowsPayload 'scripts')
   Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'GambMaestro.Update.psm1') -Destination (Join-Path $windowsPayload 'scripts')
+  Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'GambMaestro.Editors.psm1') -Destination (Join-Path $windowsPayload 'scripts')
   'fixture' | Set-Content -LiteralPath (Join-Path $windowsPayload 'README.md')
   $windowsZip = Join-Path $fixture 'gamb-maestro-1.0.1-windows.zip'
   Compress-Archive -Path (Join-Path $windowsPayload '*') -DestinationPath $windowsZip

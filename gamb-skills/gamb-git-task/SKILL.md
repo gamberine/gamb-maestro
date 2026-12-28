@@ -5,6 +5,11 @@ description: Conduz a esteira Gamb Maestro de releases, do inventário de branch
 
 # Gamb GitTask
 
+## Gate de criacao de repositorios
+
+Ao criar um repositorio autorizado, confirme remoto, proprietario, visibilidade e branch principal. Depois de criar a branch principal, aplique uma ruleset ativa apenas a ela, com regras de bloqueio de exclusao e de atualizacao non-fast-forward, sem bypass. Preserve pushes normais e nao exija PR ou checks adicionais sem contrato especifico. No GitHub, verifique as regras efetivas e protected=true; no GitLab, use a protecao equivalente sem bloquear atualizacoes normais. Se faltar permissao ou suporte do plano, registre bloqueio e nao declare o gate concluido. Nunca altere protecoes de outros repositorios sem autorizacao.
+
+
 Esteira Git do Maestro.
 
 Antes de agir, confirme repositório, branch de destino, versão, canal e permissões para push, merge, tag, release e instalação. Uma etapa não autoriza as demais. Use o [passo a passo](references/release.md) para executar ou explicar a esteira.

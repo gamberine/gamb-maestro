@@ -49,3 +49,9 @@ Pacotes: outputs/gamb-maestro-1.1.0-windows.zip, outputs/gamb-maestro-skills-1.1
 A autorização de código e entrega não aceita acordos legais nem configura novas identidades em nome do titular. Não declarar release ou loja concluída pelo resultado de testes locais. Não publicar a cada salvamento. Não foi criada automação recorrente do Codex.
 
 Resultado externo final: [registro de entrega](docs/ENTREGA-MARCO-01.11.2026.md). Pacotes são snapshots do build validado; o registro de entrega acrescenta os resultados externos posteriores.
+
+## Padrao de interface: Visao interna destacavel
+
+Novas telas do Painel Gamb Maestro devem abrir dentro da aba unica, sem criar uma segunda aba automaticamente. A navegacao inclui Voltar ao painel e Destacar visao (icone de janela/seta, nome acessivel e tooltip). Destacar e opcional: reutiliza o estado da mesma funcionalidade, evita duplicacao de janelas e nunca executa acoes por si. O editor usa janela flutuante nativa quando disponivel, com fallback para aba dedicada. Preservar rascunhos, resultados e limites de autorizacao durante a navegacao.
+
+Aplicar a Gamb To-Do, Sala de Conversa e Manual. Catalogo de Skills permanece no painel ate uma evolucao futura aprovada.

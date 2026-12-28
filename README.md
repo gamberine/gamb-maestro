@@ -34,9 +34,9 @@ O **GitHub é o canal oficial** de código, releases, instalação, atualizaçã
 
 | Canal | Estado em 28/12/2026 |
 | --- | --- |
-| Release pública estável | [1.2.1](https://github.com/gamberine/gamb-maestro/releases/tag/v1.2.1), disponível para instalação. |
-| Desenvolvimento e homologação | Builds 1.2.2 e 1.2.3 em ciclo de validação, ainda não distribuídos como release estável pública. |
-| Evolução em andamento | Integrações MCP, conectores, segurança de dependências e sincronização de tarefas entre interfaces, sujeitas a homologação e publicação. |
+| Release publica estavel | [1.2.3](https://github.com/gamberine/gamb-maestro/releases/tag/v1.2.3), disponivel para instalacao. |
+| Desenvolvimento e homologacao | 1.2.2 incorporada a 1.2.3; novas capacidades em revisao. |
+| Evolucao em andamento | Sincronizacao compartilhada de tarefas entre interfaces, sujeita a homologacao. |
 
 A versão exibida no painel identifica a extensão instalada. Ela pode ser diferente da última release publicada. Para distribuição ao público, utilize o canal estável; versões em homologação não substituem a release até passarem pelos gates de publicação.
 
